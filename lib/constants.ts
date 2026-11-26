@@ -1,0 +1,46 @@
+export const SITE_NAME = "قهوه‌لند";
+export const SITE_NAME_EN = "GhahveLand";
+export const SITE_DESCRIPTION =
+  "فروشگاه اینترنتی قهوه‌لند؛ خرید آنلاین انواع دانه قهوه تازه رُست‌شده از بهترین مزارع دنیا با ارسال سریع به سراسر ایران.";
+
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+/** Toman */
+export const SHIPPING_FEE = 45_000;
+export const FREE_SHIPPING_THRESHOLD = 1_000_000;
+
+export const ROAST_OPTIONS = ["روشن", "متوسط", "تیره"] as const;
+export const SORT_OPTIONS = [
+  { value: "newest", label: "جدیدترین" },
+  { value: "cheapest", label: "ارزان‌ترین" },
+  { value: "expensive", label: "گران‌ترین" },
+  { value: "rating", label: "محبوب‌ترین" },
+] as const;
+
+export const ORDER_STATUS_FA: Record<string, string> = {
+  pending_payment: "در انتظار پرداخت",
+  paid: "پرداخت شده",
+  failed: "پرداخت ناموفق",
+  processing: "در حال آماده‌سازی",
+  shipped: "ارسال شده",
+  delivered: "تحویل شده",
+  cancelled: "لغو شده",
+};
+
+export const ORDER_STATUS_COLOR: Record<string, string> = {
+  pending_payment: "bg-amber-100 text-amber-800",
+  paid: "bg-emerald-100 text-emerald-800",
+  failed: "bg-red-100 text-red-800",
+  processing: "bg-sky-100 text-sky-800",
+  shipped: "bg-violet-100 text-violet-800",
+  delivered: "bg-green-100 text-green-800",
+  cancelled: "bg-stone-200 text-stone-600",
+};
+
+export const NAV_LINKS = [
+  { href: "/products", label: "محصولات" },
+  { href: "/about", label: "درباره ما" },
+  { href: "/contact", label: "تماس با ما" },
+  { href: "/faq", label: "سوالات متداول" },
+];

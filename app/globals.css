@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf6ef;
+  --foreground: #2f1f15;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  --font-sans: var(--font-vazir), "Segoe UI", Tahoma, ui-sans-serif, system-ui,
+    sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-cream: #faf6ef;
+  --color-cream-dark: #f2e9db;
+
+  --color-coffee-50: #faf7f2;
+  --color-coffee-100: #f2ebe0;
+  --color-coffee-200: #e3d3bf;
+  --color-coffee-300: #d2b998;
+  --color-coffee-400: #c09a6c;
+  --color-coffee-500: #b1834f;
+  --color-coffee-600: #a06f42;
+  --color-coffee-700: #855938;
+  --color-coffee-800: #6c4930;
+  --color-coffee-900: #583c2a;
+  --color-coffee-950: #2f1f15;
+
+  --color-gold-100: #f9edd7;
+  --color-gold-300: #ecd2a6;
+  --color-gold-500: #d9a05b;
+
+  --shadow-card: 0 1px 2px rgb(47 31 21 / 0.06), 0 8px 24px -12px rgb(47 31 21 / 0.18);
+  --shadow-float: 0 12px 40px -12px rgb(47 31 21 / 0.3);
+
+  --animate-fade-up: fade-up 0.6s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Subtle coffee texture on dark sections */
+.coffee-texture {
+  background-image: radial-gradient(
+      circle at 20% 30%,
+      rgb(255 255 255 / 0.04) 0 2px,
+      transparent 3px
+    ),
+    radial-gradient(circle at 80% 70%, rgb(255 255 255 / 0.03) 0 1px, transparent 2px);
+}
+
+/* Hide scrollbar for horizontal scrollers while keeping scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::selection {
+  background: #d9a05b;
+  color: #2f1f15;
+}
+
+/* Vertical auto-scroll for the top-sellers card (translate by --ts-shift). */
+.top-sellers-track {
+  animation-name: top-sellers;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes top-sellers {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(var(--ts-shift, 0px) * -1));
+  }
+}
+
