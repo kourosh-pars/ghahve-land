@@ -4,7 +4,7 @@ import { PackageSearch } from "lucide-react";
 import ProductCard from "@/components/product-card";
 import ProductFilters, { SortSelect } from "@/components/product-filters";
 import { EmptyState } from "@/components/ui";
-import { getCategories, getProducts } from "@/lib/data";
+import { getCategories, getProducts, getTags } from "@/lib/data";
 import { faNum } from "@/lib/format";
 import { qs } from "@/lib/qs";
 
@@ -24,6 +24,7 @@ export default async function ProductsPage(props: PageProps<"/products">) {
   const sp = await props.searchParams;
   const q = getStr(sp.q) ?? "";
   const category = getStr(sp.category);
+  const tag = getStr(sp.tag);
   const roast = getStr(sp.roast);
   const sort = getStr(sp.sort) ?? "newest";
   const minPrice = getStr(sp.minPrice)
@@ -34,10 +35,11 @@ export default async function ProductsPage(props: PageProps<"/products">) {
     : undefined;
   const page = Math.max(1, Number(getStr(sp.page)) || 1);
 
-  const [{ items, total }, categories] = await Promise.all([
+  const [{ items, total }, categories, tags] = await Promise.all([
     getProducts({
       q,
       category,
+      tag,
       roast,
       sort,
       minPrice,
@@ -46,6 +48,7 @@ export default async function ProductsPage(props: PageProps<"/products">) {
       pageSize: PAGE_SIZE,
     }),
     getCategories(),
+    getTags(),
   ]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -54,6 +57,7 @@ export default async function ProductsPage(props: PageProps<"/products">) {
     `/products${qs({
       q: q || undefined,
       category,
+      tag,
       roast,
       minPrice: minPrice?.toString(),
       maxPrice: maxPrice?.toString(),
@@ -83,7 +87,8 @@ export default async function ProductsPage(props: PageProps<"/products">) {
       <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
         <ProductFilters
           categories={categories}
-          active={{ q, category, roast, minPrice, maxPrice, sort }}
+          tags={tags}
+          active={{ q, category, tag, roast, minPrice, maxPrice, sort }}
         />
 
         <div>

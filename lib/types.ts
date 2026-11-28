@@ -22,6 +22,14 @@ export interface Product {
   avg_rating: number;
   created_at: string;
   categories?: { id: string; name: string; slug: string } | null;
+  product_tags?: { tags: Tag }[] | null;
+}
+
+export interface Tag {
+  id: string;
+  name: string;
+  slug: string;
+  created_at?: string;
 }
 
 export interface Category {

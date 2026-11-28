@@ -67,6 +67,22 @@ export default function ProductCard({ product }: { product: Product }) {
           {product.name}
         </Link>
         <p className="text-xs text-coffee-500">{product.origin}</p>
+        {product.product_tags && product.product_tags.length > 0 && (
+          <div className="flex flex-wrap gap-1">
+            {product.product_tags
+              .filter((pt) => pt.tags)
+              .slice(0, 2)
+              .map((pt) => (
+                <Link
+                  key={pt.tags.id}
+                  href={`/products?tag=${pt.tags.slug}`}
+                  className="rounded-full bg-cream-dark px-2 py-0.5 text-[10px] text-coffee-600 transition hover:bg-coffee-100"
+                >
+                  {pt.tags.name}
+                </Link>
+              ))}
+          </div>
+        )}
         <RatingStars rating={product.avg_rating} />
         <div className="mt-auto flex items-center justify-between pt-2">
           <div className="flex flex-col">

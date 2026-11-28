@@ -1,10 +1,11 @@
 import { createClient } from "@/lib/supabase/server";
 import { getAdminClient } from "@/lib/supabase/admin";
-import type { Category, Order, Product, Review } from "@/lib/types";
+import type { Category, Order, Product, Review, Tag } from "@/lib/types";
 
 export interface ProductQuery {
   q?: string;
   category?: string;
+  tag?: string;
   roast?: string;
   minPrice?: number;
   maxPrice?: number;
@@ -43,6 +44,17 @@ export async function getCategories(): Promise<Category[]> {
   }, []);
 }
 
+export async function getTags(): Promise<Tag[]> {
+  return withClient(async (c) => {
+    const { data, error } = await c
+      .from("tags")
+      .select("*")
+      .order("name", { ascending: true });
+    if (error) throw error;
+    return (data ?? []) as Tag[];
+  }, []);
+}
+
 export async function getProducts(query: ProductQuery = {}): Promise<{
   items: Product[];
   total: number;
@@ -51,7 +63,10 @@ export async function getProducts(query: ProductQuery = {}): Promise<{
     async (c) => {
       let q = c
         .from("products")
-        .select("*, categories(id, name, slug)", { count: "exact" });
+        .select(
+          "*, categories(id, name, slug), product_tags(tags(id, name, slug))",
+          { count: "exact" },
+        );
 
       if (query.q) {
         const term = `%${query.q.trim()}%`;
@@ -60,6 +75,15 @@ export async function getProducts(query: ProductQuery = {}): Promise<{
         );
       }
       if (query.category) q = q.eq("categories.slug", query.category);
+      if (query.tag) {
+        // Filter on the FK directly — two-level embed filters return nulls.
+        const { data: tag } = await c
+          .from("tags")
+          .select("id")
+          .eq("slug", query.tag)
+          .maybeSingle();
+        if (tag) q = q.eq("product_tags.tag_id", tag.id);
+      }
       if (query.roast) q = q.eq("roast", query.roast);
       if (query.sort === "newest")
         q = q.order("created_at", { ascending: false });
@@ -96,7 +120,9 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
   return withClient(async (c) => {
     const { data, error } = await c
       .from("products")
-      .select("*, categories(id, name, slug)")
+      .select(
+        "*, categories(id, name, slug), product_tags(tags(id, name, slug))",
+      )
       .eq("slug", slug)
       .maybeSingle();
     if (error) throw error;
@@ -108,7 +134,9 @@ export async function getBestSellers(limit = 6): Promise<Product[]> {
   return withClient(async (c) => {
     const { data, error } = await c
       .from("products")
-      .select("*, categories(id, name, slug)")
+      .select(
+        "*, categories(id, name, slug), product_tags(tags(id, name, slug))",
+      )
       .eq("is_bestseller", true)
       .order("avg_rating", { ascending: false })
       .limit(limit);
@@ -121,7 +149,9 @@ export async function getNewProducts(limit = 10): Promise<Product[]> {
   return withClient(async (c) => {
     const { data, error } = await c
       .from("products")
-      .select("*, categories(id, name, slug)")
+      .select(
+        "*, categories(id, name, slug), product_tags(tags(id, name, slug))",
+      )
       .eq("is_new", true)
       .order("created_at", { ascending: false })
       .limit(limit);
@@ -137,7 +167,9 @@ export async function getRelatedProducts(
   return withClient(async (c) => {
     let q = c
       .from("products")
-      .select("*, categories(id, name, slug)")
+      .select(
+        "*, categories(id, name, slug), product_tags(tags(id, name, slug))",
+      )
       .neq("id", product.id)
       .limit(limit);
     if (product.category_id) q = q.eq("category_id", product.category_id);
@@ -194,7 +226,7 @@ export async function getAllProductsAdmin(): Promise<Product[]> {
   try {
     const { data, error } = await admin
       .from("products")
-      .select("*")
+      .select("*, categories(id, name, slug), product_tags(tags(id, name, slug))")
       .order("created_at", { ascending: false })
       .limit(500);
     if (error) throw error;
@@ -216,6 +248,75 @@ export async function getAllOrdersAdmin(): Promise<Order[]> {
       .limit(500);
     if (error) throw error;
     return (data ?? []) as Order[];
+  } catch (err) {
+    console.error("[supabase]", err);
+    return [];
+  }
+}
+
+export async function getAllTagsAdmin(): Promise<Tag[]> {
+  const admin = getAdminClient();
+  if (!admin) return [];
+  try {
+    const { data, error } = await admin
+      .from("tags")
+      .select("*")
+      .order("name", { ascending: true });
+    if (error) throw error;
+    return (data ?? []) as Tag[];
+  } catch (err) {
+    console.error("[supabase]", err);
+    return [];
+  }
+}
+
+export interface AdminUserRow {
+  id: string;
+  full_name: string | null;
+  phone: string | null;
+  is_admin: boolean;
+  email: string | null;
+  banned: boolean;
+  orders_count: number;
+  created_at: string;
+}
+
+export async function getAdminUsers(): Promise<AdminUserRow[]> {
+  const admin = getAdminClient();
+  if (!admin) return [];
+  try {
+    const [{ data: profiles }, { data: authUsers }, { data: orderRows }] =
+      await Promise.all([
+        admin
+          .from("profiles")
+          .select("id, full_name, phone, is_admin, created_at")
+          .limit(1000),
+        admin.auth.admin.listUsers({ perPage: 1000 }),
+        admin.from("orders").select("user_id").limit(10000),
+      ]);
+
+    const users = authUsers?.users ?? [];
+    const bannedIds = new Set(
+      users.filter((u) => u.banned_until).map((u) => u.id),
+    );
+    const orderCounts = new Map<string, number>();
+    for (const o of orderRows ?? []) {
+      orderCounts.set(o.user_id, (orderCounts.get(o.user_id) ?? 0) + 1);
+    }
+
+    return (profiles ?? []).map((p) => {
+      const u = users.find((x) => x.id === p.id);
+      return {
+        id: p.id,
+        full_name: p.full_name,
+        phone: p.phone,
+        is_admin: Boolean(p.is_admin),
+        email: u?.email ?? null,
+        banned: bannedIds.has(p.id),
+        orders_count: orderCounts.get(p.id) ?? 0,
+        created_at: p.created_at,
+      };
+    });
   } catch (err) {
     console.error("[supabase]", err);
     return [];

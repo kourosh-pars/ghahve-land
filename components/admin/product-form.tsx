@@ -5,7 +5,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { ImagePlus, Loader2, Save, Trash2, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import type { Category, Product } from "@/lib/types";
+import type { Category, Product, Tag } from "@/lib/types";
 import { Button, Field, Input, Select, Textarea } from "@/components/ui";
 
 const WEIGHTS = [250, 500, 1000];
@@ -13,9 +13,11 @@ const WEIGHTS = [250, 500, 1000];
 export default function ProductForm({
   initial,
   categories,
+  tags,
 }: {
   initial?: Product | null;
   categories: Category[];
+  tags: Tag[];
 }) {
   const router = useRouter();
   const [name, setName] = useState(initial?.name ?? "");
@@ -39,6 +41,9 @@ export default function ProductForm({
       initial?.prices.find((p) => p.weight_g === 1000)?.price.toString() ?? "",
   });
   const [images, setImages] = useState<string[]>(initial?.images ?? []);
+  const [tagIds, setTagIds] = useState<string[]>(
+    initial?.product_tags?.map((pt) => pt.tags.id) ?? [],
+  );
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
 
@@ -89,6 +94,7 @@ export default function ProductForm({
       is_new: isNew,
       is_bestseller: isBest,
       images,
+      tags: tagIds,
     };
 
     setSaving(true);
@@ -294,6 +300,38 @@ export default function ProductForm({
             />
             پرفروش
           </label>
+        </div>
+
+        <div className="rounded-3xl border border-coffee-100 bg-white p-6 shadow-card">
+          <h3 className="mb-3 text-sm font-bold text-coffee-900">
+            برچسب‌های محتوایی
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {tags.map((t) => {
+              const active = tagIds.includes(t.id);
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() =>
+                    setTagIds((ids) =>
+                      active ? ids.filter((x) => x !== t.id) : [...ids, t.id],
+                    )
+                  }
+                  className={
+                    active
+                      ? "rounded-full border border-coffee-900 bg-coffee-900 px-3 py-1.5 text-xs font-bold text-cream transition"
+                      : "rounded-full border border-coffee-200 bg-white px-3 py-1.5 text-xs font-medium text-coffee-600 transition hover:border-coffee-400"
+                  }
+                >
+                  {t.name}
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-2 text-[11px] text-coffee-400">
+            می‌توانید برچسب‌های جدید را از بخش «برچسب‌ها» بسازید.
+          </p>
         </div>
 
         <Button

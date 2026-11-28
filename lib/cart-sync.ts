@@ -25,13 +25,15 @@ export async function syncCartAfterLogin() {
           weight_g: l.weight_g,
           qty: l.qty,
         })),
-        { onConflict: "user_id,product_id,weight_g" }
+        { onConflict: "user_id,product_id,weight_g" },
       );
     }
 
     const { data } = await supabase
       .from("cart_items")
-      .select("product_id, weight_g, qty, products(id, slug, name, images, prices)")
+      .select(
+        "product_id, weight_g, qty, products(id, slug, name, images, prices)",
+      )
       .eq("user_id", user.id);
 
     const rows = data as

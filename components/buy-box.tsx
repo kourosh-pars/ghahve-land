@@ -17,6 +17,7 @@ import RatingStars from "@/components/rating-stars";
 import { useCartStore } from "@/store/cart";
 import { productImage } from "@/lib/product";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 export default function BuyBox({ product }: { product: Product }) {
   const [weight, setWeight] = useState(product.prices[0]?.weight_g ?? 0);
@@ -155,6 +156,26 @@ export default function BuyBox({ product }: { product: Product }) {
                 {n}
               </span>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* Tags */}
+      {product.product_tags && product.product_tags.length > 0 && (
+        <div>
+          <h3 className="mb-2.5 text-sm font-bold text-coffee-900">برچسب‌ها</h3>
+          <div className="flex flex-wrap gap-2">
+            {product.product_tags
+              .filter((pt) => pt.tags)
+              .map((pt) => (
+                <Link
+                  key={pt.tags.id}
+                  href={`/products?tag=${pt.tags.slug}`}
+                  className="rounded-full border border-coffee-200 px-3 py-1.5 text-xs font-medium text-coffee-700 transition hover:border-coffee-500"
+                >
+                  {pt.tags.name}
+                </Link>
+              ))}
           </div>
         </div>
       )}

@@ -2,13 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Package, ShoppingBag } from "lucide-react";
+import { LayoutDashboard, Package, ShoppingBag, Tags, FolderTree, Crown, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/admin", label: "داشبورد", icon: LayoutDashboard, exact: true },
   { href: "/admin/products", label: "محصولات", icon: Package },
+  { href: "/admin/categories", label: "دسته‌بندی‌ها", icon: FolderTree },
+  { href: "/admin/tags", label: "برچسب‌ها", icon: Tags },
+  { href: "/admin/bestsellers", label: "پرفروش‌ها", icon: Crown },
   { href: "/admin/orders", label: "سفارش‌ها", icon: ShoppingBag },
+  { href: "/admin/users", label: "کاربران", icon: Users },
 ];
 
 export default function AdminNav() {

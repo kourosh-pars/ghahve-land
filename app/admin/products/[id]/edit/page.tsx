@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAdminClient } from "@/lib/supabase/admin";
-import { getCategories } from "@/lib/data";
+import { getCategories, getTags } from "@/lib/data";
 import ProductForm from "@/components/admin/product-form";
 import type { Product } from "@/lib/types";
 
@@ -16,20 +16,20 @@ export default async function EditProductPage(
   if (admin) {
     const { data } = await admin
       .from("products")
-      .select("*")
+      .select("*, product_tags(tags(id, name, slug))")
       .eq("id", id)
       .maybeSingle();
     product = (data as Product) ?? null;
   }
   if (!product) notFound();
 
-  const categories = await getCategories();
+  const [categories, tags] = await Promise.all([getCategories(), getTags()]);
   return (
     <div>
       <h2 className="mb-6 text-lg font-extrabold text-coffee-950">
         ویرایش محصول
       </h2>
-      <ProductForm initial={product} categories={categories} />
+      <ProductForm initial={product} categories={categories} tags={tags} />
     </div>
   );
 }

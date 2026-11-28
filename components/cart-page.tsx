@@ -65,7 +65,7 @@ export default function CartPageClient() {
               >
                 <Link
                   href={`/products/${line.product.slug}`}
-                  className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-cream-dark"
+                  className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl bg-cream-dark sm:h-32 sm:w-32"
                 >
                   <Image
                     src={line.product.image ?? "/images/p1.svg"}

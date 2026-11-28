@@ -3,7 +3,7 @@
 import { SlidersHorizontal, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import type { Category } from "@/lib/types";
+import type { Category, Tag } from "@/lib/types";
 import { ROAST_OPTIONS, SORT_OPTIONS } from "@/lib/constants";
 import { qs } from "@/lib/qs";
 import { cn } from "@/lib/utils";
@@ -11,12 +11,15 @@ import { Button, Input, Select } from "@/components/ui";
 
 export default function ProductFilters({
   categories,
+  tags,
   active,
 }: {
   categories: Category[];
+  tags: Tag[];
   active: {
     q?: string;
     category?: string;
+    tag?: string;
     roast?: string;
     minPrice?: number;
     maxPrice?: number;
@@ -32,6 +35,7 @@ export default function ProductFilters({
     const next: Record<string, string | undefined> = {
       q: active.q || undefined,
       category: active.category,
+      tag: active.tag,
       roast: active.roast,
       minPrice: active.minPrice?.toString(),
       maxPrice: active.maxPrice?.toString(),
@@ -109,6 +113,30 @@ export default function ProductFilters({
           </button>
         ))}
       </FilterGroup>
+
+      {/* Tags */}
+      {tags.length > 0 && (
+        <FilterGroup title="برچسب‌ها">
+          <div className="flex flex-wrap gap-1.5">
+            {tags.map((t) => (
+              <button
+                key={t.id}
+                onClick={() =>
+                  apply({ tag: active.tag === t.slug ? undefined : t.slug })
+                }
+                className={cn(
+                  "rounded-full border px-3 py-1.5 text-xs font-medium transition",
+                  active.tag === t.slug
+                    ? "border-coffee-900 bg-coffee-900 text-cream"
+                    : "border-coffee-200 bg-white text-coffee-600 hover:border-coffee-400",
+                )}
+              >
+                {t.name}
+              </button>
+            ))}
+          </div>
+        </FilterGroup>
+      )}
 
       {/* Price range */}
       <FilterGroup title="محدوده قیمت (تومان)">

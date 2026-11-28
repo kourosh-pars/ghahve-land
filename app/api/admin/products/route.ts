@@ -23,13 +23,18 @@ export async function POST(request: Request) {
   if (!body)
     return NextResponse.json({ error: "invalid body" }, { status: 400 });
 
-  const { error } = await admin
+  const { tags, ...payload } = body;
+  const { data: product, error } = await admin
     .from("products")
-    .insert(body)
+    .insert(payload)
     .select("id")
     .single();
   if (error)
     return NextResponse.json({ error: error.message }, { status: 500 });
+
+  if (Array.isArray(tags) && product) {
+    await syncProductTags(admin, product.id, tags);
+  }
   return NextResponse.json({ ok: true });
 }
 
@@ -46,12 +51,25 @@ export async function PUT(request: Request) {
   const body = await request.json().catch(() => null);
   if (!body?.id)
     return NextResponse.json({ error: "invalid body" }, { status: 400 });
-  const { id, ...patch } = body;
+  const { id, tags, ...patch } = body;
 
   const { error } = await admin.from("products").update(patch).eq("id", id);
   if (error)
     return NextResponse.json({ error: error.message }, { status: 500 });
+
+  if (Array.isArray(tags)) {
+    await syncProductTags(admin, id, tags);
+  }
   return NextResponse.json({ ok: true });
+}
+
+async function syncProductTags(admin: NonNullable<ReturnType<typeof getAdminClient>>, productId: string, tagIds: string[]) {
+  await admin.from("product_tags").delete().eq("product_id", productId);
+  if (tagIds.length > 0) {
+    await admin
+      .from("product_tags")
+      .insert(tagIds.map((tag_id) => ({ product_id: productId, tag_id })));
+  }
 }
 
 export async function DELETE(request: Request) {
