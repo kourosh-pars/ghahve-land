@@ -48,56 +48,44 @@ SET row_security = off;
 -- Data for Name: cart_items; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.cart_items (id, user_id, product_id, weight_g, qty, created_at) FROM stdin;
-7	e5367ded-490d-46d0-9b15-ac329147c7f1	fe98af10-28bb-48b0-b624-0f85bf3cf6e1	1000	1	2026-11-28 08:59:03.270523+00
-\.
+INSERT INTO public.cart_items OVERRIDING SYSTEM VALUE VALUES (7, 'e5367ded-490d-46d0-9b15-ac329147c7f1', 'fe98af10-28bb-48b0-b624-0f85bf3cf6e1', 1000, 1, '2026-11-28 08:59:03.270523+00');
 
 
 --
 -- Data for Name: contact_messages; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.contact_messages (id, name, email, phone, subject, body, is_read, created_at) FROM stdin;
-\.
 
 
 --
 -- Data for Name: orders; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.orders (id, user_id, status, total_amount, shipping_fee, payable_amount, authority, ref_id, address, created_at, status_history) FROM stdin;
-e9282e46-9c09-4333-bfef-af21eed94c97	e5367ded-490d-46d0-9b15-ac329147c7f1	paid	420000	45000	465000	S000000000000000000000000000000128zl	23851601	{"city": "تهران", "phone": "09123456789", "address": "خیابان انقلاب، کوچه قهوه، پلاک ۱۰، واحد ۲", "province": "تهران", "full_name": "علی محمدی", "postal_code": ""}	2026-11-27 13:57:21.520252+00	[{"at": "2026-11-27T13:57:21.520252+00:00", "status": "paid"}]
-82202471-0bf3-4a6b-8e48-559b8e2d3c73	b41b13f0-72eb-4fbd-be77-f0ced94f7234	delivered	150000	45000	195000	S000000000000000000000000000000wyrro	25218301	{"city": "شیراز", "phone": "09338484796", "address": "قدوسی غربی", "province": "فارس", "full_name": "اشکان صادقی", "postal_code": ""}	2026-11-28 08:42:20.22214+00	[{"at": "2026-11-28T08:42:20.22214+00:00", "status": "processing"}, {"at": "2026-11-28T08:54:47.042726+00:00", "status": "shipped"}, {"at": "2026-11-28T09:00:53.589925+00:00", "status": "delivered"}]
-\.
+INSERT INTO public.orders VALUES ('e9282e46-9c09-4333-bfef-af21eed94c97', 'e5367ded-490d-46d0-9b15-ac329147c7f1', 'paid', 420000, 45000, 465000, 'S000000000000000000000000000000128zl', '23851601', '{"city": "تهران", "phone": "09123456789", "address": "خیابان انقلاب، کوچه قهوه، پلاک ۱۰، واحد ۲", "province": "تهران", "full_name": "علی محمدی", "postal_code": ""}', '2026-11-27 13:57:21.520252+00', '[{"at": "2026-11-27T13:57:21.520252+00:00", "status": "paid"}]');
+INSERT INTO public.orders VALUES ('82202471-0bf3-4a6b-8e48-559b8e2d3c73', 'b41b13f0-72eb-4fbd-be77-f0ced94f7234', 'delivered', 150000, 45000, 195000, 'S000000000000000000000000000000wyrro', '25218301', '{"city": "شیراز", "phone": "09338484796", "address": "قدوسی غربی", "province": "فارس", "full_name": "اشکان صادقی", "postal_code": ""}', '2026-11-28 08:42:20.22214+00', '[{"at": "2026-11-28T08:42:20.22214+00:00", "status": "processing"}, {"at": "2026-11-28T08:54:47.042726+00:00", "status": "shipped"}, {"at": "2026-11-28T09:00:53.589925+00:00", "status": "delivered"}]');
 
 
 --
 -- Data for Name: order_items; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.order_items (id, order_id, product_id, name, weight_g, qty, unit_price, line_total) FROM stdin;
-1	e9282e46-9c09-4333-bfef-af21eed94c97	\N	قهوه اتیوپی یرگاشف	250	1	225000	225000
-2	e9282e46-9c09-4333-bfef-af21eed94c97	\N	قهوه کلمبیا سوپریمو	250	1	195000	195000
-3	82202471-0bf3-4a6b-8e48-559b8e2d3c73	fe98af10-28bb-48b0-b624-0f85bf3cf6e1	کاپوچینو لترا ساده ۱.۵ کیلوگرم	1000	1	150000	150000
-\.
+INSERT INTO public.order_items OVERRIDING SYSTEM VALUE VALUES (1, 'e9282e46-9c09-4333-bfef-af21eed94c97', NULL, 'قهوه اتیوپی یرگاشف', 250, 1, 225000, 225000);
+INSERT INTO public.order_items OVERRIDING SYSTEM VALUE VALUES (2, 'e9282e46-9c09-4333-bfef-af21eed94c97', NULL, 'قهوه کلمبیا سوپریمو', 250, 1, 195000, 195000);
+INSERT INTO public.order_items OVERRIDING SYSTEM VALUE VALUES (3, '82202471-0bf3-4a6b-8e48-559b8e2d3c73', 'fe98af10-28bb-48b0-b624-0f85bf3cf6e1', 'کاپوچینو لترا ساده ۱.۵ کیلوگرم', 1000, 1, 150000, 150000);
 
 
 --
 -- Data for Name: profiles; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.profiles (id, full_name, phone, is_admin, created_at) FROM stdin;
-e5367ded-490d-46d0-9b15-ac329147c7f1	مدیر فروشگاه	\N	t	2026-11-27 13:51:09.252966+00
-b41b13f0-72eb-4fbd-be77-f0ced94f7234	اشکان صادقی	\N	f	2026-11-28 08:40:54.547557+00
-\.
+INSERT INTO public.profiles VALUES ('e5367ded-490d-46d0-9b15-ac329147c7f1', 'مدیر فروشگاه', NULL, true, '2026-11-27 13:51:09.252966+00');
+INSERT INTO public.profiles VALUES ('b41b13f0-72eb-4fbd-be77-f0ced94f7234', 'اشکان صادقی', NULL, false, '2026-11-28 08:40:54.547557+00');
 
 
 --
 -- Data for Name: reviews; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.reviews (id, product_id, user_id, rating, comment, created_at) FROM stdin;
-\.
 
 
 --

@@ -3,14 +3,22 @@
 This folder contains a complete export of the local (self-hosted) database so
 the live Vercel deployment can talk to a hosted Supabase project.
 
-| File | What it is |
-| --- | --- |
-| `ghahveland_full.sql` | **Everything you need in one file**: all `public` tables, indexes, functions, triggers, RLS policies, storage buckets + policies, the signup trigger, plus the full catalog data (8 categories, 8 tags, 15 brands, 122 products). |
-| `01_schema.sql` | Schema only (same DDL, no data) — for reference. |
-| `02_catalog_data.sql` | Catalog data only (`COPY` statements) — for reference. |
-| `03_user_data_optional.sql` | Profiles / orders / order items / cart / reviews / contact messages. **Optional** — see the note below. |
+| File                        | What it is                                                                                                                                                                                                                        |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ghahveland_full.sql`       | **Everything you need in one file**: all `public` tables, indexes, functions, triggers, RLS policies, storage buckets + policies, the signup trigger, plus the full catalog data (8 categories, 8 tags, 15 brands, 122 products). |
+| `01_schema.sql`             | Schema only (same DDL, no data) — for reference.                                                                                                                                                                                  |
+| `02_catalog_data.sql`       | Catalog data only (plain `INSERT` statements) — for reference.                                                                                                                                                                    |
+| `03_user_data_optional.sql` | Profiles / orders / order items / cart / reviews / contact messages. **Optional** — see the note below.                                                                                                                           |
 
 Nothing secret is included: no auth users, no passwords, no API keys.
+
+> **SQL-Editor safe:** all data is written as `INSERT` statements (there are no
+> `COPY … FROM stdin` blocks), so the file runs in Dashboard → SQL Editor as
+> well as in `psql`.
+>
+> **Re-runnable:** the script starts by dropping the app's tables/functions in
+> `public`, so if a run is interrupted you can simply execute it again. Don't run
+> it on a database whose data you want to keep.
 
 ---
 
@@ -35,7 +43,7 @@ policies, the `on_auth_user_created` trigger and the `mark_order_paid()` RPC.
 Use this if you prefer a plain SQL import / the dashboard SQL editor.
 
 1. Copy the **connection string** from Supabase Dashboard →
-   Project Settings → Database → *Connection string* (use the **Session pooler**
+   Project Settings → Database → _Connection string_ (use the **Session pooler**
    URI on port `5432` or `6543`).
 2. Run:
 
@@ -43,8 +51,16 @@ Use this if you prefer a plain SQL import / the dashboard SQL editor.
 psql "<connection-string>" -v ON_ERROR_STOP=1 -f supabase/export/ghahveland_full.sql
 ```
 
-Or paste the file contents into Dashboard → **SQL Editor** (it is ~200 KB;
-splitting it in 2–3 parts works if the editor complains).
+Or paste the file contents into Dashboard → **SQL Editor**. If the editor
+reports a timeout, run it in three parts, each in its own query:
+
+1. everything from the top down to the line
+   `-- Catalog data (categories, tags, brands, 122 products)` (schema + policies),
+2. everything after that line (the `INSERT` statements),
+3. the final `commit;`.
+
+The export installs `pg_trgm` into the `extensions` schema if it isn't enabled
+yet — it powers the Persian product search indexes.
 
 > ⚠️ Don't mix the two paths. If you import the SQL file, the
 > `supabase_migrations` history stays empty and a later `db push` will fail with
@@ -80,15 +96,15 @@ A profile row is created automatically by the `on_auth_user_created` trigger.
 
 ## Vercel environment variables
 
-| Variable | Value |
-| --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | `https://<project-ref>.supabase.co` |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings → API → **anon public** |
-| `SUPABASE_SERVICE_ROLE_KEY` | Project Settings → API → **service_role** (server only — never expose it to the browser) |
-| `NEXT_PUBLIC_SITE_URL` | `https://your-domain.example` (no trailing slash) |
-| `ZARINPAL_MERCHANT_ID` | your merchant id |
-| `ZARINPAL_SANDBOX` | `false` in production |
-| `ADMIN_API_TOKEN` | optional shared token that `/api/admin/*` also requires |
+| Variable                        | Value                                                                                    |
+| ------------------------------- | ---------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`      | `https://<project-ref>.supabase.co`                                                      |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings → API → **anon public**                                                 |
+| `SUPABASE_SERVICE_ROLE_KEY`     | Project Settings → API → **service_role** (server only — never expose it to the browser) |
+| `NEXT_PUBLIC_SITE_URL`          | `https://your-domain.example` (no trailing slash)                                        |
+| `ZARINPAL_MERCHANT_ID`          | your merchant id                                                                         |
+| `ZARINPAL_SANDBOX`              | `false` in production                                                                    |
+| `ADMIN_API_TOKEN`               | optional shared token that `/api/admin/*` also requires                                  |
 
 `NEXT_PUBLIC_SITE_URL` is used for the Zarinpal callback
 (`${NEXT_PUBLIC_SITE_URL}/payment/result`) and for absolute URLs in
@@ -106,7 +122,7 @@ Dashboard → **Authentication → URL Configuration**, mirroring
 - **Site URL**: `https://your-domain.example`
 - **Redirect URLs**: `https://your-domain.example/**` (and
   `http://localhost:3000/**` if you want to keep testing locally)
-- **Providers → Email**: turn *Confirm email* off if you want the same signup
+- **Providers → Email**: turn _Confirm email_ off if you want the same signup
   behaviour as local (the app doesn't gate on confirmation).
 
 ## Storage
