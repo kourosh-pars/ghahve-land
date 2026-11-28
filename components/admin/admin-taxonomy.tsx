@@ -164,10 +164,19 @@ export default function AdminTaxonomy({
           )}
           <div className="flex gap-2 sm:col-span-2 lg:col-span-4">
             <Button type="submit" size="sm" disabled={busy}>
-              {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
+              {busy ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Check className="h-4 w-4" />
+              )}
               ذخیره
             </Button>
-            <Button type="button" size="sm" variant="ghost" onClick={() => setShowNew(false)}>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              onClick={() => setShowNew(false)}
+            >
               <X className="h-4 w-4" />
               انصراف
             </Button>
@@ -186,20 +195,28 @@ export default function AdminTaxonomy({
               <Input
                 className="w-auto min-w-40 flex-1"
                 value={edit?.name ?? ""}
-                onChange={(e) => setEdit((ed) => (ed ? { ...ed, name: e.target.value } : ed))}
+                onChange={(e) =>
+                  setEdit((ed) => (ed ? { ...ed, name: e.target.value } : ed))
+                }
               />
               <Input
                 className="w-auto min-w-32 flex-1"
                 dir="ltr"
                 value={edit?.slug ?? ""}
-                onChange={(e) => setEdit((ed) => (ed ? { ...ed, slug: e.target.value } : ed))}
+                onChange={(e) =>
+                  setEdit((ed) => (ed ? { ...ed, slug: e.target.value } : ed))
+                }
               />
               {kind === "categories" && (
                 <>
                   <Input
                     className="w-24"
                     value={edit?.icon ?? ""}
-                    onChange={(e) => setEdit((ed) => (ed ? { ...ed, icon: e.target.value } : ed))}
+                    onChange={(e) =>
+                      setEdit((ed) =>
+                        ed ? { ...ed, icon: e.target.value } : ed,
+                      )
+                    }
                   />
                   <Input
                     type="number"
@@ -207,7 +224,9 @@ export default function AdminTaxonomy({
                     className="w-24 text-left"
                     value={edit?.sort?.toString() ?? "0"}
                     onChange={(e) =>
-                      setEdit((ed) => (ed ? { ...ed, sort: Number(e.target.value) || 0 } : ed))
+                      setEdit((ed) =>
+                        ed ? { ...ed, sort: Number(e.target.value) || 0 } : ed,
+                      )
                     }
                   />
                 </>
@@ -246,7 +265,9 @@ export default function AdminTaxonomy({
                 </p>
               </div>
               {kind === "categories" && (
-                <span className="text-xs text-coffee-400">ترتیب: {faNum(row.sort ?? 0)}</span>
+                <span className="text-xs text-coffee-400">
+                  ترتیب: {faNum(row.sort ?? 0)}
+                </span>
               )}
               <div className="flex gap-2">
                 <button

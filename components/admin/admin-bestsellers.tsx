@@ -13,11 +13,18 @@ import { cn } from "@/lib/utils";
  *  - پرفروش (is_bestseller) → appears in the hero top-sellers slider
  *  - جدید (is_new) → appears in the new-products carousel
  */
-export default function AdminBestsellers({ products }: { products: Product[] }) {
+export default function AdminBestsellers({
+  products,
+}: {
+  products: Product[];
+}) {
   const router = useRouter();
   const [busyId, setBusyId] = useState<string | null>(null);
 
-  const toggle = async (product: Product, field: "is_bestseller" | "is_new") => {
+  const toggle = async (
+    product: Product,
+    field: "is_bestseller" | "is_new",
+  ) => {
     setBusyId(product.id);
     const res = await fetch("/api/admin/products", {
       method: "PUT",
@@ -40,8 +47,8 @@ export default function AdminBestsellers({ products }: { products: Product[] }) 
         مدیریت پرفروش‌ها و جدیدها
       </h2>
       <p className="mb-5 text-xs text-coffee-400">
-        محصولات «پرفروش» در اسلایدر صفحه اصلی و «جدید» در کاروسل تازه‌رسیده‌ها نمایش
-        داده می‌شوند.
+        محصولات «پرفروش» در اسلایدر صفحه اصلی و «جدید» در کاروسل تازه‌رسیده‌ها
+        نمایش داده می‌شوند.
       </p>
       <div className="space-y-2">
         {products.map((p) => (
@@ -59,7 +66,9 @@ export default function AdminBestsellers({ products }: { products: Product[] }) 
               />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-bold text-coffee-950">{p.name}</p>
+              <p className="truncate text-sm font-bold text-coffee-950">
+                {p.name}
+              </p>
               <p className="text-[11px] text-coffee-400">
                 {p.categories?.name ?? "بدون دسته"} · موجودی {p.stock}
               </p>

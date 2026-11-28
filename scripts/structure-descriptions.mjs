@@ -64,7 +64,9 @@ function sqlString(value) {
 
 function build(row) {
   const raw = /^#{2,}/m.test(row.description ?? "")
-    ? (/(## درباره این قهوه\s*\n+)([\s\S]*?)(?=\n+## |$)/.exec(row.description)?.[2] ?? "")
+    ? (/(## درباره این قهوه\s*\n+)([\s\S]*?)(?=\n+## |$)/.exec(
+        row.description,
+      )?.[2] ?? "")
     : row.description;
   const intro = dedupeSentences(normalize(raw));
   const paragraphs = [];
@@ -134,6 +136,7 @@ const sql = [
 ].join("\n");
 
 const target =
-  process.argv[2] ?? "supabase/migrations/20261128000005_structure_descriptions.sql";
+  process.argv[2] ??
+  "supabase/migrations/20261128000005_structure_descriptions.sql";
 writeFileSync(target, sql, "utf8");
 console.log(`Wrote ${target} with ${updates.length} updates`);

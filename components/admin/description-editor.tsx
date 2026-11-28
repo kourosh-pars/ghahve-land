@@ -49,7 +49,12 @@ const TOOLS: Insert[] = [
     block:
       "\n| ویژگی | مقدار |\n| --- | --- |\n| خاستگاه | برزیل |\n| درجه رُست | متوسط |\n",
   },
-  { key: "quote", label: "نقل‌قول", icon: Quote, block: "\n> یک نکته مهم درباره این قهوه\n" },
+  {
+    key: "quote",
+    label: "نقل‌قول",
+    icon: Quote,
+    block: "\n> یک نکته مهم درباره این قهوه\n",
+  },
   { key: "hr", label: "خط جداکننده", icon: Minus, block: "\n---\n" },
   {
     key: "p",

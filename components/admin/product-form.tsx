@@ -29,7 +29,9 @@ export default function ProductForm({
   const [description, setDescription] = useState(initial?.description ?? "");
   const [origin, setOrigin] = useState(initial?.origin ?? "");
   const [brand, setBrand] = useState(initial?.brand ?? "قهوه‌لند");
-  const [brandSlug, setBrandSlug] = useState(initial?.brand_slug ?? "ghahveland");
+  const [brandSlug, setBrandSlug] = useState(
+    initial?.brand_slug ?? "ghahveland",
+  );
   const [roast, setRoast] = useState(initial?.roast ?? "متوسط");
   const [process, setProcess] = useState(initial?.process ?? "");
   const [notes, setNotes] = useState(initial?.flavor_notes?.join("، ") ?? "");
@@ -230,7 +232,10 @@ export default function ProductForm({
               label="توضیحات محصول"
               hint="با ابزار بالا عنوان، لیست و جدول اضافه کنید؛ پیش‌نمایش همان چیزی است که مشتری می‌بیند"
             >
-              <DescriptionEditor value={description} onChange={setDescription} />
+              <DescriptionEditor
+                value={description}
+                onChange={setDescription}
+              />
             </Field>
           </div>
         </div>

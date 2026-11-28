@@ -2,7 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Package, ShoppingBag, Tags, FolderTree, Crown, Users, Store } from "lucide-react";
+import {
+  LayoutDashboard,
+  Package,
+  ShoppingBag,
+  Tags,
+  FolderTree,
+  Crown,
+  Users,
+  Store,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const links = [

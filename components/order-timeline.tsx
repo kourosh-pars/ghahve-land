@@ -1,10 +1,6 @@
 import { Check, Circle, X } from "lucide-react";
 import { jalaliDateTime } from "@/lib/format";
-import {
-  ORDER_STATUS_FA,
-  ORDER_STEPS,
-  ORDER_STEP_DESC,
-} from "@/lib/constants";
+import { ORDER_STATUS_FA, ORDER_STEPS, ORDER_STEP_DESC } from "@/lib/constants";
 import type { OrderStatusEvent } from "@/lib/types";
 import { cn } from "@/lib/utils";
 

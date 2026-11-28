@@ -57,9 +57,7 @@ export default async function ProductsPage(props: PageProps<"/products">) {
   ]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const activeBrand = brand
-    ? brands.find((b) => b.slug === brand)
-    : undefined;
+  const activeBrand = brand ? brands.find((b) => b.slug === brand) : undefined;
 
   const pageLink = (p: number) =>
     `/products${qs({
@@ -107,7 +105,17 @@ export default async function ProductsPage(props: PageProps<"/products">) {
           categories={categories}
           brands={brands}
           tags={tags}
-          active={{ q, category, tag, brand, roast, weight, minPrice, maxPrice, sort }}
+          active={{
+            q,
+            category,
+            tag,
+            brand,
+            roast,
+            weight,
+            minPrice,
+            maxPrice,
+            sort,
+          }}
         />
 
         <div>

@@ -19,7 +19,11 @@ interface CarouselProps {
  * - Mouse: the vertical wheel scrolls the track horizontally while hovering,
  *   and is released back to the page as soon as either end is reached.
  */
-export default function Carousel({ children, className, label }: CarouselProps) {
+export default function Carousel({
+  children,
+  className,
+  label,
+}: CarouselProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);

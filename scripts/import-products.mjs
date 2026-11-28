@@ -127,12 +127,48 @@ function cleanName(raw) {
 
 /* ---------------------------- slugify ---------------------------- */
 const MAP = {
-  آ: "a", ا: "a", ب: "b", پ: "p", ت: "t", ث: "s", ج: "j", چ: "ch",
-  ح: "h", خ: "kh", د: "d", ذ: "z", ر: "r", ز: "z", ژ: "zh", س: "s",
-  ش: "sh", ص: "s", ض: "z", ط: "t", ظ: "z", ع: "a", غ: "gh", ف: "f",
-  ق: "gh", ک: "k", ك: "k", گ: "g", ل: "l", م: "m", ن: "n", و: "v",
-  ه: "h", ی: "y", ي: "y", ئ: "y", ء: "", أ: "a", إ: "e", ؤ: "o",
-  ة: "h", ى: "a",
+  آ: "a",
+  ا: "a",
+  ب: "b",
+  پ: "p",
+  ت: "t",
+  ث: "s",
+  ج: "j",
+  چ: "ch",
+  ح: "h",
+  خ: "kh",
+  د: "d",
+  ذ: "z",
+  ر: "r",
+  ز: "z",
+  ژ: "zh",
+  س: "s",
+  ش: "sh",
+  ص: "s",
+  ض: "z",
+  ط: "t",
+  ظ: "z",
+  ع: "a",
+  غ: "gh",
+  ف: "f",
+  ق: "gh",
+  ک: "k",
+  ك: "k",
+  گ: "g",
+  ل: "l",
+  م: "m",
+  ن: "n",
+  و: "v",
+  ه: "h",
+  ی: "y",
+  ي: "y",
+  ئ: "y",
+  ء: "",
+  أ: "a",
+  إ: "e",
+  ؤ: "o",
+  ة: "h",
+  ى: "a",
 };
 const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
 
@@ -147,7 +183,8 @@ function slugify(name) {
     else out += "-";
   }
   out = out.replace(/-+/g, "-").replace(/^-|-$/g, "");
-  if (!out) out = "p-" + createHash("md5").update(name).digest("hex").slice(0, 8);
+  if (!out)
+    out = "p-" + createHash("md5").update(name).digest("hex").slice(0, 8);
   return out.slice(0, 70);
 }
 
@@ -161,7 +198,17 @@ function guessWeight(name) {
   return 1000;
 }
 
-const SUFFIXES = ["7030", "8020", "6040", "5050", "4060", "644", "100", "70", "90"];
+const SUFFIXES = [
+  "7030",
+  "8020",
+  "6040",
+  "5050",
+  "4060",
+  "644",
+  "100",
+  "70",
+  "90",
+];
 
 function decodePrice(raw, name) {
   const s = String(raw ?? "").trim();
@@ -181,7 +228,8 @@ function decodePrice(raw, name) {
     }
   }
 
-  if (/^\d{5,8}$/.test(s)) return { weight_g: guessWeight(name), price: Number(s) };
+  if (/^\d{5,8}$/.test(s))
+    return { weight_g: guessWeight(name), price: Number(s) };
 
   // concatenated ranges like 3000000132510000 -> take the first 6-7 digits
   m = s.match(/^(\d{6,7})\d+$/);
@@ -193,14 +241,24 @@ function decodePrice(raw, name) {
 /* --------------------------- categorization --------------------------- */
 const NON_BEAN = [
   { cat: "tea", test: /چای|دمنوش|ماچا/ },
-  { cat: "instant", test: /هات چاکلت|کاپوچینو|کافی میکس|کافی ۳|کافی 3|کافی ۱|رکو کافی|ارکو کافی|شیر کاکائو/ },
-  { cat: "gear", test: /لیوان|پیچر|ناک باکس|کوری|قهوه جوش|قوری|تمپر|پودر بک واش|کف|دستگاه|اسپرسو ساز|ماشین/ },
+  {
+    cat: "instant",
+    test: /هات چاکلت|کاپوچینو|کافی میکس|کافی ۳|کافی 3|کافی ۱|رکو کافی|ارکو کافی|شیر کاکائو/,
+  },
+  {
+    cat: "gear",
+    test: /لیوان|پیچر|ناک باکس|کوری|قهوه جوش|قوری|تمپر|پودر بک واش|کف|دستگاه|اسپرسو ساز|ماشین/,
+  },
   { cat: "care", test: /شوینده|شستشوی|مایع/ },
 ];
 
 function pickCategory(name) {
   for (const n of NON_BEAN) if (n.test.test(name)) return n.cat;
-  if (/میکس|ترکیب|۷۰\s*ربوستا|۸۰\s*ربوستا|۹۰\s*ربوستا|۵۰\s*ربوستا|۶۰\s*ربوستا/.test(name))
+  if (
+    /میکس|ترکیب|۷۰\s*ربوستا|۸۰\s*ربوستا|۹۰\s*ربوستا|۵۰\s*ربوستا|۶۰\s*ربوستا/.test(
+      name,
+    )
+  )
     return "blends";
   if (/ربوستا/.test(name)) return "robusta";
   if (/عربیکا/.test(name)) return "arabica";
@@ -208,16 +266,29 @@ function pickCategory(name) {
 }
 
 const ORIGINS = [
-  ["اتیوپی", "اتیوپی"], ["کلمبیا", "کلمبیا"], ["برزیل", "برزیل"],
-  ["کنیا", "کنیا"], ["اندونزی", "اندونزی"], ["ویتنام", "ویتنام"],
-  ["اوگاندا", "اوگاندا"], ["هند", "هند"], ["تانزانیا", "تانزانیا"],
-  ["رواندا", "رواندا"], ["نیکاراگوئه", "نیکاراگوئه"], ["گواتمالا", "گواتمالا"],
-  ["کاستاریکا", "کاستاریکا"], ["پاناما", "پاناما"], ["پرو", "پرو"],
+  ["اتیوپی", "اتیوپی"],
+  ["کلمبیا", "کلمبیا"],
+  ["برزیل", "برزیل"],
+  ["کنیا", "کنیا"],
+  ["اندونزی", "اندونزی"],
+  ["ویتنام", "ویتنام"],
+  ["اوگاندا", "اوگاندا"],
+  ["هند", "هند"],
+  ["تانزانیا", "تانزانیا"],
+  ["رواندا", "رواندا"],
+  ["نیکاراگوئه", "نیکاراگوئه"],
+  ["گواتمالا", "گواتمالا"],
+  ["کاستاریکا", "کاستاریکا"],
+  ["پاناما", "پاناما"],
+  ["پرو", "پرو"],
 ];
 
 function pickOrigin(name) {
   for (const [k, v] of ORIGINS) if (name.includes(k)) return v;
-  if (/میکس|ترکیب|ربوستا/.test(name) && !ORIGINS.some(([k]) => name.includes(k)))
+  if (
+    /میکس|ترکیب|ربوستا/.test(name) &&
+    !ORIGINS.some(([k]) => name.includes(k))
+  )
     return "ترکیبی";
   return "نامشخص";
 }
@@ -280,10 +351,13 @@ for (const r of rows) {
     imageUrls = [];
   }
   imageUrls = imageUrls.filter(
-    (u) => typeof u === "string" && u.startsWith("http") && !u.startsWith("data:"),
+    (u) =>
+      typeof u === "string" && u.startsWith("http") && !u.startsWith("data:"),
   );
   // prefer full-size over 185x185 thumbnails
-  imageUrls.sort((a, b) => Number(a.includes("185x185")) - Number(b.includes("185x185")));
+  imageUrls.sort(
+    (a, b) => Number(a.includes("185x185")) - Number(b.includes("185x185")),
+  );
   imageUrls = [...new Set(imageUrls)].slice(0, 2);
 
   const cat = pickCategory(name);
@@ -322,7 +396,14 @@ for (const r of rows) {
   .slice(0, 8)
   .forEach((p) => (p.is_new = true));
 
-const BEST = ["زورو", "جک و دانه", "شنل قرمزی", "دون کیشوت", "شازده کوچولو", "هانسل"];
+const BEST = [
+  "زورو",
+  "جک و دانه",
+  "شنل قرمزی",
+  "دون کیشوت",
+  "شازده کوچولو",
+  "هانسل",
+];
 for (const p of products) {
   if (BEST.some((b) => p.name.includes(b)) && p.prices[0].weight_g === 1000) {
     p.is_bestseller = true;
@@ -334,7 +415,9 @@ console.error("downloading images…");
 await withLimit(products, 8, async (p) => {
   for (let k = 0; k < p.imageUrls.length; k++) {
     const url = p.imageUrls[k];
-    const ext = (url.match(/\.(jpe?g|png|webp)(\?|$)/i)?.[1] ?? "jpg").toLowerCase().replace("jpeg", "jpg");
+    const ext = (url.match(/\.(jpe?g|png|webp)(\?|$)/i)?.[1] ?? "jpg")
+      .toLowerCase()
+      .replace("jpeg", "jpg");
     const file = `${p.slug}-${k + 1}.${ext === "webp" ? "webp" : ext}`;
     const out = join(IMG_DIR, file);
     if (existsSync(out)) {
@@ -350,7 +433,10 @@ await withLimit(products, 8, async (p) => {
 /* --------------------------- emit SQL --------------------------- */
 const esc = (s) => String(s).replace(/'/g, "''");
 const json = (o) => esc(JSON.stringify(o));
-const arr = (a) => (a.length ? `ARRAY[${a.map((x) => `'${esc(x)}'`).join(",")}]` : "ARRAY[]::text[]");
+const arr = (a) =>
+  a.length
+    ? `ARRAY[${a.map((x) => `'${esc(x)}'`).join(",")}]`
+    : "ARRAY[]::text[]";
 
 let sql = `-- Imported product catalog (${products.length} items).
 -- Source list cleaned: no third-party brand names or URLs.
@@ -386,9 +472,20 @@ on conflict (slug) do nothing;
 `;
 }
 
-writeFileSync(join(root, "supabase", "migrations", "20261128000001_import_products.sql"), sql);
+writeFileSync(
+  join(root, "supabase", "migrations", "20261128000001_import_products.sql"),
+  sql,
+);
 
 console.error("done:");
 console.error(`  products: ${products.length}`);
-console.error(`  with downloaded images: ${products.filter((p) => p.images[0].startsWith("/images/imported")).length}`);
-console.error(`  categories:`, products.reduce((acc, p) => ((acc[p.category] = (acc[p.category] ?? 0) + 1), acc), {}));
+console.error(
+  `  with downloaded images: ${products.filter((p) => p.images[0].startsWith("/images/imported")).length}`,
+);
+console.error(
+  `  categories:`,
+  products.reduce(
+    (acc, p) => ((acc[p.category] = (acc[p.category] ?? 0) + 1), acc),
+    {},
+  ),
+);

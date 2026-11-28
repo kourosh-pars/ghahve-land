@@ -223,7 +223,10 @@ export default function AdminBrands({ items }: { items: BrandSummary[] }) {
         />
       </Field>
       <div className="sm:col-span-2">
-        <Field label="لوگوی برند" hint="PNG یا SVG با پس‌زمینه شفاف بهترین نتیجه را دارد">
+        <Field
+          label="لوگوی برند"
+          hint="PNG یا SVG با پس‌زمینه شفاف بهترین نتیجه را دارد"
+        >
           {logoPicker(d.logo_url, (logo_url) => set({ ...d, logo_url }))}
         </Field>
       </div>
@@ -263,9 +266,7 @@ export default function AdminBrands({ items }: { items: BrandSummary[] }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-extrabold text-coffee-950">
-            برندها
-          </h2>
+          <h2 className="text-lg font-extrabold text-coffee-950">برندها</h2>
           <p className="mt-1 text-xs text-coffee-500">
             {faNum(items.length)} برند — با لوگو، توضیح و ترتیب نمایش
           </p>

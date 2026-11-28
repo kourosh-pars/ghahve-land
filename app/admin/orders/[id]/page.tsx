@@ -79,8 +79,8 @@ export default async function AdminOrderDetailPage(
             </Badge>
           </h2>
           <p className="mt-1 text-xs text-coffee-500">
-            ثبت شده در {jalaliDateTime(order.created_at)} ·{" "}
-            {faNum(totalItems)} قلم کالا
+            ثبت شده در {jalaliDateTime(order.created_at)} · {faNum(totalItems)}{" "}
+            قلم کالا
           </p>
         </div>
         <div className="text-end">
@@ -177,11 +177,7 @@ export default async function AdminOrderDetailPage(
                 label="وضعیت پرداخت"
                 value={ORDER_STATUS_FA[order.status] ?? order.status}
               />
-              <Row
-                label="کد پیگیری (RefID)"
-                value={order.ref_id ?? "—"}
-                mono
-              />
+              <Row label="کد پیگیری (RefID)" value={order.ref_id ?? "—"} mono />
               <Row
                 label="شناسه تراکنش (Authority)"
                 value={order.authority ?? "—"}

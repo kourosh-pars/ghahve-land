@@ -281,7 +281,9 @@ export function RichText({
 }) {
   const blocks = parseRichText(text);
   if (!blocks.length) {
-    return <p className={cn("text-sm text-coffee-400", className)}>{emptyText}</p>;
+    return (
+      <p className={cn("text-sm text-coffee-400", className)}>{emptyText}</p>
+    );
   }
   return (
     <div className={cn("space-y-4 text-sm", className)}>

@@ -33,7 +33,10 @@ function errorMessage(code: string | undefined, message: string) {
 export async function POST(request: Request) {
   const admin = getAdminClient();
   if (!admin)
-    return NextResponse.json({ error: "backend not configured" }, { status: 500 });
+    return NextResponse.json(
+      { error: "backend not configured" },
+      { status: 500 },
+    );
   const body = (await request.json().catch(() => null)) as BrandPayload | null;
   const patch = body ? clean(body) : {};
   if (!patch.name || !patch.slug) {
@@ -55,7 +58,10 @@ export async function POST(request: Request) {
 export async function PUT(request: Request) {
   const admin = getAdminClient();
   if (!admin)
-    return NextResponse.json({ error: "backend not configured" }, { status: 500 });
+    return NextResponse.json(
+      { error: "backend not configured" },
+      { status: 500 },
+    );
   const body = (await request.json().catch(() => null)) as
     | (BrandPayload & { id?: string })
     | null;
@@ -80,10 +86,12 @@ export async function PUT(request: Request) {
 export async function DELETE(request: Request) {
   const admin = getAdminClient();
   if (!admin)
-    return NextResponse.json({ error: "backend not configured" }, { status: 500 });
+    return NextResponse.json(
+      { error: "backend not configured" },
+      { status: 500 },
+    );
   const id = new URL(request.url).searchParams.get("id");
-  if (!id)
-    return NextResponse.json({ error: "id required" }, { status: 400 });
+  if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });
 
   // remove the stored logo file as well (best effort)
   const { data } = await admin
@@ -94,7 +102,8 @@ export async function DELETE(request: Request) {
   const logo = data?.logo_url as string | null | undefined;
   if (logo?.includes("/object/public/brands/")) {
     const path = logo.split("/object/public/brands/")[1];
-    if (path) await admin.storage.from("brands").remove([decodeURIComponent(path)]);
+    if (path)
+      await admin.storage.from("brands").remove([decodeURIComponent(path)]);
   }
 
   const { error } = await admin.from("brands").delete().eq("id", id);

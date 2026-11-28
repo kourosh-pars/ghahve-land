@@ -63,7 +63,11 @@ export async function PUT(request: Request) {
   return NextResponse.json({ ok: true });
 }
 
-async function syncProductTags(admin: NonNullable<ReturnType<typeof getAdminClient>>, productId: string, tagIds: string[]) {
+async function syncProductTags(
+  admin: NonNullable<ReturnType<typeof getAdminClient>>,
+  productId: string,
+  tagIds: string[],
+) {
   await admin.from("product_tags").delete().eq("product_id", productId);
   if (tagIds.length > 0) {
     await admin

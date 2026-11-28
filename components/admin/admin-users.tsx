@@ -66,7 +66,10 @@ export default function AdminUsers({ users }: { users: AdminUserRow[] }) {
         </thead>
         <tbody>
           {users.map((u) => (
-            <tr key={u.id} className="border-b border-coffee-50 last:border-0 hover:bg-cream/50">
+            <tr
+              key={u.id}
+              className="border-b border-coffee-50 last:border-0 hover:bg-cream/50"
+            >
               <td className="p-4">
                 <div className="flex items-center gap-3">
                   <span className="grid h-10 w-10 place-items-center rounded-full bg-coffee-100 text-sm font-black text-coffee-800">
@@ -75,7 +78,11 @@ export default function AdminUsers({ users }: { users: AdminUserRow[] }) {
                   <div>
                     <p className="font-bold text-coffee-950">
                       {u.full_name ?? "بدون نام"}
-                      {u.banned && <Badge tone="red" className="ms-2">مسدود</Badge>}
+                      {u.banned && (
+                        <Badge tone="red" className="ms-2">
+                          مسدود
+                        </Badge>
+                      )}
                     </p>
                     <p className="text-[11px] text-coffee-400" dir="ltr">
                       {u.phone ?? "—"}
@@ -86,8 +93,12 @@ export default function AdminUsers({ users }: { users: AdminUserRow[] }) {
               <td className="p-4 text-coffee-700" dir="ltr">
                 {u.email ?? "—"}
               </td>
-              <td className="p-4 font-bold text-coffee-900">{faNum(u.orders_count)}</td>
-              <td className="p-4 text-coffee-500">{jalaliDate(u.created_at)}</td>
+              <td className="p-4 font-bold text-coffee-900">
+                {faNum(u.orders_count)}
+              </td>
+              <td className="p-4 text-coffee-500">
+                {jalaliDate(u.created_at)}
+              </td>
               <td className="p-4">
                 <Badge tone={u.is_admin ? "gold" : "default"}>
                   {u.is_admin ? "مدیر" : "کاربر"}
