@@ -173,24 +173,28 @@ export default function ProductFilters({
       {brands.length > 0 && (
         <FilterGroup title="برند">
           <div className="flex flex-wrap gap-1.5">
-            {brands.slice(0, 10).map((b) => (
-              <button
-                key={b.brand_slug}
-                onClick={() =>
-                  apply({
-                    brand: active.brand === b.brand_slug ? undefined : b.brand_slug,
-                  })
-                }
-                className={cn(
-                  "rounded-full border px-3 py-1.5 text-xs font-medium transition",
-                  active.brand === b.brand_slug
-                    ? "border-coffee-900 bg-coffee-900 text-cream"
-                    : "border-coffee-200 bg-white text-coffee-600 hover:border-coffee-400",
-                )}
-              >
-                {b.brand}
-              </button>
-            ))}
+            {[...brands]
+              .filter((b) => b.count > 0)
+              .sort((a, b) => b.count - a.count || a.sort - b.sort)
+              .slice(0, 10)
+              .map((b) => (
+                <button
+                  key={b.slug}
+                  onClick={() =>
+                    apply({
+                      brand: active.brand === b.slug ? undefined : b.slug,
+                    })
+                  }
+                  className={cn(
+                    "rounded-full border px-3 py-1.5 text-xs font-medium transition",
+                    active.brand === b.slug
+                      ? "border-coffee-900 bg-coffee-900 text-cream"
+                      : "border-coffee-200 bg-white text-coffee-600 hover:border-coffee-400",
+                  )}
+                >
+                  {b.name}
+                </button>
+              ))}
           </div>
         </FilterGroup>
       )}

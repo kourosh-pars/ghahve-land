@@ -42,9 +42,18 @@ export interface Category {
   sort: number;
 }
 
-export interface BrandSummary {
-  brand: string;
-  brand_slug: string;
+export interface Brand {
+  id: string;
+  name: string;
+  slug: string;
+  logo_url: string | null;
+  description: string;
+  website: string | null;
+  sort: number;
+  created_at?: string;
+}
+
+export interface BrandSummary extends Brand {
   count: number;
 }
 

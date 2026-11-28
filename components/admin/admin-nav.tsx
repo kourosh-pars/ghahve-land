@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Package, ShoppingBag, Tags, FolderTree, Crown, Users } from "lucide-react";
+import { LayoutDashboard, Package, ShoppingBag, Tags, FolderTree, Crown, Users, Store } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -10,6 +10,7 @@ const links = [
   { href: "/admin/products", label: "محصولات", icon: Package },
   { href: "/admin/categories", label: "دسته‌بندی‌ها", icon: FolderTree },
   { href: "/admin/tags", label: "برچسب‌ها", icon: Tags },
+  { href: "/admin/brands", label: "برندها", icon: Store },
   { href: "/admin/bestsellers", label: "پرفروش‌ها", icon: Crown },
   { href: "/admin/orders", label: "سفارش‌ها", icon: ShoppingBag },
   { href: "/admin/users", label: "کاربران", icon: Users },

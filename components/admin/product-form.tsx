@@ -5,7 +5,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { ImagePlus, Loader2, Save, Trash2, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import type { Category, Product, Tag } from "@/lib/types";
+import type { BrandSummary, Category, Product, Tag } from "@/lib/types";
 import DescriptionEditor from "@/components/admin/description-editor";
 import { Button, Field, Input, Select } from "@/components/ui";
 
@@ -15,10 +15,12 @@ export default function ProductForm({
   initial,
   categories,
   tags,
+  brands,
 }: {
   initial?: Product | null;
   categories: Category[];
   tags: Tag[];
+  brands: BrandSummary[];
 }) {
   const router = useRouter();
   const [name, setName] = useState(initial?.name ?? "");
@@ -155,30 +157,27 @@ export default function ProductForm({
               required
             />
           </Field>
+          <Field label="برند">
+            <Select
+              value={brandSlug}
+              onChange={(e) => {
+                const next = brands.find((b) => b.slug === e.target.value);
+                setBrandSlug(e.target.value);
+                if (next) setBrand(next.name);
+              }}
+            >
+              {brands.map((b) => (
+                <option key={b.id} value={b.slug}>
+                  {b.name}
+                </option>
+              ))}
+            </Select>
+          </Field>
           <Field label="خاستگاه">
             <Input
               value={origin}
               onChange={(e) => setOrigin(e.target.value)}
               placeholder="مثلاً: اتیوپی"
-            />
-          </Field>
-          <Field label="برند">
-            <Input
-              value={brand}
-              onChange={(e) => setBrand(e.target.value)}
-              placeholder="مثلاً: موکارابیا"
-            />
-          </Field>
-          <Field
-            label="شناسه برند"
-            hint="برای فیلتر برند؛ فقط حروف انگلیسی و خط تیره"
-          >
-            <Input
-              dir="ltr"
-              className="text-left font-mono"
-              value={brandSlug}
-              onChange={(e) => setBrandSlug(e.target.value)}
-              placeholder="mokarabia"
             />
           </Field>
           <Field label="درجه رُست">

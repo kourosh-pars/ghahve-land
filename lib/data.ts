@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { getAdminClient } from "@/lib/supabase/admin";
 import type {
+  Brand,
   BrandSummary,
   Category,
   Order,
@@ -64,26 +65,25 @@ export async function getTags(): Promise<Tag[]> {
   }, []);
 }
 
-/** Distinct brands with product counts, most stocked first. */
+/** Brands with product counts, in admin-defined order. */
 export async function getBrands(): Promise<BrandSummary[]> {
   return withClient(async (c) => {
-    const { data, error } = await c
-      .from("products")
-      .select("brand, brand_slug")
-      .neq("brand_slug", "");
+    const [{ data: brands, error }, { data: rows, error: countError }] =
+      await Promise.all([
+        c.from("brands").select("*").order("sort", { ascending: true }),
+        c.from("products").select("brand_slug"),
+      ]);
     if (error) throw error;
-    const map = new Map<string, BrandSummary>();
-    for (const row of (data ?? []) as Pick<
-      Product,
-      "brand" | "brand_slug"
-    >[]) {
-      const key = row.brand_slug;
-      if (!key) continue;
-      const entry = map.get(key);
-      if (entry) entry.count += 1;
-      else map.set(key, { brand: row.brand, brand_slug: key, count: 1 });
+    if (countError) throw countError;
+
+    const counts = new Map<string, number>();
+    for (const row of (rows ?? []) as Pick<Product, "brand_slug">[]) {
+      counts.set(row.brand_slug, (counts.get(row.brand_slug) ?? 0) + 1);
     }
-    return [...map.values()].sort((a, b) => b.count - a.count);
+    return ((brands ?? []) as Brand[]).map((b) => ({
+      ...b,
+      count: counts.get(b.slug) ?? 0,
+    }));
   }, []);
 }
 

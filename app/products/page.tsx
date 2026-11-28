@@ -58,7 +58,7 @@ export default async function ProductsPage(props: PageProps<"/products">) {
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const activeBrand = brand
-    ? brands.find((b) => b.brand_slug === brand)
+    ? brands.find((b) => b.slug === brand)
     : undefined;
 
   const pageLink = (p: number) =>
@@ -80,7 +80,7 @@ export default async function ProductsPage(props: PageProps<"/products">) {
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-2xl font-black text-coffee-950 sm:text-3xl">
-          {activeBrand ? `محصولات ${activeBrand.brand}` : "محصولات قهوه‌لند"}
+          {activeBrand ? `محصولات ${activeBrand.name}` : "محصولات قهوه‌لند"}
         </h1>
         <p className="mt-2 text-sm text-coffee-500">
           {q ? (
