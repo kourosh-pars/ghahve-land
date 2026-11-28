@@ -3,13 +3,14 @@
 This folder contains a complete export of the local (self-hosted) database so
 the live Vercel deployment can talk to a hosted Supabase project.
 
-| File                        | What it is                                                                                                                                                                                                                        |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ghahveland_full.sql`       | **Everything you need in one file**: all `public` tables, indexes, functions, triggers, RLS policies, storage buckets + policies, the signup trigger, plus the full catalog data (8 categories, 8 tags, 15 brands, 122 products). |
-| `01_schema.sql`             | Schema only (same DDL, no data) — for reference.                                                                                                                                                                                  |
-| `02_catalog_data.sql`       | Catalog data only (plain `INSERT` statements) — for reference.                                                                                                                                                                    |
-| `03_user_data_optional.sql` | Profiles / orders / order items / cart / reviews / contact messages. **Optional** — see the note below.                                                                                                                           |
+| File                        | What it is                                                                                                                                                                                                                                              |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ghahveland_full.sql`       | **Everything you need in one file**: all `public` tables, indexes, functions, triggers, RLS policies, storage buckets + policies, the signup trigger, plus the full catalog data (8 categories, 8 tags, 15 brands, 122 products).                       |
+| `01_schema.sql`             | Schema only (same DDL, no data) — for reference.                                                                                                                                                                                                        |
+| `02_catalog_data.sql`       | Catalog data only (plain `INSERT` statements) — for reference.                                                                                                                                                                                          |
+| `03_user_data_optional.sql` | Profiles / orders / order items / cart / reviews / contact messages. **Optional** — see the note below.                                                                                                                                                 |
 | `04_new_changes.sql`        | **Incremental, idempotent.** Adds everything introduced after the first import: `site_content` (editable page copy), the ticket columns/policies on `contact_messages`, and the `submit_ticket()` RPC. Run this on a project that already has the data. |
+| `99_rollback.sql`           | **Undo.** Drops every object the export creates (12 tables, 7 functions, both storage buckets + policies, the signup trigger) and clears the migration history. Use it on a project you imported into by mistake. |
 
 Nothing secret is included: no auth users, no passwords, no API keys.
 
@@ -91,13 +92,13 @@ psql "<connection-string>" -v ON_ERROR_STOP=1 -f supabase/export/04_new_changes.
 or paste `04_new_changes.sql` into Dashboard → **SQL Editor**. It is idempotent,
 so re-running it is harmless, and it adds:
 
-| Object | What it is |
-| --- | --- |
-| `public.site_content` | Editable hero / about / FAQ / contact copy used by `/admin/content` |
-| `contact_messages.status / reply / replied_at / updated_at` | Turns the contact form into a ticketing thread |
-| `contact_messages_status_check` + index | Allowed states: `open`, `answered`, `closed` |
-| `contact update admin` / `contact delete admin` | Admin-only RLS policies for the ticket inbox |
-| `public.submit_ticket(name, email, phone, subject, body)` | Anon-safe RPC that creates the ticket and returns its id (the visitor's tracking code) |
+| Object                                                      | What it is                                                                             |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `public.site_content`                                       | Editable hero / about / FAQ / contact copy used by `/admin/content`                    |
+| `contact_messages.status / reply / replied_at / updated_at` | Turns the contact form into a ticketing thread                                         |
+| `contact_messages_status_check` + index                     | Allowed states: `open`, `answered`, `closed`                                           |
+| `contact update admin` / `contact delete admin`             | Admin-only RLS policies for the ticket inbox                                           |
+| `public.submit_ticket(name, email, phone, subject, body)`   | Anon-safe RPC that creates the ticket and returns its id (the visitor's tracking code) |
 
 Verify afterwards:
 
@@ -111,6 +112,28 @@ select to_regclass('public.site_content') as site_content,
 With the CLI you'd instead just run `npx supabase db push`: the same two
 migrations (`20261128000012_site_content`, `20261128000013_tickets`) are
 applied automatically.
+
+---
+
+## Imported into the wrong project? Undo it
+
+`99_rollback.sql` removes everything these files create — all 12 `public`
+tables, the 7 functions, the `products` / `brands` storage buckets and their
+policies, the `on_auth_user_created` trigger, and the `20261128*` rows in
+`supabase_migrations.schema_migrations`. It is idempotent, so running it on an
+already-clean project is a no-op.
+
+```bash
+psql "<WRONG-project-connection-string>" -v ON_ERROR_STOP=1 -f supabase/export/99_rollback.sql
+```
+
+or paste it into that project's SQL Editor. Afterwards:
+
+- delete the leftover files under **Storage** if any remain (bucket rows are
+  removed by the script; the objects themselves are best deleted from the UI
+  before running it, or via *Empty bucket*),
+- auth users you created there are **not** deleted — see the commented
+  `delete from auth.users ...` block at the end of the file.
 
 ---
 
