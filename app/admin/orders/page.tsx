@@ -9,7 +9,10 @@ export default async function AdminOrdersPage() {
   return (
     <div>
       <h2 className="mb-5 text-lg font-extrabold text-coffee-950">
-        سفارش‌ها <span className="text-sm font-normal text-coffee-400">({orders.length})</span>
+        سفارش‌ها{" "}
+        <span className="text-sm font-normal text-coffee-400">
+          ({orders.length})
+        </span>
       </h2>
       <AdminOrdersTable orders={orders} />
     </div>

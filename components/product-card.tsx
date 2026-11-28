@@ -6,13 +6,10 @@ import Link from "next/link";
 import { ShoppingCart } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { faGroup } from "@/lib/format";
+import { productImage } from "@/lib/product";
 import { Badge } from "@/components/ui";
 import RatingStars from "@/components/rating-stars";
 import { useCartStore } from "@/store/cart";
-
-export function productImage(product: Product): string {
-  return product.images?.[0] ?? "/images/p1.svg";
-}
 
 export default function ProductCard({ product }: { product: Product }) {
   const add = useCartStore((s) => s.add);
@@ -32,7 +29,7 @@ export default function ProductCard({ product }: { product: Product }) {
         },
         weight_g: variant.weight_g,
       },
-      1
+      1,
     );
     toast.success("به سبد خرید اضافه شد", {
       description: product.name,
@@ -41,7 +38,10 @@ export default function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-coffee-100 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-float">
-      <Link href={`/products/${product.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-cream-dark">
+      <Link
+        href={`/products/${product.slug}`}
+        className="relative block aspect-[4/3] overflow-hidden bg-cream-dark"
+      >
         <Image
           src={productImage(product)}
           alt={product.name}
@@ -72,7 +72,8 @@ export default function ProductCard({ product }: { product: Product }) {
           <div className="flex flex-col">
             <span className="text-[11px] text-coffee-400">از</span>
             <span className="text-sm font-black text-coffee-900">
-              {faGroup(min)} <span className="text-[11px] font-normal">تومان</span>
+              {faGroup(min)}{" "}
+              <span className="text-[11px] font-normal">تومان</span>
             </span>
           </div>
           <button

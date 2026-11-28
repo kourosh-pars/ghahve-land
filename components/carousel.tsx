@@ -34,9 +34,20 @@ export default function Carousel({ children, className }: CarouselProps) {
   );
 }
 
-export function CarouselSlide({ children, className }: { children: ReactNode; className?: string }) {
+export function CarouselSlide({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <div className={cn("min-w-0 shrink-0 basis-[75%] ps-3 sm:basis-[45%] md:basis-[33.333%] lg:basis-[25%]", className)}>
+    <div
+      className={cn(
+        "min-w-0 shrink-0 basis-[75%] ps-3 sm:basis-[45%] md:basis-[33.333%] lg:basis-[25%]",
+        className,
+      )}
+    >
       {children}
     </div>
   );
@@ -61,7 +72,7 @@ export function CarouselButton({
       className={cn(
         "absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-coffee-100 bg-white/95 text-coffee-800 shadow-card backdrop-blur transition hover:bg-coffee-50 disabled:opacity-30 md:grid",
         direction === "next" ? "-start-5" : "-end-5",
-        className
+        className,
       )}
     >
       {direction === "next" ? (

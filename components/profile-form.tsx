@@ -32,7 +32,9 @@ export default function ProfileForm({ profile }: { profile: Profile | null }) {
     }
 
     if (newPassword.length >= 8) {
-      const { error: pwError } = await supabase.auth.updateUser({ password: newPassword });
+      const { error: pwError } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
       if (pwError) {
         toast.error("رمز عبور تغییر نکرد");
       } else {
@@ -52,7 +54,11 @@ export default function ProfileForm({ profile }: { profile: Profile | null }) {
   return (
     <form onSubmit={save} className="max-w-lg space-y-5">
       <Field label="نام و نام خانوادگی">
-        <Input value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="نام شما" />
+        <Input
+          value={fullName}
+          onChange={(e) => setFullName(e.target.value)}
+          placeholder="نام شما"
+        />
       </Field>
       <Field label="شماره موبایل">
         <Input
@@ -63,7 +69,10 @@ export default function ProfileForm({ profile }: { profile: Profile | null }) {
           className="text-left"
         />
       </Field>
-      <Field label="رمز عبور جدید" hint="برای تغییر رمز، حداقل ۸ کاراکتر وارد کنید؛ در غیر این صورت خالی بگذارید">
+      <Field
+        label="رمز عبور جدید"
+        hint="برای تغییر رمز، حداقل ۸ کاراکتر وارد کنید؛ در غیر این صورت خالی بگذارید"
+      >
         <Input
           type="password"
           dir="ltr"
@@ -74,7 +83,11 @@ export default function ProfileForm({ profile }: { profile: Profile | null }) {
         />
       </Field>
       <Button type="submit" disabled={saving}>
-        {saving ? <Loader2 className="h-4.5 w-4.5 animate-spin" /> : <Save className="h-4.5 w-4.5" />}
+        {saving ? (
+          <Loader2 className="h-4.5 w-4.5 animate-spin" />
+        ) : (
+          <Save className="h-4.5 w-4.5" />
+        )}
         ذخیره تغییرات
       </Button>
     </form>

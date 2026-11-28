@@ -8,7 +8,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { CreditCard, Loader2, ShieldCheck } from "lucide-react";
 import { Button, Field, Input, Select } from "@/components/ui";
-import { addressSchema, IRAN_PROVINCES, type AddressInput } from "@/lib/schemas";
+import {
+  addressSchema,
+  IRAN_PROVINCES,
+  type AddressInput,
+} from "@/lib/schemas";
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE } from "@/lib/constants";
 import { faGroup, toman } from "@/lib/format";
 import { useCartStore } from "@/store/cart";
@@ -25,7 +29,10 @@ export default function CheckoutForm() {
   } = useForm<AddressInput>({ resolver: zodResolver(addressSchema) });
 
   const subtotal = total();
-  const shipping = lines.length === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+  const shipping =
+    lines.length === 0 || subtotal >= FREE_SHIPPING_THRESHOLD
+      ? 0
+      : SHIPPING_FEE;
   const grand = subtotal + shipping;
 
   const onSubmit = async (address: AddressInput) => {
@@ -77,7 +84,10 @@ export default function CheckoutForm() {
     return (
       <div className="rounded-3xl border border-coffee-100 bg-white p-10 text-center shadow-card">
         <p className="text-coffee-700">سبد خرید شما خالی است.</p>
-        <button onClick={() => router.push("/products")} className="mt-4 text-sm font-bold text-coffee-800 underline">
+        <button
+          onClick={() => router.push("/products")}
+          className="mt-4 text-sm font-bold text-coffee-800 underline"
+        >
           بازگشت به محصولات
         </button>
       </div>
@@ -85,16 +95,26 @@ export default function CheckoutForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="grid gap-8 lg:grid-cols-[1fr_360px]">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="grid gap-8 lg:grid-cols-[1fr_360px]"
+    >
       {/* Address */}
       <div className="rounded-3xl border border-coffee-100 bg-white p-6 shadow-card sm:p-8">
-        <h2 className="mb-6 text-lg font-extrabold text-coffee-950">اطلاعات ارسال سفارش</h2>
+        <h2 className="mb-6 text-lg font-extrabold text-coffee-950">
+          اطلاعات ارسال سفارش
+        </h2>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="نام و نام خانوادگی" error={errors.full_name?.message}>
             <Input placeholder="مثلاً: علی محمدی" {...register("full_name")} />
           </Field>
           <Field label="شماره موبایل" error={errors.phone?.message}>
-            <Input placeholder="09123456789" dir="ltr" className="text-left" {...register("phone")} />
+            <Input
+              placeholder="09123456789"
+              dir="ltr"
+              className="text-left"
+              {...register("phone")}
+            />
           </Field>
           <Field label="استان" error={errors.province?.message}>
             <Select defaultValue="" {...register("province")}>
@@ -113,34 +133,57 @@ export default function CheckoutForm() {
           </Field>
           <div className="sm:col-span-2">
             <Field label="نشانی کامل پستی" error={errors.address?.message}>
-              <Input placeholder="خیابان، کوچه، پلاک، واحد..." {...register("address")} />
+              <Input
+                placeholder="خیابان، کوچه، پلاک، واحد..."
+                {...register("address")}
+              />
             </Field>
           </div>
           <Field label="کد پستی (اختیاری)" error={errors.postal_code?.message}>
-            <Input placeholder="1234567890" dir="ltr" className="text-left" {...register("postal_code")} />
+            <Input
+              placeholder="1234567890"
+              dir="ltr"
+              className="text-left"
+              {...register("postal_code")}
+            />
           </Field>
         </div>
 
         <div className="mt-6 flex items-start gap-2 rounded-2xl bg-cream-dark/70 p-4 text-xs leading-6 text-coffee-600">
           <ShieldCheck className="mt-0.5 h-4.5 w-4.5 shrink-0 text-gold-500" />
-          پرداخت از طریق درگاه امن زرین‌پال انجام می‌شود. در محیط توسعه، پرداخت به صورت
-          آزمایشی (Sandbox) است و مبلغی از حساب شما کسر نمی‌شود.
+          پرداخت از طریق درگاه امن زرین‌پال انجام می‌شود. در محیط توسعه، پرداخت
+          به صورت آزمایشی (Sandbox) است و مبلغی از حساب شما کسر نمی‌شود.
         </div>
       </div>
 
       {/* Summary */}
       <aside className="h-fit rounded-3xl border border-coffee-100 bg-white p-6 shadow-card lg:sticky lg:top-24">
-        <h2 className="mb-4 text-lg font-extrabold text-coffee-950">سفارش شما</h2>
+        <h2 className="mb-4 text-lg font-extrabold text-coffee-950">
+          سفارش شما
+        </h2>
         <div className="max-h-72 space-y-3 overflow-y-auto pe-1">
           {lines.map((l) => {
-            const price = l.product.prices.find((p) => p.weight_g === l.weight_g)?.price ?? 0;
+            const price =
+              l.product.prices.find((p) => p.weight_g === l.weight_g)?.price ??
+              0;
             return (
-              <div key={`${l.product.id}-${l.weight_g}`} className="flex items-center gap-3">
+              <div
+                key={`${l.product.id}-${l.weight_g}`}
+                className="flex items-center gap-3"
+              >
                 <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-cream-dark">
-                  <Image src={l.product.image ?? "/images/p1.svg"} alt="" fill sizes="48px" className="object-cover" />
+                  <Image
+                    src={l.product.image ?? "/images/p1.svg"}
+                    alt=""
+                    fill
+                    sizes="48px"
+                    className="object-cover"
+                  />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-xs font-bold text-coffee-900">{l.product.name}</span>
+                  <span className="block truncate text-xs font-bold text-coffee-900">
+                    {l.product.name}
+                  </span>
                   <span className="text-[11px] text-coffee-400">
                     {faGroup(l.weight_g)} گرم × {faGroup(l.qty)}
                   </span>
@@ -168,7 +211,12 @@ export default function CheckoutForm() {
           </div>
         </dl>
 
-        <Button type="submit" size="lg" className="mt-6 w-full" disabled={loading}>
+        <Button
+          type="submit"
+          size="lg"
+          className="mt-6 w-full"
+          disabled={loading}
+        >
           {loading ? (
             <>
               <Loader2 className="h-5 w-5 animate-spin" />

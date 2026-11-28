@@ -56,7 +56,7 @@ export default function Reviews({
         rating,
         comment: comment.trim() || null,
       },
-      { onConflict: "product_id,user_id" }
+      { onConflict: "product_id,user_id" },
     );
     setSaving(false);
     if (error) {
@@ -74,11 +74,16 @@ export default function Reviews({
       <div className="rounded-[2rem] border border-coffee-100 bg-white p-6 shadow-card sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-coffee-100 pb-5">
           <h2 className="text-xl font-extrabold text-coffee-950">
-            دیدگاه‌ها <span className="text-sm font-normal text-coffee-400">({faNum(reviews.length)})</span>
+            دیدگاه‌ها{" "}
+            <span className="text-sm font-normal text-coffee-400">
+              ({faNum(reviews.length)})
+            </span>
           </h2>
           <div className="flex items-center gap-2 rounded-full bg-cream-dark px-4 py-2">
             <Star className="h-5 w-5 fill-gold-500 text-gold-500" />
-            <span className="text-sm font-black text-coffee-900">{faNum(avg.toFixed(1))}</span>
+            <span className="text-sm font-black text-coffee-900">
+              {faNum(avg.toFixed(1))}
+            </span>
             <span className="text-xs text-coffee-500">از ۵</span>
           </div>
         </div>
@@ -87,7 +92,10 @@ export default function Reviews({
         {authed === false && (
           <div className="mt-6 rounded-2xl bg-cream-dark/70 p-5 text-center text-sm text-coffee-600">
             برای ثبت دیدگاه باید{" "}
-            <button onClick={() => router.push("/login")} className="font-bold text-coffee-800 underline">
+            <button
+              onClick={() => router.push("/login")}
+              className="font-bold text-coffee-800 underline"
+            >
               وارد حساب کاربری
             </button>{" "}
             شوید.
@@ -95,7 +103,9 @@ export default function Reviews({
         )}
         {authed === true && (
           <div className="mt-6 rounded-2xl bg-cream-dark/70 p-5">
-            <h3 className="mb-3 text-sm font-bold text-coffee-900">دیدگاه خود را بنویسید</h3>
+            <h3 className="mb-3 text-sm font-bold text-coffee-900">
+              دیدگاه خود را بنویسید
+            </h3>
             <div className="flex items-center gap-1" dir="ltr">
               {[1, 2, 3, 4, 5].map((i) => (
                 <button
@@ -110,7 +120,7 @@ export default function Reviews({
                       "h-7 w-7 transition",
                       (hover || rating) >= i
                         ? "fill-gold-500 text-gold-500"
-                        : "fill-coffee-200 text-coffee-200"
+                        : "fill-coffee-200 text-coffee-200",
                     )}
                   />
                 </button>
@@ -136,7 +146,10 @@ export default function Reviews({
             </p>
           )}
           {reviews.map((r) => (
-            <div key={r.id} className="rounded-2xl border border-coffee-100 p-4">
+            <div
+              key={r.id}
+              className="rounded-2xl border border-coffee-100 p-4"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <span className="grid h-10 w-10 place-items-center rounded-full bg-coffee-100 text-sm font-black text-coffee-800">
@@ -146,7 +159,9 @@ export default function Reviews({
                     <p className="text-sm font-bold text-coffee-900">
                       {r.profiles?.full_name ?? "کاربر مهمان"}
                     </p>
-                    <p className="text-[11px] text-coffee-400">{jalaliDate(r.created_at)}</p>
+                    <p className="text-[11px] text-coffee-400">
+                      {jalaliDate(r.created_at)}
+                    </p>
                   </div>
                 </div>
                 <div className="flex gap-0.5" dir="ltr">
@@ -155,13 +170,19 @@ export default function Reviews({
                       key={i}
                       className={cn(
                         "h-4 w-4",
-                        i <= r.rating ? "fill-gold-500 text-gold-500" : "fill-coffee-200 text-coffee-200"
+                        i <= r.rating
+                          ? "fill-gold-500 text-gold-500"
+                          : "fill-coffee-200 text-coffee-200",
                       )}
                     />
                   ))}
                 </div>
               </div>
-              {r.comment && <p className="mt-3 text-sm leading-7 text-coffee-700">{r.comment}</p>}
+              {r.comment && (
+                <p className="mt-3 text-sm leading-7 text-coffee-700">
+                  {r.comment}
+                </p>
+              )}
             </div>
           ))}
         </div>

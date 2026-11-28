@@ -47,9 +47,7 @@ create table public.products (
   images text[] not null default '{}',
   avg_rating numeric(2, 1) not null default 0,
   created_at timestamptz not null default now(),
-  constraint products_prices_array check (jsonb_typeof(prices) = 'array'),
-  constraint products_images_array check (jsonb_typeof(images) = 'array'),
-  constraint products_notes_array check (jsonb_typeof(flavor_notes) = 'array')
+  constraint products_prices_array check (jsonb_typeof(prices) = 'array')
 );
 
 create index products_name_trgm on public.products using gin (name gin_trgm_ops);

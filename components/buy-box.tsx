@@ -1,6 +1,13 @@
 "use client";
 
-import { Check, Minus, Plus, ShieldCheck, ShoppingCart, Truck } from "lucide-react";
+import {
+  Check,
+  Minus,
+  Plus,
+  ShieldCheck,
+  ShoppingCart,
+  Truck,
+} from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import type { Product } from "@/lib/types";
@@ -8,7 +15,7 @@ import { faGroup, faNum } from "@/lib/format";
 import { Badge, Button, buttonClasses } from "@/components/ui";
 import RatingStars from "@/components/rating-stars";
 import { useCartStore } from "@/store/cart";
-import { productImage } from "@/components/product-card";
+import { productImage } from "@/lib/product";
 import { cn } from "@/lib/utils";
 
 export default function BuyBox({ product }: { product: Product }) {
@@ -16,7 +23,8 @@ export default function BuyBox({ product }: { product: Product }) {
   const [qty, setQty] = useState(1);
   const add = useCartStore((s) => s.add);
 
-  const variant = product.prices.find((p) => p.weight_g === weight) ?? product.prices[0];
+  const variant =
+    product.prices.find((p) => p.weight_g === weight) ?? product.prices[0];
   const inStock = product.stock > 0;
 
   const handleAdd = () => {
@@ -31,9 +39,11 @@ export default function BuyBox({ product }: { product: Product }) {
         },
         weight_g: variant.weight_g,
       },
-      qty
+      qty,
     );
-    toast.success("به سبد خرید اضافه شد", { description: `${product.name} — ${faNum(variant.weight_g)} گرم` });
+    toast.success("به سبد خرید اضافه شد", {
+      description: `${product.name} — ${faNum(variant.weight_g)} گرم`,
+    });
   };
 
   return (
@@ -44,7 +54,9 @@ export default function BuyBox({ product }: { product: Product }) {
           {product.is_bestseller && <Badge tone="gold">پرفروش</Badge>}
           <Badge>{product.categories?.name ?? "قهوه"}</Badge>
         </div>
-        <h1 className="text-xl font-black leading-9 text-coffee-950 sm:text-2xl">{product.name}</h1>
+        <h1 className="text-xl font-black leading-9 text-coffee-950 sm:text-2xl">
+          {product.name}
+        </h1>
         <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-coffee-500">
           <span>خاستگاه: {product.origin}</span>
           <span className="h-1 w-1 rounded-full bg-coffee-300" />
@@ -64,7 +76,9 @@ export default function BuyBox({ product }: { product: Product }) {
       {/* Weight variants */}
       {product.prices.length > 0 && (
         <div>
-          <h3 className="mb-3 text-sm font-bold text-coffee-900">وزن بسته‌بندی</h3>
+          <h3 className="mb-3 text-sm font-bold text-coffee-900">
+            وزن بسته‌بندی
+          </h3>
           <div className="flex flex-wrap gap-2">
             {product.prices.map((p) => (
               <button
@@ -74,7 +88,7 @@ export default function BuyBox({ product }: { product: Product }) {
                   "rounded-2xl border-2 px-5 py-3 text-sm font-bold transition",
                   weight === p.weight_g
                     ? "border-coffee-900 bg-coffee-900 text-cream"
-                    : "border-coffee-200 bg-white text-coffee-800 hover:border-coffee-400"
+                    : "border-coffee-200 bg-white text-coffee-800 hover:border-coffee-400",
                 )}
               >
                 {faNum(p.weight_g)} گرم
@@ -90,7 +104,9 @@ export default function BuyBox({ product }: { product: Product }) {
           <span className="block text-xs text-coffee-500">قیمت</span>
           <span className="text-2xl font-black text-coffee-950">
             {faGroup(variant.price)}
-            <span className="ms-1.5 text-sm font-medium text-coffee-500">تومان</span>
+            <span className="ms-1.5 text-sm font-medium text-coffee-500">
+              تومان
+            </span>
           </span>
         </div>
         <div className="flex items-center gap-1 rounded-full border border-coffee-200 bg-white p-1">
@@ -101,7 +117,9 @@ export default function BuyBox({ product }: { product: Product }) {
           >
             <Minus className="h-4 w-4" />
           </button>
-          <span className="w-10 text-center text-base font-black text-coffee-950">{faNum(qty)}</span>
+          <span className="w-10 text-center text-base font-black text-coffee-950">
+            {faNum(qty)}
+          </span>
           <button
             onClick={() => setQty((q) => Math.min(99, q + 1))}
             className="grid h-9 w-9 place-items-center rounded-full text-coffee-700 transition hover:bg-coffee-50"
@@ -112,7 +130,12 @@ export default function BuyBox({ product }: { product: Product }) {
         </div>
       </div>
 
-      <Button size="lg" className="w-full" disabled={!inStock} onClick={handleAdd}>
+      <Button
+        size="lg"
+        className="w-full"
+        disabled={!inStock}
+        onClick={handleAdd}
+      >
         <ShoppingCart className="h-5 w-5" />
         {inStock ? "افزودن به سبد خرید" : "ناموجود"}
       </Button>
@@ -120,10 +143,15 @@ export default function BuyBox({ product }: { product: Product }) {
       {/* Flavor notes */}
       {product.flavor_notes?.length > 0 && (
         <div>
-          <h3 className="mb-2.5 text-sm font-bold text-coffee-900">نت‌های طعمی</h3>
+          <h3 className="mb-2.5 text-sm font-bold text-coffee-900">
+            نت‌های طعمی
+          </h3>
           <div className="flex flex-wrap gap-2">
             {product.flavor_notes.map((n) => (
-              <span key={n} className="rounded-full bg-gold-100 px-3 py-1.5 text-xs font-medium text-coffee-800">
+              <span
+                key={n}
+                className="rounded-full bg-gold-100 px-3 py-1.5 text-xs font-medium text-coffee-800"
+              >
                 {n}
               </span>
             ))}
@@ -136,13 +164,15 @@ export default function BuyBox({ product }: { product: Product }) {
           <Truck className="h-4.5 w-4.5 text-gold-500" /> ارسال سریع ۱ تا ۳ روزه
         </span>
         <span className="flex items-center gap-2">
-          <ShieldCheck className="h-4.5 w-4.5 text-gold-500" /> پرداخت امن زرین‌پال
+          <ShieldCheck className="h-4.5 w-4.5 text-gold-500" /> پرداخت امن
+          زرین‌پال
         </span>
         <span className="flex items-center gap-2">
           <Check className="h-4.5 w-4.5 text-gold-500" /> ضمانت تازگی و اصالت
         </span>
         <span className="flex items-center gap-2">
-          <Check className="h-4.5 w-4.5 text-gold-500" /> موجودی: {faNum(product.stock)} بسته
+          <Check className="h-4.5 w-4.5 text-gold-500" /> موجودی:{" "}
+          {faNum(product.stock)} بسته
         </span>
       </div>
     </div>

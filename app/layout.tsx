@@ -10,9 +10,17 @@ const vazir = localFont({
   src: [
     { path: "./fonts/Vazirmatn-Regular.woff2", weight: "400", style: "normal" },
     { path: "./fonts/Vazirmatn-Medium.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/Vazirmatn-SemiBold.woff2", weight: "600", style: "normal" },
+    {
+      path: "./fonts/Vazirmatn-SemiBold.woff2",
+      weight: "600",
+      style: "normal",
+    },
     { path: "./fonts/Vazirmatn-Bold.woff2", weight: "700", style: "normal" },
-    { path: "./fonts/Vazirmatn-ExtraBold.woff2", weight: "800", style: "normal" },
+    {
+      path: "./fonts/Vazirmatn-ExtraBold.woff2",
+      weight: "800",
+      style: "normal",
+    },
     { path: "./fonts/Vazirmatn-Black.woff2", weight: "900", style: "normal" },
   ],
   variable: "--font-vazir",
@@ -45,7 +53,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fa" dir="rtl" className={`${vazir.variable} h-full antialiased`}>
+    <html
+      lang="fa"
+      dir="rtl"
+      className={`${vazir.variable} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col font-sans">
         <Navbar />
         <main className="flex-1">{children}</main>

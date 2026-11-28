@@ -43,7 +43,11 @@ export default function Hero({ topSellers }: { topSellers: Product[] }) {
               </Link>
               <Link
                 href="/about"
-                className={buttonClasses("ghost", "lg", "border border-cream/25 text-cream hover:bg-white/10")}
+                className={buttonClasses(
+                  "ghost",
+                  "lg",
+                  "border border-cream/25 text-cream hover:bg-white/10",
+                )}
               >
                 داستان ما
               </Link>

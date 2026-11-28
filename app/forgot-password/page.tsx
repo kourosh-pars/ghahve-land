@@ -8,7 +8,10 @@ export const metadata: Metadata = {
 
 export default function ForgotPage() {
   return (
-    <AuthShell title="بازیابی رمز عبور" subtitle="ایمیل خود را وارد کنید تا لینک بازیابی برایتان ارسال شود.">
+    <AuthShell
+      title="بازیابی رمز عبور"
+      subtitle="ایمیل خود را وارد کنید تا لینک بازیابی برایتان ارسال شود."
+    >
       <ForgotForm />
     </AuthShell>
   );

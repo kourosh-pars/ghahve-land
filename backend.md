@@ -34,47 +34,50 @@ Next.js Server
 
 ## ۲) مدل داده (اسکیما)
 
-| جدول | توضیح | فیلدهای کلیدی |
-|---|---|---|
-| `profiles` | پروفایل کاربر (1:1 با `auth.users`) | `id`, `full_name`, `phone`, `is_admin` |
-| `categories` | دسته‌بندی دانه | `name`, `slug`, `icon`, `sort` |
-| `products` | محصولات (دانه قهوه) | `slug`, `name`, `name_en`, `origin`, `roast`, `process`, `flavor_notes[]`, `prices jsonb`, `stock`, `is_new`, `is_bestseller`, `category_id`, `images[]`, `avg_rating` |
-| `cart_items` | سبد ذخیره‌شده کاربر | `user_id`, `product_id`, `weight_g`, `qty` (unique بر سه‌تایی) |
-| `orders` | سفارش‌ها | `status`, `total_amount`, `shipping_fee`, `payable_amount`, `authority`, `ref_id`, `address jsonb` |
-| `order_items` | اقلام سفارش (اسنپ‌شات قیمت) | `product_id`, `name`, `weight_g`, `qty`, `unit_price`, `line_total` |
-| `reviews` | دیدگاه و امتیاز | `product_id`, `user_id`, `rating 1..5` (unique بر دوگانه) |
-| `contact_messages` | پیام‌های تماس با ما | `name`, `email`, `phone`, `subject`, `body` |
+| جدول               | توضیح                               | فیلدهای کلیدی                                                                                                                                                          |
+| ------------------ | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `profiles`         | پروفایل کاربر (1:1 با `auth.users`) | `id`, `full_name`, `phone`, `is_admin`                                                                                                                                 |
+| `categories`       | دسته‌بندی دانه                      | `name`, `slug`, `icon`, `sort`                                                                                                                                         |
+| `products`         | محصولات (دانه قهوه)                 | `slug`, `name`, `name_en`, `origin`, `roast`, `process`, `flavor_notes[]`, `prices jsonb`, `stock`, `is_new`, `is_bestseller`, `category_id`, `images[]`, `avg_rating` |
+| `cart_items`       | سبد ذخیره‌شده کاربر                 | `user_id`, `product_id`, `weight_g`, `qty` (unique بر سه‌تایی)                                                                                                         |
+| `orders`           | سفارش‌ها                            | `status`, `total_amount`, `shipping_fee`, `payable_amount`, `authority`, `ref_id`, `address jsonb`                                                                     |
+| `order_items`      | اقلام سفارش (اسنپ‌شات قیمت)         | `product_id`, `name`, `weight_g`, `qty`, `unit_price`, `line_total`                                                                                                    |
+| `reviews`          | دیدگاه و امتیاز                     | `product_id`, `user_id`, `rating 1..5` (unique بر دوگانه)                                                                                                              |
+| `contact_messages` | پیام‌های تماس با ما                 | `name`, `email`, `phone`, `subject`, `body`                                                                                                                            |
 
 **`products.prices`** آرایه‌ای از `{ "weight_g": 250, "price": 225000 }` (تومان) است.
 
 **وضعیت‌های سفارش:** `pending_payment → paid → processing → shipped → delivered` (و `failed`, `cancelled`).
 
 ### توابع دیتابیس
+
 - `handle_new_user()` — تریگر روی `auth.users`؛ با ثبت‌نام، پروفایل می‌سازد.
 - `refresh_product_rating()` — تریگر روی `reviews`؛ `avg_rating` محصول را به‌روز می‌کند.
 - `is_admin()` — کمکی برای پالیسی‌های RLS.
 - `mark_order_paid(authority, ref_id)` — اتمی: سفارش را paid می‌کند **و** موجودی را کم می‌کند (با `FOR UPDATE`).
 
 ### جستجوی فارسی
+
 پستگرس FTS برای فارسی کار نمی‌کند؛ به جای آن افزونه **`pg_trgm`** با ایندکس GIN روی `name` و `name_en` فعال شده و کوئری‌ها از `ilike` استفاده می‌کنند.
 
 ---
 
 ## ۳) امنیت — ماتریس RLS
 
-| جدول | خواندن | نوشتن |
-|---|---|---|
-| `profiles` | خود کاربر + ادمین | خود + ادمین |
-| `categories` | عمومی | فقط ادمین |
-| `products` | عمومی | فقط ادمین |
-| `cart_items` | فقط مالک | فقط مالک |
-| `orders` | مالک + ادمین | مالک (insert)، ادمین (update) |
-| `order_items` | از طریق سفارش مالک + ادمین | فقط ادمین |
-| `reviews` | عمومی | کاربرِ خودش |
-| `contact_messages` | فقط ادمین | همه (anon) |
-| `storage.objects` (باکت `products`) | عمومی | فقط ادمین |
+| جدول                                | خواندن                     | نوشتن                         |
+| ----------------------------------- | -------------------------- | ----------------------------- |
+| `profiles`                          | خود کاربر + ادمین          | خود + ادمین                   |
+| `categories`                        | عمومی                      | فقط ادمین                     |
+| `products`                          | عمومی                      | فقط ادمین                     |
+| `cart_items`                        | فقط مالک                   | فقط مالک                      |
+| `orders`                            | مالک + ادمین               | مالک (insert)، ادمین (update) |
+| `order_items`                       | از طریق سفارش مالک + ادمین | فقط ادمین                     |
+| `reviews`                           | عمومی                      | کاربرِ خودش                   |
+| `contact_messages`                  | فقط ادمین                  | همه (anon)                    |
+| `storage.objects` (باکت `products`) | عمومی                      | فقط ادمین                     |
 
 ادمین‌شدن: بعد از ثبت‌نام اولین کاربر، در SQL Editor استودیو:
+
 ```sql
 update public.profiles set is_admin = true where id = '<user-id>';
 ```
@@ -148,6 +151,7 @@ npm run dev
 | ایمیل تست (Inbucket) | http://localhost:54324 |
 
 دستورات پرکاربرد:
+
 ```bash
 npx supabase status          # وضعیت استک
 npx supabase stop            # توقف بدون پاک کردن داده

@@ -1,7 +1,11 @@
 import Link from "next/link";
 import type { Category } from "@/lib/types";
 
-export default function CategoryStrip({ categories }: { categories: Category[] }) {
+export default function CategoryStrip({
+  categories,
+}: {
+  categories: Category[];
+}) {
   if (!categories.length) return null;
   return (
     <section className="mx-auto max-w-7xl px-4 pt-4 sm:px-6">

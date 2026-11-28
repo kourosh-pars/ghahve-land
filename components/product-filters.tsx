@@ -59,7 +59,7 @@ export default function ProductFilters({
             "flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm transition",
             !active.category
               ? "bg-coffee-900 font-bold text-cream"
-              : "text-coffee-700 hover:bg-coffee-50"
+              : "text-coffee-700 hover:bg-coffee-50",
           )}
         >
           همه محصولات
@@ -72,7 +72,7 @@ export default function ProductFilters({
               "flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm transition",
               active.category === c.slug
                 ? "bg-coffee-900 font-bold text-cream"
-                : "text-coffee-700 hover:bg-coffee-50"
+                : "text-coffee-700 hover:bg-coffee-50",
             )}
           >
             <span className="flex items-center gap-2">
@@ -93,7 +93,7 @@ export default function ProductFilters({
               "flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm transition",
               active.roast === r
                 ? "bg-coffee-900 font-bold text-cream"
-                : "text-coffee-700 hover:bg-coffee-50"
+                : "text-coffee-700 hover:bg-coffee-50",
             )}
           >
             {r}
@@ -103,7 +103,7 @@ export default function ProductFilters({
                 r === "روشن" && "bg-amber-200",
                 r === "متوسط" && "bg-orange-300",
                 r === "تیره" && "bg-stone-800",
-                "border-coffee-200"
+                "border-coffee-200",
               )}
             />
           </button>
@@ -148,7 +148,12 @@ export default function ProductFilters({
         </Button>
       </FilterGroup>
 
-      <Button size="sm" variant="ghost" className="w-full text-red-600" onClick={clearAll}>
+      <Button
+        size="sm"
+        variant="ghost"
+        className="w-full text-red-600"
+        onClick={clearAll}
+      >
         <X className="h-4 w-4" />
         حذف همه فیلترها
       </Button>
@@ -159,11 +164,19 @@ export default function ProductFilters({
     <>
       {/* Mobile toggle */}
       <div className="lg:hidden">
-        <Button variant="outline" className="w-full" onClick={() => setOpen((o) => !o)}>
+        <Button
+          variant="outline"
+          className="w-full"
+          onClick={() => setOpen((o) => !o)}
+        >
           <SlidersHorizontal className="h-4.5 w-4.5" />
           فیلترها
         </Button>
-        {open && <div className="mt-3 rounded-3xl border border-coffee-100 bg-white p-5 shadow-card">{panel}</div>}
+        {open && (
+          <div className="mt-3 rounded-3xl border border-coffee-100 bg-white p-5 shadow-card">
+            {panel}
+          </div>
+        )}
       </div>
 
       {/* Desktop sidebar */}
@@ -180,10 +193,18 @@ export default function ProductFilters({
   );
 }
 
-function FilterGroup({ title, children }: { title: string; children: React.ReactNode }) {
+function FilterGroup({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <div>
-      <h4 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-coffee-400">{title}</h4>
+      <h4 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-coffee-400">
+        {title}
+      </h4>
       <div className="space-y-1">{children}</div>
     </div>
   );

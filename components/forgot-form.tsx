@@ -34,12 +34,19 @@ export default function ForgotForm() {
   return (
     <form onSubmit={submit} className="space-y-5">
       {error && (
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</div>
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          {error}
+        </div>
       )}
       {info && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">{info}</div>
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">
+          {info}
+        </div>
       )}
-      <Field label="ایمیل حساب کاربری" hint="لینک بازیابی به این ایمیل ارسال می‌شود">
+      <Field
+        label="ایمیل حساب کاربری"
+        hint="لینک بازیابی به این ایمیل ارسال می‌شود"
+      >
         <Input
           type="email"
           dir="ltr"
@@ -51,11 +58,18 @@ export default function ForgotForm() {
         />
       </Field>
       <Button type="submit" className="w-full" size="lg" disabled={loading}>
-        {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
+        {loading ? (
+          <Loader2 className="h-5 w-5 animate-spin" />
+        ) : (
+          <Send className="h-5 w-5" />
+        )}
         ارسال لینک بازیابی
       </Button>
       <p className="text-center text-sm text-coffee-500">
-        <Link href="/login" className="font-bold text-coffee-800 hover:underline">
+        <Link
+          href="/login"
+          className="font-bold text-coffee-800 hover:underline"
+        >
           بازگشت به ورود
         </Link>
       </p>

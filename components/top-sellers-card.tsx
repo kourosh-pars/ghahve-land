@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Flame } from "lucide-react";
 import { faGroup } from "@/lib/format";
 import type { Product } from "@/lib/types";
-import { productImage } from "@/components/product-card";
+import { productImage } from "@/lib/product";
 import { cn } from "@/lib/utils";
 
 const ITEM_H = 112; // px — keep in sync with h-28 (7rem)
@@ -22,11 +22,18 @@ export default function TopSellersCard({ products }: { products: Product[] }) {
             <Flame className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="text-base font-extrabold text-coffee-950">پرفروش‌ترین‌ها</h2>
-            <p className="text-[11px] text-coffee-500">محبوب‌ترین دانه‌های این هفته</p>
+            <h2 className="text-base font-extrabold text-coffee-950">
+              پرفروش‌ترین‌ها
+            </h2>
+            <p className="text-[11px] text-coffee-500">
+              محبوب‌ترین دانه‌های این هفته
+            </p>
           </div>
         </div>
-        <Link href="/products?sort=rating" className="text-xs font-medium text-coffee-600 hover:text-coffee-900">
+        <Link
+          href="/products?sort=rating"
+          className="text-xs font-medium text-coffee-600 hover:text-coffee-900"
+        >
           همه
         </Link>
       </div>
@@ -39,10 +46,12 @@ export default function TopSellersCard({ products }: { products: Product[] }) {
         <div className="group relative flex-1 overflow-hidden">
           <div
             className="top-sellers-track absolute inset-x-0 top-0 group-hover:[animation-play-state:paused]"
-            style={{
-              "--ts-shift": `${items.length * ITEM_H}px`,
-              animationDuration: `${Math.max(12, items.length * 3)}s`,
-            } as React.CSSProperties}
+            style={
+              {
+                "--ts-shift": `${items.length * ITEM_H}px`,
+                animationDuration: `${Math.max(12, items.length * 3)}s`,
+              } as React.CSSProperties
+            }
           >
             {[...items, ...items].map((p, i) => (
               <Link
@@ -63,11 +72,15 @@ export default function TopSellersCard({ products }: { products: Product[] }) {
                   <span className="block truncate text-sm font-bold text-coffee-950">
                     {p.name}
                   </span>
-                  <span className="mt-0.5 block text-xs text-coffee-500">{p.roast}</span>
+                  <span className="mt-0.5 block text-xs text-coffee-500">
+                    {p.roast}
+                  </span>
                 </span>
                 <span className="shrink-0 text-left text-sm font-black text-coffee-900">
                   {faGroup(p.prices[0]?.price ?? 0)}
-                  <span className="ms-1 text-[10px] font-normal text-coffee-400">تومان</span>
+                  <span className="ms-1 text-[10px] font-normal text-coffee-400">
+                    تومان
+                  </span>
                 </span>
               </Link>
             ))}
@@ -75,7 +88,11 @@ export default function TopSellersCard({ products }: { products: Product[] }) {
         </div>
       )}
 
-      <div className={cn("flex items-center justify-center gap-1.5 border-t border-coffee-100 bg-white/60 py-3 text-[11px] text-coffee-400")}>
+      <div
+        className={cn(
+          "flex items-center justify-center gap-1.5 border-t border-coffee-100 bg-white/60 py-3 text-[11px] text-coffee-400",
+        )}
+      >
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold-500" />
         اسلاید خودکار پرفروش‌ها
       </div>

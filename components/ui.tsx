@@ -9,7 +9,13 @@ import { cn } from "@/lib/utils";
 import { toman } from "@/lib/format";
 
 /* ------------------------------ Button ------------------------------ */
-type ButtonVariant = "primary" | "gold" | "outline" | "ghost" | "danger" | "dark";
+type ButtonVariant =
+  | "primary"
+  | "gold"
+  | "outline"
+  | "ghost"
+  | "danger"
+  | "dark";
 type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 const buttonVariants: Record<ButtonVariant, string> = {
@@ -33,7 +39,7 @@ const buttonSizes: Record<ButtonSize, string> = {
 export function buttonClasses(
   variant: ButtonVariant = "primary",
   size: ButtonSize = "md",
-  className?: string
+  className?: string,
 ) {
   return cn(
     "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all",
@@ -41,7 +47,7 @@ export function buttonClasses(
     "disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
     buttonVariants[variant],
     buttonSizes[size],
-    className
+    className,
   );
 }
 
@@ -81,7 +87,7 @@ export function Badge({
       className={cn(
         "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium",
         tones[tone],
-        className
+        className,
       )}
     >
       {children}
@@ -93,7 +99,10 @@ export function Badge({
 const fieldClasses =
   "w-full rounded-xl border border-coffee-200 bg-white px-4 py-2.5 text-sm text-coffee-950 placeholder:text-coffee-400/70 transition-colors focus:border-coffee-500 focus:outline-none focus:ring-2 focus:ring-coffee-500/20 disabled:bg-coffee-50";
 
-export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
+export function Input({
+  className,
+  ...props
+}: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn(fieldClasses, className)} {...props} />;
 }
 
@@ -101,7 +110,9 @@ export function Textarea({
   className,
   ...props
 }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea className={cn(fieldClasses, "min-h-28", className)} {...props} />;
+  return (
+    <textarea className={cn(fieldClasses, "min-h-28", className)} {...props} />
+  );
 }
 
 export function Select({
@@ -110,7 +121,10 @@ export function Select({
   ...props
 }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select className={cn(fieldClasses, "cursor-pointer", className)} {...props}>
+    <select
+      className={cn(fieldClasses, "cursor-pointer", className)}
+      {...props}
+    >
       {children}
     </select>
   );
@@ -131,7 +145,9 @@ export function Field({
     <label className="block space-y-1.5">
       <span className="text-sm font-medium text-coffee-900">{label}</span>
       {children}
-      {hint && !error && <span className="block text-xs text-coffee-500">{hint}</span>}
+      {hint && !error && (
+        <span className="block text-xs text-coffee-500">{hint}</span>
+      )}
       {error && <span className="block text-xs text-red-600">{error}</span>}
     </label>
   );
@@ -149,7 +165,11 @@ export function Price({
 }) {
   return (
     <span className={cn("font-bold text-coffee-900", className)}>
-      {prefix && <span className="text-coffee-500 font-normal text-sm me-1">{prefix}</span>}
+      {prefix && (
+        <span className="text-coffee-500 font-normal text-sm me-1">
+          {prefix}
+        </span>
+      )}
       {toman(value)}
     </span>
   );
@@ -168,7 +188,9 @@ export function SectionHeader({
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h2 className="text-2xl font-extrabold text-coffee-950 sm:text-3xl">{title}</h2>
+        <h2 className="text-2xl font-extrabold text-coffee-950 sm:text-3xl">
+          {title}
+        </h2>
         {subtitle && <p className="mt-2 text-coffee-600">{subtitle}</p>}
       </div>
       {action}
@@ -191,7 +213,9 @@ export function EmptyState({
     <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-coffee-200 bg-white/50 px-6 py-16 text-center">
       {icon && <div className="mb-4 text-coffee-300">{icon}</div>}
       <h3 className="text-lg font-bold text-coffee-900">{title}</h3>
-      {description && <p className="mt-2 max-w-sm text-sm text-coffee-500">{description}</p>}
+      {description && (
+        <p className="mt-2 max-w-sm text-sm text-coffee-500">{description}</p>
+      )}
       {action && <div className="mt-6">{action}</div>}
     </div>
   );

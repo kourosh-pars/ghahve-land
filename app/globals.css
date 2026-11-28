@@ -6,8 +6,8 @@
 }
 
 @theme {
-  --font-sans: var(--font-vazir), "Segoe UI", Tahoma, ui-sans-serif, system-ui,
-    sans-serif;
+  --font-sans:
+    var(--font-vazir), "Segoe UI", Tahoma, ui-sans-serif, system-ui, sans-serif;
 
   --color-cream: #faf6ef;
   --color-cream-dark: #f2e9db;
@@ -28,7 +28,8 @@
   --color-gold-300: #ecd2a6;
   --color-gold-500: #d9a05b;
 
-  --shadow-card: 0 1px 2px rgb(47 31 21 / 0.06), 0 8px 24px -12px rgb(47 31 21 / 0.18);
+  --shadow-card:
+    0 1px 2px rgb(47 31 21 / 0.06), 0 8px 24px -12px rgb(47 31 21 / 0.18);
   --shadow-float: 0 12px 40px -12px rgb(47 31 21 / 0.3);
 
   --animate-fade-up: fade-up 0.6s ease-out both;
@@ -52,12 +53,17 @@ body {
 
 /* Subtle coffee texture on dark sections */
 .coffee-texture {
-  background-image: radial-gradient(
+  background-image:
+    radial-gradient(
       circle at 20% 30%,
       rgb(255 255 255 / 0.04) 0 2px,
       transparent 3px
     ),
-    radial-gradient(circle at 80% 70%, rgb(255 255 255 / 0.03) 0 1px, transparent 2px);
+    radial-gradient(
+      circle at 80% 70%,
+      rgb(255 255 255 / 0.03) 0 1px,
+      transparent 2px
+    );
 }
 
 /* Hide scrollbar for horizontal scrollers while keeping scroll */
@@ -88,4 +94,3 @@ body {
     transform: translateY(calc(var(--ts-shift, 0px) * -1));
   }
 }
-

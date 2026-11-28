@@ -24,7 +24,8 @@ export default function AccountTabs({
   const tab = searchParams.get("tab") ?? defaultTab;
   const reset = searchParams.get("reset") === "true";
 
-  const setTab = (t: string) => router.push(`/account?tab=${t}`, { scroll: false });
+  const setTab = (t: string) =>
+    router.push(`/account?tab=${t}`, { scroll: false });
 
   return (
     <div>
@@ -46,7 +47,8 @@ export default function AccountTabs({
 
       {reset && (
         <div className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">
-          ورود با لینک بازیابی انجام شد. برای تعیین رمز جدید، فیلد «رمز عبور جدید» را پر کنید.
+          ورود با لینک بازیابی انجام شد. برای تعیین رمز جدید، فیلد «رمز عبور
+          جدید» را پر کنید.
         </div>
       )}
 
@@ -57,7 +59,10 @@ export default function AccountTabs({
             title="هنوز سفارشی ثبت نکرده‌اید"
             description="از بین دانه‌های تازه ما انتخاب کنید و اولین سفارش خود را ثبت کنید."
             action={
-              <Link href="/products" className="text-sm font-bold text-coffee-700 underline">
+              <Link
+                href="/products"
+                className="text-sm font-bold text-coffee-700 underline"
+              >
                 مشاهده محصولات
               </Link>
             }
@@ -73,9 +78,17 @@ export default function AccountTabs({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-sm font-bold text-coffee-950">
-                      سفارش <span dir="ltr" className="font-mono text-xs text-coffee-500">{order.id.slice(0, 8)}</span>
+                      سفارش{" "}
+                      <span
+                        dir="ltr"
+                        className="font-mono text-xs text-coffee-500"
+                      >
+                        {order.id.slice(0, 8)}
+                      </span>
                     </p>
-                    <p className="mt-1 text-xs text-coffee-500">{jalaliDate(order.created_at)}</p>
+                    <p className="mt-1 text-xs text-coffee-500">
+                      {jalaliDate(order.created_at)}
+                    </p>
                   </div>
                   <Badge className={cn(ORDER_STATUS_COLOR[order.status])}>
                     {ORDER_STATUS_FA[order.status] ?? order.status}
@@ -83,7 +96,9 @@ export default function AccountTabs({
                 </div>
                 <div className="mt-4 flex items-center justify-between border-t border-coffee-100 pt-3 text-sm">
                   <span className="text-coffee-500">مبلغ قابل پرداخت</span>
-                  <span className="font-black text-coffee-900">{toman(order.payable_amount)}</span>
+                  <span className="font-black text-coffee-900">
+                    {toman(order.payable_amount)}
+                  </span>
                 </div>
               </Link>
             ))}
@@ -91,7 +106,9 @@ export default function AccountTabs({
         )
       ) : (
         <div className="rounded-3xl border border-coffee-100 bg-white p-6 shadow-card sm:p-8">
-          <h2 className="mb-6 text-lg font-extrabold text-coffee-950">اطلاعات حساب</h2>
+          <h2 className="mb-6 text-lg font-extrabold text-coffee-950">
+            اطلاعات حساب
+          </h2>
           <ProfileForm profile={profile} />
         </div>
       )}
@@ -115,7 +132,7 @@ function TabButton({
         "inline-flex items-center gap-2 rounded-2xl border px-5 py-2.5 text-sm font-bold transition",
         active
           ? "border-coffee-900 bg-coffee-900 text-cream"
-          : "border-coffee-200 bg-white text-coffee-700 hover:bg-coffee-50"
+          : "border-coffee-200 bg-white text-coffee-700 hover:bg-coffee-50",
       )}
     >
       {children}

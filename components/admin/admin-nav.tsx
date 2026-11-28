@@ -16,7 +16,9 @@ export default function AdminNav() {
   return (
     <nav className="flex flex-wrap gap-2">
       {links.map((l) => {
-        const active = l.exact ? pathname === l.href : pathname.startsWith(l.href);
+        const active = l.exact
+          ? pathname === l.href
+          : pathname.startsWith(l.href);
         return (
           <Link
             key={l.href}
@@ -25,7 +27,7 @@ export default function AdminNav() {
               "inline-flex items-center gap-2 rounded-2xl border px-5 py-2.5 text-sm font-bold transition",
               active
                 ? "border-coffee-900 bg-coffee-900 text-cream"
-                : "border-coffee-200 bg-white text-coffee-700 hover:bg-coffee-50"
+                : "border-coffee-200 bg-white text-coffee-700 hover:bg-coffee-50",
             )}
           >
             <l.icon className="h-4.5 w-4.5" />

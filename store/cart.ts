@@ -37,7 +37,8 @@ export const useCartStore = create<CartState>()(
       add: (line, qty = 1) =>
         set((state) => {
           const idx = state.lines.findIndex(
-            (l) => l.product.id === line.product.id && l.weight_g === line.weight_g
+            (l) =>
+              l.product.id === line.product.id && l.weight_g === line.weight_g,
           );
           if (idx >= 0) {
             const lines = [...state.lines];
@@ -49,7 +50,7 @@ export const useCartStore = create<CartState>()(
       remove: (productId, weight_g) =>
         set((state) => ({
           lines: state.lines.filter(
-            (l) => !(l.product.id === productId && l.weight_g === weight_g)
+            (l) => !(l.product.id === productId && l.weight_g === weight_g),
           ),
         })),
       setQty: (productId, weight_g, qty) =>
@@ -58,14 +59,16 @@ export const useCartStore = create<CartState>()(
             .map((l) =>
               l.product.id === productId && l.weight_g === weight_g
                 ? { ...l, qty: Math.max(1, Math.min(99, qty)) }
-                : l
+                : l,
             )
             .filter((l) => l.qty > 0),
         })),
       clear: () => set({ lines: [] }),
       total: () =>
         get().lines.reduce((sum, l) => {
-          const variant = l.product.prices.find((p) => p.weight_g === l.weight_g);
+          const variant = l.product.prices.find(
+            (p) => p.weight_g === l.weight_g,
+          );
           return sum + (variant?.price ?? 0) * l.qty;
         }, 0),
       count: () => get().lines.reduce((sum, l) => sum + l.qty, 0),
@@ -75,6 +78,6 @@ export const useCartStore = create<CartState>()(
       onRehydrateStorage: () => (state) => {
         state?.setHydrated(true);
       },
-    }
-  )
+    },
+  ),
 );

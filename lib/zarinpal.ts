@@ -6,7 +6,9 @@ import { SITE_URL } from "@/lib/constants";
 const SANDBOX = process.env.ZARINPAL_SANDBOX === "true";
 
 function baseUrl() {
-  return SANDBOX ? "https://sandbox.zarinpal.com" : "https://payment.zarinpal.com";
+  return SANDBOX
+    ? "https://sandbox.zarinpal.com"
+    : "https://payment.zarinpal.com";
 }
 
 export function zarinpalMerchantId() {
@@ -22,11 +24,16 @@ export async function zarinpalRequest(params: {
   description: string;
   email?: string;
   mobile?: string;
-}): Promise<{ ok: true; authority: string; url: string } | { ok: false; error: string }> {
+}): Promise<
+  { ok: true; authority: string; url: string } | { ok: false; error: string }
+> {
   try {
     const res = await fetch(`${baseUrl()}/pg/v4/payment/request.json`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
       body: JSON.stringify({
         merchant_id: zarinpalMerchantId(),
         amount: params.amount,
@@ -47,7 +54,8 @@ export async function zarinpalRequest(params: {
         url: `${baseUrl()}/pg/StartPay/${json.data.authority}`,
       };
     }
-    const msg = json?.errors?.message ?? json?.errors?.code ?? "خطای نامشخص از زرین‌پال";
+    const msg =
+      json?.errors?.message ?? json?.errors?.code ?? "خطای نامشخص از زرین‌پال";
     return { ok: false, error: String(msg) };
   } catch (err) {
     return { ok: false, error: `اتصال به زرین‌پال برقرار نشد: ${String(err)}` };
@@ -61,7 +69,10 @@ export async function zarinpalVerify(params: {
   try {
     const res = await fetch(`${baseUrl()}/pg/v4/payment/verify.json`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
       body: JSON.stringify({
         merchant_id: zarinpalMerchantId(),
         amount: params.amount,
@@ -73,7 +84,12 @@ export async function zarinpalVerify(params: {
     if (json?.data?.code === 100 || json?.data?.code === 101) {
       return { ok: true, refId: String(json.data.ref_id) };
     }
-    return { ok: false, error: String(json?.errors?.message ?? json?.data?.code ?? "تأیید پرداخت ناموفق") };
+    return {
+      ok: false,
+      error: String(
+        json?.errors?.message ?? json?.data?.code ?? "تأیید پرداخت ناموفق",
+      ),
+    };
   } catch (err) {
     return { ok: false, error: `اتصال به زرین‌پال برقرار نشد: ${String(err)}` };
   }

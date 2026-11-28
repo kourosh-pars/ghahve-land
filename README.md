@@ -3,6 +3,7 @@
 فروشگاه فارسی (RTL) فروش دانه قهوه با **Next.js 16 (App Router) + Supabase خود-میزبان + درگاه زرین‌پال (Sandbox)**.
 
 ## امکانات
+
 - لندینگ: هیرو + اسلاید پرفروش‌ها، کاروسل تازه‌رسیده‌ها، دسته‌بندی‌ها
 - صفحه محصولات با جستجوی فارسی، فیلتر و صفحه‌بندی
 - صفحه تک‌محصول: گالری، انتخاب وزن و رُست، دیدگاه‌ها، محصولات مشابه
@@ -29,15 +30,19 @@ npm run dev               # http://localhost:3000
 > مستندات کامل بک‌اند: [`backend.md`](./backend.md)
 
 ## صفحات
+
 `/` لندینگ · `/products` · `/products/[slug]` · `/cart` · `/checkout` · `/payment/result` · `/login` · `/signup` · `/forgot-password` · `/account` · `/admin` · `/about` · `/contact` · `/faq`
 
 ## مدیریت ادمین
+
 بعد از ثبت‌نام اولین کاربر، در SQL Editor استودیو:
+
 ```sql
 update public.profiles set is_admin = true where id = '<user-id>';
 ```
 
 ## دستورات
+
 ```bash
 npm run lint && npm run build   # بررسی نهایی
 npx supabase stop               # توقف استک

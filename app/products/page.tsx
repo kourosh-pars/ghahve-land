@@ -10,7 +10,8 @@ import { qs } from "@/lib/qs";
 
 export const metadata: Metadata = {
   title: "محصولات",
-  description: "خرید آنلاین انواع دانه قهوه تازه — عربیکا، روبوستا و اسپشیالیتی",
+  description:
+    "خرید آنلاین انواع دانه قهوه تازه — عربیکا، روبوستا و اسپشیالیتی",
 };
 
 const PAGE_SIZE = 12;
@@ -25,12 +26,25 @@ export default async function ProductsPage(props: PageProps<"/products">) {
   const category = getStr(sp.category);
   const roast = getStr(sp.roast);
   const sort = getStr(sp.sort) ?? "newest";
-  const minPrice = getStr(sp.minPrice) ? Number(getStr(sp.minPrice)) : undefined;
-  const maxPrice = getStr(sp.maxPrice) ? Number(getStr(sp.maxPrice)) : undefined;
+  const minPrice = getStr(sp.minPrice)
+    ? Number(getStr(sp.minPrice))
+    : undefined;
+  const maxPrice = getStr(sp.maxPrice)
+    ? Number(getStr(sp.maxPrice))
+    : undefined;
   const page = Math.max(1, Number(getStr(sp.page)) || 1);
 
   const [{ items, total }, categories] = await Promise.all([
-    getProducts({ q, category, roast, sort, minPrice, maxPrice, page, pageSize: PAGE_SIZE }),
+    getProducts({
+      q,
+      category,
+      roast,
+      sort,
+      minPrice,
+      maxPrice,
+      page,
+      pageSize: PAGE_SIZE,
+    }),
     getCategories(),
   ]);
 
@@ -51,11 +65,14 @@ export default async function ProductsPage(props: PageProps<"/products">) {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-black text-coffee-950 sm:text-3xl">محصولات قهوه‌لند</h1>
+        <h1 className="text-2xl font-black text-coffee-950 sm:text-3xl">
+          محصولات قهوه‌لند
+        </h1>
         <p className="mt-2 text-sm text-coffee-500">
           {q ? (
             <>
-              نتایج جستجو برای «<span className="font-bold text-coffee-800">{q}</span>»
+              نتایج جستجو برای «
+              <span className="font-bold text-coffee-800">{q}</span>»
             </>
           ) : (
             "دانه‌های تازه‌رُست‌شده، مستقیم از مزارع منتخب"
@@ -73,7 +90,8 @@ export default async function ProductsPage(props: PageProps<"/products">) {
           {/* Toolbar */}
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-coffee-100 bg-white px-4 py-3 shadow-card">
             <span className="text-sm text-coffee-600">
-              <span className="font-black text-coffee-950">{faNum(total)}</span> محصول یافت شد
+              <span className="font-black text-coffee-950">{faNum(total)}</span>{" "}
+              محصول یافت شد
             </span>
             <SortSelect value={sort} />
           </div>
@@ -84,7 +102,10 @@ export default async function ProductsPage(props: PageProps<"/products">) {
               title="محصولی یافت نشد"
               description="فیلترها را تغییر دهید یا عبارت دیگری جستجو کنید."
               action={
-                <Link href="/products" className="text-sm font-bold text-coffee-700 underline">
+                <Link
+                  href="/products"
+                  className="text-sm font-bold text-coffee-700 underline"
+                >
                   مشاهده همه محصولات
                 </Link>
               }
@@ -98,21 +119,26 @@ export default async function ProductsPage(props: PageProps<"/products">) {
               </div>
 
               {totalPages > 1 && (
-                <nav className="mt-10 flex items-center justify-center gap-2" aria-label="صفحه‌بندی">
-                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                    <Link
-                      key={p}
-                      href={pageLink(p)}
-                      aria-current={p === page ? "page" : undefined}
-                      className={
-                        p === page
-                          ? "grid h-10 w-10 place-items-center rounded-xl bg-coffee-900 text-sm font-bold text-cream"
-                          : "grid h-10 w-10 place-items-center rounded-xl border border-coffee-200 bg-white text-sm font-medium text-coffee-700 transition hover:bg-coffee-50"
-                      }
-                    >
-                      {faNum(p)}
-                    </Link>
-                  ))}
+                <nav
+                  className="mt-10 flex items-center justify-center gap-2"
+                  aria-label="صفحه‌بندی"
+                >
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                    (p) => (
+                      <Link
+                        key={p}
+                        href={pageLink(p)}
+                        aria-current={p === page ? "page" : undefined}
+                        className={
+                          p === page
+                            ? "grid h-10 w-10 place-items-center rounded-xl bg-coffee-900 text-sm font-bold text-cream"
+                            : "grid h-10 w-10 place-items-center rounded-xl border border-coffee-200 bg-white text-sm font-medium text-coffee-700 transition hover:bg-coffee-50"
+                        }
+                      >
+                        {faNum(p)}
+                      </Link>
+                    ),
+                  )}
                 </nav>
               )}
             </>

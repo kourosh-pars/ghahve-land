@@ -31,9 +31,12 @@ export default function ProductForm({
   const [isNew, setIsNew] = useState(initial?.is_new ?? false);
   const [isBest, setIsBest] = useState(initial?.is_bestseller ?? false);
   const [prices, setPrices] = useState<Record<string, string>>({
-    "250": initial?.prices.find((p) => p.weight_g === 250)?.price.toString() ?? "",
-    "500": initial?.prices.find((p) => p.weight_g === 500)?.price.toString() ?? "",
-    "1000": initial?.prices.find((p) => p.weight_g === 1000)?.price.toString() ?? "",
+    "250":
+      initial?.prices.find((p) => p.weight_g === 250)?.price.toString() ?? "",
+    "500":
+      initial?.prices.find((p) => p.weight_g === 500)?.price.toString() ?? "",
+    "1000":
+      initial?.prices.find((p) => p.weight_g === 1000)?.price.toString() ?? "",
   });
   const [images, setImages] = useState<string[]>(initial?.images ?? []);
   const [uploading, setUploading] = useState(false);
@@ -45,7 +48,9 @@ export default function ProductForm({
     setUploading(true);
     const supabase = createClient();
     const path = `public/${Date.now()}-${file.name.replace(/[^\w.-]/g, "_")}`;
-    const { error } = await supabase.storage.from("products").upload(path, file);
+    const { error } = await supabase.storage
+      .from("products")
+      .upload(path, file);
     if (error) {
       toast.error("بارگذاری تصویر ناموفق بود");
       setUploading(false);
@@ -106,15 +111,30 @@ export default function ProductForm({
   return (
     <form onSubmit={submit} className="grid gap-8 lg:grid-cols-[1fr_320px]">
       <div className="space-y-6 rounded-3xl border border-coffee-100 bg-white p-6 shadow-card">
-        <h2 className="text-lg font-extrabold text-coffee-950">اطلاعات محصول</h2>
+        <h2 className="text-lg font-extrabold text-coffee-950">
+          اطلاعات محصول
+        </h2>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="نام محصول (فارسی)">
-            <Input value={name} onChange={(e) => setName(e.target.value)} required />
+            <Input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+            />
           </Field>
           <Field label="نام انگلیسی">
-            <Input dir="ltr" className="text-left" value={nameEn} onChange={(e) => setNameEn(e.target.value)} required />
+            <Input
+              dir="ltr"
+              className="text-left"
+              value={nameEn}
+              onChange={(e) => setNameEn(e.target.value)}
+              required
+            />
           </Field>
-          <Field label="شناسه (slug)" hint="آدرس صفحه محصول، فقط حروف انگلیسی و خط تیره">
+          <Field
+            label="شناسه (slug)"
+            hint="آدرس صفحه محصول، فقط حروف انگلیسی و خط تیره"
+          >
             <Input
               dir="ltr"
               className="text-left font-mono"
@@ -125,7 +145,11 @@ export default function ProductForm({
             />
           </Field>
           <Field label="خاستگاه">
-            <Input value={origin} onChange={(e) => setOrigin(e.target.value)} placeholder="مثلاً: اتیوپی" />
+            <Input
+              value={origin}
+              onChange={(e) => setOrigin(e.target.value)}
+              placeholder="مثلاً: اتیوپی"
+            />
           </Field>
           <Field label="درجه رُست">
             <Select value={roast} onChange={(e) => setRoast(e.target.value)}>
@@ -135,10 +159,17 @@ export default function ProductForm({
             </Select>
           </Field>
           <Field label="روش فرآوری">
-            <Input value={process} onChange={(e) => setProcess(e.target.value)} placeholder="مثلاً: شسته" />
+            <Input
+              value={process}
+              onChange={(e) => setProcess(e.target.value)}
+              placeholder="مثلاً: شسته"
+            />
           </Field>
           <Field label="دسته‌بندی">
-            <Select value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
+            <Select
+              value={categoryId}
+              onChange={(e) => setCategoryId(e.target.value)}
+            >
               <option value="">بدون دسته</option>
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -148,22 +179,38 @@ export default function ProductForm({
             </Select>
           </Field>
           <Field label="موجودی (بسته)">
-            <Input type="number" dir="ltr" className="text-left" value={stock} onChange={(e) => setStock(e.target.value)} />
+            <Input
+              type="number"
+              dir="ltr"
+              className="text-left"
+              value={stock}
+              onChange={(e) => setStock(e.target.value)}
+            />
           </Field>
           <div className="sm:col-span-2">
             <Field label="نت‌های طعمی" hint="با ویرگول جدا کنید">
-              <Input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="گل یاس، لیمو، عسل" />
+              <Input
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="گل یاس، لیمو، عسل"
+              />
             </Field>
           </div>
           <div className="sm:col-span-2">
             <Field label="توضیحات">
-              <Textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={6} />
+              <Textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                rows={6}
+              />
             </Field>
           </div>
         </div>
 
         <div>
-          <h3 className="mb-3 text-sm font-bold text-coffee-900">قیمت بر اساس وزن (تومان)</h3>
+          <h3 className="mb-3 text-sm font-bold text-coffee-900">
+            قیمت بر اساس وزن (تومان)
+          </h3>
           <div className="grid gap-4 sm:grid-cols-3">
             {WEIGHTS.map((w) => (
               <Field key={w} label={`${w} گرم`}>
@@ -173,7 +220,9 @@ export default function ProductForm({
                   className="text-left"
                   placeholder="0"
                   value={prices[String(w)]}
-                  onChange={(e) => setPrices((p) => ({ ...p, [String(w)]: e.target.value }))}
+                  onChange={(e) =>
+                    setPrices((p) => ({ ...p, [String(w)]: e.target.value }))
+                  }
                 />
               </Field>
             ))}
@@ -183,15 +232,22 @@ export default function ProductForm({
 
       <div className="space-y-6">
         <div className="rounded-3xl border border-coffee-100 bg-white p-6 shadow-card">
-          <h3 className="mb-4 text-sm font-bold text-coffee-900">تصاویر محصول</h3>
+          <h3 className="mb-4 text-sm font-bold text-coffee-900">
+            تصاویر محصول
+          </h3>
           <div className="grid grid-cols-3 gap-2">
             {images.map((src, i) => (
-              <div key={src + i} className="group relative aspect-square overflow-hidden rounded-xl border border-coffee-100 bg-cream-dark">
+              <div
+                key={src + i}
+                className="group relative aspect-square overflow-hidden rounded-xl border border-coffee-100 bg-cream-dark"
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={src} alt="" className="h-full w-full object-cover" />
                 <button
                   type="button"
-                  onClick={() => setImages((imgs) => imgs.filter((_, j) => j !== i))}
+                  onClick={() =>
+                    setImages((imgs) => imgs.filter((_, j) => j !== i))
+                  }
                   className="absolute end-1 top-1 grid h-6 w-6 place-items-center rounded-lg bg-red-600 text-white opacity-0 transition group-hover:opacity-100"
                   aria-label="حذف تصویر"
                 >
@@ -200,27 +256,57 @@ export default function ProductForm({
               </div>
             ))}
             <label className="grid aspect-square cursor-pointer place-items-center rounded-xl border-2 border-dashed border-coffee-200 text-coffee-400 transition hover:border-coffee-400 hover:text-coffee-600">
-              {uploading ? <Loader2 className="h-5 w-5 animate-spin" /> : <ImagePlus className="h-5 w-5" />}
-              <input type="file" accept="image/*" className="hidden" onChange={handleUpload} />
+              {uploading ? (
+                <Loader2 className="h-5 w-5 animate-spin" />
+              ) : (
+                <ImagePlus className="h-5 w-5" />
+              )}
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleUpload}
+              />
             </label>
           </div>
-          <p className="mt-2 text-[11px] text-coffee-400">حداقل یک تصویر برای نمایش در فروشگاه لازم است.</p>
+          <p className="mt-2 text-[11px] text-coffee-400">
+            حداقل یک تصویر برای نمایش در فروشگاه لازم است.
+          </p>
         </div>
 
         <div className="space-y-3 rounded-3xl border border-coffee-100 bg-white p-6 shadow-card">
           <h3 className="text-sm font-bold text-coffee-900">برچسب‌ها</h3>
           <label className="flex cursor-pointer items-center gap-3 text-sm text-coffee-700">
-            <input type="checkbox" checked={isNew} onChange={(e) => setIsNew(e.target.checked)} className="h-4.5 w-4.5 accent-coffee-800" />
+            <input
+              type="checkbox"
+              checked={isNew}
+              onChange={(e) => setIsNew(e.target.checked)}
+              className="h-4.5 w-4.5 accent-coffee-800"
+            />
             محصول جدید
           </label>
           <label className="flex cursor-pointer items-center gap-3 text-sm text-coffee-700">
-            <input type="checkbox" checked={isBest} onChange={(e) => setIsBest(e.target.checked)} className="h-4.5 w-4.5 accent-coffee-800" />
+            <input
+              type="checkbox"
+              checked={isBest}
+              onChange={(e) => setIsBest(e.target.checked)}
+              className="h-4.5 w-4.5 accent-coffee-800"
+            />
             پرفروش
           </label>
         </div>
 
-        <Button type="submit" size="lg" className="w-full" disabled={saving || uploading}>
-          {saving ? <Loader2 className="h-5 w-5 animate-spin" /> : <Save className="h-5 w-5" />}
+        <Button
+          type="submit"
+          size="lg"
+          className="w-full"
+          disabled={saving || uploading}
+        >
+          {saving ? (
+            <Loader2 className="h-5 w-5 animate-spin" />
+          ) : (
+            <Save className="h-5 w-5" />
+          )}
           {initial ? "ذخیره تغییرات" : "ایجاد محصول"}
         </Button>
         {initial && (

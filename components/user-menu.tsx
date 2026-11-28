@@ -35,7 +35,8 @@ export default function UserMenu() {
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      if (boxRef.current && !boxRef.current.contains(e.target as Node)) setOpen(false);
+      if (boxRef.current && !boxRef.current.contains(e.target as Node))
+        setOpen(false);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
@@ -47,14 +48,18 @@ export default function UserMenu() {
 
   if (!user) {
     return (
-      <Link href="/login" className="inline-flex h-10 items-center gap-2 rounded-xl border border-coffee-300 bg-white/60 px-4 text-sm font-medium text-coffee-900 transition hover:bg-coffee-50">
+      <Link
+        href="/login"
+        className="inline-flex h-10 items-center gap-2 rounded-xl border border-coffee-300 bg-white/60 px-4 text-sm font-medium text-coffee-900 transition hover:bg-coffee-50"
+      >
         <UserRound className="h-4.5 w-4.5" />
         ورود / ثبت‌نام
       </Link>
     );
   }
 
-  const name = user.user_metadata?.full_name || user.email?.split("@")[0] || "کاربر";
+  const name =
+    user.user_metadata?.full_name || user.email?.split("@")[0] || "کاربر";
 
   return (
     <div className="relative" ref={boxRef}>
@@ -67,10 +72,18 @@ export default function UserMenu() {
       </button>
       {open && (
         <div className="absolute end-0 top-12 z-50 w-52 overflow-hidden rounded-2xl border border-coffee-100 bg-white p-1.5 shadow-float">
-          <MenuItem href="/account" icon={<UserRound className="h-4 w-4" />} onClick={() => setOpen(false)}>
+          <MenuItem
+            href="/account"
+            icon={<UserRound className="h-4 w-4" />}
+            onClick={() => setOpen(false)}
+          >
             حساب کاربری
           </MenuItem>
-          <MenuItem href="/account?tab=orders" icon={<Package className="h-4 w-4" />} onClick={() => setOpen(false)}>
+          <MenuItem
+            href="/account?tab=orders"
+            icon={<Package className="h-4 w-4" />}
+            onClick={() => setOpen(false)}
+          >
             سفارش‌های من
           </MenuItem>
           <div className="my-1 h-px bg-coffee-100" />
@@ -83,7 +96,7 @@ export default function UserMenu() {
               router.refresh();
             }}
             className={cn(
-              "flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-red-600 transition hover:bg-red-50"
+              "flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-red-600 transition hover:bg-red-50",
             )}
           >
             <LogOut className="h-4 w-4" />

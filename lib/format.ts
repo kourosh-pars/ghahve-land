@@ -59,7 +59,7 @@ export function jalaliDateTime(iso: string | Date | null | undefined): string {
 
 /** "fa-IR" locale string for input type=date is not Persian; keep helper for display only. */
 export const ROAST_STYLES: Record<string, string> = {
-  "روشن": "bg-amber-100 text-amber-900",
-  "متوسط": "bg-orange-100 text-orange-900",
-  "تیره": "bg-stone-700 text-stone-100",
+  روشن: "bg-amber-100 text-amber-900",
+  متوسط: "bg-orange-100 text-orange-900",
+  تیره: "bg-stone-700 text-stone-100",
 };

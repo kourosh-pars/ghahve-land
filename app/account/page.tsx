@@ -22,12 +22,18 @@ export default async function AccountPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-      <h1 className="mb-1 text-2xl font-black text-coffee-950 sm:text-3xl">حساب کاربری</h1>
+      <h1 className="mb-1 text-2xl font-black text-coffee-950 sm:text-3xl">
+        حساب کاربری
+      </h1>
       <p className="mb-8 text-sm text-coffee-500">
         سلام {profile?.full_name ?? "دوست عزیز"} 👋 خوش آمدید.
       </p>
       <Suspense>
-        <AccountTabs profile={(profile as Profile) ?? null} orders={orders} defaultTab="profile" />
+        <AccountTabs
+          profile={(profile as Profile) ?? null}
+          orders={orders}
+          defaultTab="profile"
+        />
       </Suspense>
     </div>
   );

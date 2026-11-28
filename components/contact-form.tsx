@@ -6,7 +6,13 @@ import { Loader2, Send } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Button, Field, Input, Select, Textarea } from "@/components/ui";
 
-const SUBJECTS = ["سوال درباره سفارش", "همکاری و فروش عمده", "انتقاد یا پیشنهاد", "مشکل فنی", "سایر"];
+const SUBJECTS = [
+  "سوال درباره سفارش",
+  "همکاری و فروش عمده",
+  "انتقاد یا پیشنهاد",
+  "مشکل فنی",
+  "سایر",
+];
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -43,13 +49,29 @@ export default function ContactForm() {
     <form onSubmit={submit} className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="نام و نام خانوادگی">
-          <Input value={name} onChange={(e) => setName(e.target.value)} required />
+          <Input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
         </Field>
         <Field label="ایمیل">
-          <Input type="email" dir="ltr" className="text-left" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <Input
+            type="email"
+            dir="ltr"
+            className="text-left"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
         </Field>
         <Field label="شماره تماس">
-          <Input dir="ltr" className="text-left" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="09123456789" />
+          <Input
+            dir="ltr"
+            className="text-left"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="09123456789"
+          />
         </Field>
         <Field label="موضوع">
           <Select value={subject} onChange={(e) => setSubject(e.target.value)}>
@@ -62,10 +84,20 @@ export default function ContactForm() {
         </Field>
       </div>
       <Field label="متن پیام">
-        <Textarea rows={6} value={body} onChange={(e) => setBody(e.target.value)} required placeholder="پیام خود را بنویسید..." />
+        <Textarea
+          rows={6}
+          value={body}
+          onChange={(e) => setBody(e.target.value)}
+          required
+          placeholder="پیام خود را بنویسید..."
+        />
       </Field>
       <Button type="submit" size="lg" disabled={sending}>
-        {sending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
+        {sending ? (
+          <Loader2 className="h-5 w-5 animate-spin" />
+        ) : (
+          <Send className="h-5 w-5" />
+        )}
         ارسال پیام
       </Button>
     </form>

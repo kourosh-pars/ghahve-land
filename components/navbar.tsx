@@ -30,7 +30,7 @@ export default function Navbar() {
                 "rounded-full px-4 py-2 text-sm font-medium transition",
                 pathname.startsWith(link.href)
                   ? "bg-coffee-100 text-coffee-900"
-                  : "text-coffee-700 hover:bg-coffee-50"
+                  : "text-coffee-700 hover:bg-coffee-50",
               )}
             >
               {link.label}
@@ -52,7 +52,11 @@ export default function Navbar() {
             onClick={() => setMobileOpen((o) => !o)}
             aria-label="منو"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </button>
         </div>
       </div>
@@ -71,7 +75,7 @@ export default function Navbar() {
                   "rounded-xl px-4 py-2.5 text-sm font-medium",
                   pathname.startsWith(link.href)
                     ? "bg-coffee-100 text-coffee-900"
-                    : "text-coffee-800 hover:bg-coffee-50"
+                    : "text-coffee-800 hover:bg-coffee-50",
                 )}
               >
                 {link.label}

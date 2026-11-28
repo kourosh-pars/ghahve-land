@@ -4,7 +4,13 @@ import Image from "next/image";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
-export default function ProductGallery({ images, name }: { images: string[]; name: string }) {
+export default function ProductGallery({
+  images,
+  name,
+}: {
+  images: string[];
+  name: string;
+}) {
   const list = images.length ? images : ["/images/p1.svg"];
   const [active, setActive] = useState(0);
 
@@ -28,11 +34,19 @@ export default function ProductGallery({ images, name }: { images: string[]; nam
               onClick={() => setActive(i)}
               className={cn(
                 "relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 transition",
-                i === active ? "border-gold-500 ring-2 ring-gold-500/30" : "border-transparent opacity-70 hover:opacity-100"
+                i === active
+                  ? "border-gold-500 ring-2 ring-gold-500/30"
+                  : "border-transparent opacity-70 hover:opacity-100",
               )}
               aria-label={`تصویر ${i + 1}`}
             >
-              <Image src={src} alt="" fill sizes="80px" className="object-cover" />
+              <Image
+                src={src}
+                alt=""
+                fill
+                sizes="80px"
+                className="object-cover"
+              />
             </button>
           ))}
         </div>

@@ -33,7 +33,9 @@ export default function Features() {
               <f.icon className="h-6 w-6" />
             </span>
             <div>
-              <h3 className="text-sm font-extrabold text-coffee-950">{f.title}</h3>
+              <h3 className="text-sm font-extrabold text-coffee-950">
+                {f.title}
+              </h3>
               <p className="mt-1 text-xs leading-5 text-coffee-500">{f.desc}</p>
             </div>
           </div>

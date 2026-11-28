@@ -56,26 +56,41 @@ export default function AdminOrdersTable({ orders }: { orders: Order[] }) {
         </thead>
         <tbody>
           {orders.map((o) => (
-            <tr key={o.id} className="border-b border-coffee-50 last:border-0 hover:bg-cream/50">
+            <tr
+              key={o.id}
+              className="border-b border-coffee-50 last:border-0 hover:bg-cream/50"
+            >
               <td className="p-4">
-                <Link href={`/account/orders/${o.id}`} className="font-mono text-xs text-coffee-600 underline" dir="ltr">
+                <Link
+                  href={`/account/orders/${o.id}`}
+                  className="font-mono text-xs text-coffee-600 underline"
+                  dir="ltr"
+                >
                   {o.id.slice(0, 8)}
                 </Link>
               </td>
-              <td className="p-4 text-coffee-600">{jalaliDateTime(o.created_at)}</td>
+              <td className="p-4 text-coffee-600">
+                {jalaliDateTime(o.created_at)}
+              </td>
               <td className="p-4">
-                <p className="font-bold text-coffee-900">{o.address?.full_name ?? "—"}</p>
+                <p className="font-bold text-coffee-900">
+                  {o.address?.full_name ?? "—"}
+                </p>
                 <p className="text-[11px] text-coffee-400" dir="ltr">
                   {o.address?.phone}
                 </p>
               </td>
-              <td className="p-4 font-bold text-coffee-900">{faGroup(o.payable_amount)}</td>
+              <td className="p-4 font-bold text-coffee-900">
+                {faGroup(o.payable_amount)}
+              </td>
               <td className="p-4 font-mono text-xs text-coffee-500" dir="ltr">
                 {o.ref_id ?? "—"}
               </td>
               <td className="p-4">
                 <div className="flex items-center gap-2">
-                  <Badge className={ORDER_STATUS_COLOR[o.status]}>{ORDER_STATUS_FA[o.status] ?? o.status}</Badge>
+                  <Badge className={ORDER_STATUS_COLOR[o.status]}>
+                    {ORDER_STATUS_FA[o.status] ?? o.status}
+                  </Badge>
                   <select
                     value={o.status}
                     disabled={updating === o.id}
@@ -88,7 +103,9 @@ export default function AdminOrdersTable({ orders }: { orders: Order[] }) {
                       </option>
                     ))}
                   </select>
-                  {updating === o.id && <Loader2 className="h-4 w-4 animate-spin text-coffee-400" />}
+                  {updating === o.id && (
+                    <Loader2 className="h-4 w-4 animate-spin text-coffee-400" />
+                  )}
                 </div>
               </td>
             </tr>

@@ -8,7 +8,10 @@ import { NextResponse, type NextRequest } from "next/server";
 export default async function proxy(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
 
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+  if (
+    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  ) {
     return supabaseResponse;
   }
 
@@ -22,15 +25,15 @@ export default async function proxy(request: NextRequest) {
         },
         setAll(cookiesToSet) {
           cookiesToSet.forEach(({ name, value }) =>
-            request.cookies.set(name, value)
+            request.cookies.set(name, value),
           );
           supabaseResponse = NextResponse.next({ request });
           cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options)
+            supabaseResponse.cookies.set(name, value, options),
           );
         },
       },
-    }
+    },
   );
 
   // IMPORTANT: do not run code between createServerClient and auth.getUser()
@@ -42,7 +45,10 @@ export default async function proxy(request: NextRequest) {
   const protectedPaths = ["/account", "/checkout", "/admin"];
   const authPages = ["/login", "/signup", "/forgot-password"];
 
-  if (!user && protectedPaths.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
+  if (
+    !user &&
+    protectedPaths.some((p) => pathname === p || pathname.startsWith(`${p}/`))
+  ) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     url.search = "";
@@ -50,7 +56,10 @@ export default async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (user && authPages.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
+  if (
+    user &&
+    authPages.some((p) => pathname === p || pathname.startsWith(`${p}/`))
+  ) {
     const url = request.nextUrl.clone();
     url.pathname = "/account";
     url.search = "";

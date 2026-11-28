@@ -12,7 +12,7 @@ import { getProductBySlug, getRelatedProducts, getReviews } from "@/lib/data";
 import { SITE_NAME } from "@/lib/constants";
 
 export async function generateMetadata(
-  props: PageProps<"/products/[slug]">
+  props: PageProps<"/products/[slug]">,
 ): Promise<Metadata> {
   const { slug } = await props.params;
   const product = await getProductBySlug(slug);
@@ -28,7 +28,9 @@ export async function generateMetadata(
   };
 }
 
-export default async function ProductPage(props: PageProps<"/products/[slug]">) {
+export default async function ProductPage(
+  props: PageProps<"/products/[slug]">,
+) {
   const { slug } = await props.params;
   const product = await getProductBySlug(slug);
   if (!product) notFound();
@@ -42,11 +44,17 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       {/* Breadcrumb */}
       <nav className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-coffee-500">
-        <Link href="/" className="transition hover:text-coffee-800">خانه</Link>
+        <Link href="/" className="transition hover:text-coffee-800">
+          خانه
+        </Link>
         <ChevronLeft className="h-3.5 w-3.5" />
-        <Link href="/products" className="transition hover:text-coffee-800">محصولات</Link>
+        <Link href="/products" className="transition hover:text-coffee-800">
+          محصولات
+        </Link>
         <ChevronLeft className="h-3.5 w-3.5" />
-        <span className="max-w-52 truncate font-medium text-coffee-800">{product.name}</span>
+        <span className="max-w-52 truncate font-medium text-coffee-800">
+          {product.name}
+        </span>
       </nav>
 
       <div className="grid gap-8 lg:grid-cols-2">
@@ -56,7 +64,9 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
 
       {/* Description */}
       <section className="mt-10 rounded-[2rem] border border-coffee-100 bg-white p-6 shadow-card sm:p-8">
-        <h2 className="mb-4 text-xl font-extrabold text-coffee-950">معرفی محصول</h2>
+        <h2 className="mb-4 text-xl font-extrabold text-coffee-950">
+          معرفی محصول
+        </h2>
         <p className="whitespace-pre-line text-sm leading-8 text-coffee-700">
           {product.description}
         </p>
@@ -67,7 +77,10 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
       {/* Related */}
       {related.length > 0 && (
         <section className="mt-14">
-          <SectionHeader title="محصولات مشابه" subtitle="شاید این قهوه‌ها را هم دوست داشته باشید" />
+          <SectionHeader
+            title="محصولات مشابه"
+            subtitle="شاید این قهوه‌ها را هم دوست داشته باشید"
+          />
           <Carousel>
             {related.map((p) => (
               <CarouselSlide key={p.id}>

@@ -8,7 +8,10 @@ export const metadata: Metadata = {
 
 export default function SignupPage() {
   return (
-    <AuthShell title="ساخت حساب جدید" subtitle="در کمتر از یک دقیقه عضو قهوه‌لند شوید.">
+    <AuthShell
+      title="ساخت حساب جدید"
+      subtitle="در کمتر از یک دقیقه عضو قهوه‌لند شوید."
+    >
       <SignupForm />
     </AuthShell>
   );

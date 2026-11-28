@@ -8,7 +8,10 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <AuthShell title="ورود به قهوه‌لند" subtitle="خوش برگشتید! با حساب خود وارد شوید.">
+    <AuthShell
+      title="ورود به قهوه‌لند"
+      subtitle="خوش برگشتید! با حساب خود وارد شوید."
+    >
       <LoginForm />
     </AuthShell>
   );

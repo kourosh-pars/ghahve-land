@@ -3,7 +3,11 @@ import { createClient } from "@/lib/supabase/server";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { zarinpalConfigured, zarinpalRequest } from "@/lib/zarinpal";
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE } from "@/lib/constants";
-import { addressSchema, checkoutLineSchema, type CheckoutLine } from "@/lib/schemas";
+import {
+  addressSchema,
+  checkoutLineSchema,
+  type CheckoutLine,
+} from "@/lib/schemas";
 
 export async function POST(request: Request) {
   // 1. Auth
@@ -12,17 +16,28 @@ export async function POST(request: Request) {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) {
-    return NextResponse.json({ error: "ابتدا وارد حساب کاربری شوید" }, { status: 401 });
+    return NextResponse.json(
+      { error: "ابتدا وارد حساب کاربری شوید" },
+      { status: 401 },
+    );
   }
 
   // 2. Validate payload
   const body = await request.json().catch(() => null);
-  if (!body) return NextResponse.json({ error: "درخواست نامعتبر است" }, { status: 400 });
+  if (!body)
+    return NextResponse.json({ error: "درخواست نامعتبر است" }, { status: 400 });
   const address = addressSchema.safeParse(body.address);
   const rawLines: unknown[] = Array.isArray(body.lines) ? body.lines : [];
   const parsedLines = rawLines.map((l) => checkoutLineSchema.safeParse(l));
-  if (!address.success || parsedLines.length === 0 || parsedLines.some((p) => !p.success)) {
-    return NextResponse.json({ error: "اطلاعات ارسال ناقص است" }, { status: 400 });
+  if (
+    !address.success ||
+    parsedLines.length === 0 ||
+    parsedLines.some((p) => !p.success)
+  ) {
+    return NextResponse.json(
+      { error: "اطلاعات ارسال ناقص است" },
+      { status: 400 },
+    );
   }
   const validLines = parsedLines
     .filter((p): p is { success: true; data: CheckoutLine } => p.success)
@@ -31,8 +46,11 @@ export async function POST(request: Request) {
   const admin = getAdminClient();
   if (!admin) {
     return NextResponse.json(
-      { error: "اتصال به پایگاه‌داده برقرار نیست (متغیرهای محیطی تنظیم نشده‌اند)" },
-      { status: 500 }
+      {
+        error:
+          "اتصال به پایگاه‌داده برقرار نیست (متغیرهای محیطی تنظیم نشده‌اند)",
+      },
+      { status: 500 },
     );
   }
 
@@ -40,9 +58,15 @@ export async function POST(request: Request) {
   const { data: products, error: productError } = await admin
     .from("products")
     .select("id, name, prices, stock")
-    .in("id", validLines.map((l) => l.product_id));
+    .in(
+      "id",
+      validLines.map((l) => l.product_id),
+    );
   if (productError || !products) {
-    return NextResponse.json({ error: "خطا در خواندن محصولات" }, { status: 500 });
+    return NextResponse.json(
+      { error: "خطا در خواندن محصولات" },
+      { status: 500 },
+    );
   }
 
   let subtotal = 0;
@@ -58,18 +82,26 @@ export async function POST(request: Request) {
   for (const line of validLines) {
     const product = products.find((p) => p.id === line.product_id);
     if (!product) {
-      return NextResponse.json({ error: "محصولی در سفارش یافت نشد" }, { status: 400 });
+      return NextResponse.json(
+        { error: "محصولی در سفارش یافت نشد" },
+        { status: 400 },
+      );
     }
-    const variant = (product.prices as { weight_g: number; price: number }[]).find(
-      (v) => v.weight_g === line.weight_g
-    );
+    const variant = (
+      product.prices as { weight_g: number; price: number }[]
+    ).find((v) => v.weight_g === line.weight_g);
     if (!variant) {
-      return NextResponse.json({ error: "وزن انتخاب‌شده نامعتبر است" }, { status: 400 });
+      return NextResponse.json(
+        { error: "وزن انتخاب‌شده نامعتبر است" },
+        { status: 400 },
+      );
     }
     if (product.stock < line.qty) {
       return NextResponse.json(
-        { error: `موجودی «${product.name}» کافی نیست (موجودی: ${product.stock})` },
-        { status: 409 }
+        {
+          error: `موجودی «${product.name}» کافی نیست (موجودی: ${product.stock})`,
+        },
+        { status: 409 },
       );
     }
     const lineTotal = variant.price * line.qty;
@@ -95,7 +127,7 @@ export async function POST(request: Request) {
   if (!zarinpalConfigured()) {
     return NextResponse.json(
       { error: "درگاه پرداخت تنظیم نشده است (ZARINPAL_MERCHANT_ID)" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 
@@ -140,8 +172,14 @@ export async function POST(request: Request) {
     .from("order_items")
     .insert(orderItems.map((item) => ({ ...item, order_id: order.id })));
   if (itemsError) {
-    return NextResponse.json({ error: "خطا در ثبت اقلام سفارش" }, { status: 500 });
+    return NextResponse.json(
+      { error: "خطا در ثبت اقلام سفارش" },
+      { status: 500 },
+    );
   }
+
+  // The order now owns these lines — clear the user's persisted cart.
+  await admin.from("cart_items").delete().eq("user_id", user.id);
 
   return NextResponse.json({ url: payment.url, authority: payment.authority });
 }

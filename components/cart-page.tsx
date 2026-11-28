@@ -20,7 +20,10 @@ export default function CartPageClient() {
   }
 
   const subtotal = total();
-  const shipping = lines.length === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+  const shipping =
+    lines.length === 0 || subtotal >= FREE_SHIPPING_THRESHOLD
+      ? 0
+      : SHIPPING_FEE;
   const grand = subtotal + shipping;
   const toFreeShipping = FREE_SHIPPING_THRESHOLD - subtotal;
 
@@ -43,13 +46,17 @@ export default function CartPageClient() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <h1 className="mb-8 text-2xl font-black text-coffee-950 sm:text-3xl">سبد خرید</h1>
+      <h1 className="mb-8 text-2xl font-black text-coffee-950 sm:text-3xl">
+        سبد خرید
+      </h1>
 
       <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
         {/* Lines */}
         <div className="space-y-4">
           {lines.map((line) => {
-            const variant = line.product.prices.find((p) => p.weight_g === line.weight_g);
+            const variant = line.product.prices.find(
+              (p) => p.weight_g === line.weight_g,
+            );
             const price = variant?.price ?? 0;
             return (
               <div
@@ -75,22 +82,33 @@ export default function CartPageClient() {
                   >
                     {line.product.name}
                   </Link>
-                  <p className="mt-1 text-xs text-coffee-500">{faNum(line.weight_g)} گرم</p>
+                  <p className="mt-1 text-xs text-coffee-500">
+                    {faNum(line.weight_g)} گرم
+                  </p>
                   <p className="mt-1 text-sm font-black text-coffee-900">
-                    {faGroup(price)} <span className="text-[11px] font-normal text-coffee-500">تومان</span>
+                    {faGroup(price)}{" "}
+                    <span className="text-[11px] font-normal text-coffee-500">
+                      تومان
+                    </span>
                   </p>
                 </div>
                 <div className="flex items-center gap-1 rounded-full border border-coffee-200 bg-cream p-1">
                   <button
-                    onClick={() => setQty(line.product.id, line.weight_g, line.qty - 1)}
+                    onClick={() =>
+                      setQty(line.product.id, line.weight_g, line.qty - 1)
+                    }
                     className="grid h-8 w-8 place-items-center rounded-full text-coffee-700 hover:bg-coffee-100"
                     aria-label="کمتر"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
-                  <span className="w-8 text-center text-sm font-black">{faNum(line.qty)}</span>
+                  <span className="w-8 text-center text-sm font-black">
+                    {faNum(line.qty)}
+                  </span>
                   <button
-                    onClick={() => setQty(line.product.id, line.weight_g, line.qty + 1)}
+                    onClick={() =>
+                      setQty(line.product.id, line.weight_g, line.qty + 1)
+                    }
                     className="grid h-8 w-8 place-items-center rounded-full text-coffee-700 hover:bg-coffee-100"
                     aria-label="بیشتر"
                   >
@@ -99,7 +117,9 @@ export default function CartPageClient() {
                 </div>
                 <div className="w-28 text-left text-sm font-black text-coffee-900">
                   {faGroup(price * line.qty)}
-                  <span className="ms-1 text-[10px] font-normal text-coffee-400">تومان</span>
+                  <span className="ms-1 text-[10px] font-normal text-coffee-400">
+                    تومان
+                  </span>
                 </div>
                 <button
                   onClick={() => remove(line.product.id, line.weight_g)}
@@ -115,17 +135,25 @@ export default function CartPageClient() {
 
         {/* Summary */}
         <aside className="h-fit rounded-3xl border border-coffee-100 bg-white p-6 shadow-card lg:sticky lg:top-24">
-          <h2 className="mb-5 text-lg font-extrabold text-coffee-950">خلاصه سفارش</h2>
+          <h2 className="mb-5 text-lg font-extrabold text-coffee-950">
+            خلاصه سفارش
+          </h2>
 
           {toFreeShipping > 0 ? (
             <div className="mb-5 rounded-2xl bg-gold-100 p-4">
               <p className="text-xs leading-6 text-coffee-800">
-                تا ارسال رایگان فقط <span className="font-black">{faGroup(toFreeShipping)} تومان</span> مانده!
+                تا ارسال رایگان فقط{" "}
+                <span className="font-black">
+                  {faGroup(toFreeShipping)} تومان
+                </span>{" "}
+                مانده!
               </p>
               <div className="mt-2 h-2 overflow-hidden rounded-full bg-white">
                 <div
                   className="h-full rounded-full bg-gold-500 transition-all"
-                  style={{ width: `${Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100)}%` }}
+                  style={{
+                    width: `${Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100)}%`,
+                  }}
                 />
               </div>
             </div>
@@ -155,7 +183,10 @@ export default function CartPageClient() {
               ادامه و پرداخت
             </Button>
           </Link>
-          <Link href="/products" className="mt-3 block text-center text-xs text-coffee-500 hover:text-coffee-800">
+          <Link
+            href="/products"
+            className="mt-3 block text-center text-xs text-coffee-500 hover:text-coffee-800"
+          >
             ادامه خرید
           </Link>
         </aside>

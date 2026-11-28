@@ -5,7 +5,11 @@ import ProductCard from "@/components/product-card";
 import { SectionHeader, buttonClasses } from "@/components/ui";
 import type { Product } from "@/lib/types";
 
-export default function NewProductsCarousel({ products }: { products: Product[] }) {
+export default function NewProductsCarousel({
+  products,
+}: {
+  products: Product[];
+}) {
   return (
     <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
       <SectionHeader
@@ -17,7 +21,10 @@ export default function NewProductsCarousel({ products }: { products: Product[] 
         }
         subtitle="جدیدترین دانه‌هایی که همین هفته رُست شده‌اند"
         action={
-          <Link href="/products?sort=newest" className={buttonClasses("outline", "sm")}>
+          <Link
+            href="/products?sort=newest"
+            className={buttonClasses("outline", "sm")}
+          >
             همه محصولات
             <ArrowLeft className="h-4 w-4" />
           </Link>

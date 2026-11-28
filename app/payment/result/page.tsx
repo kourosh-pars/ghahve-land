@@ -5,11 +5,14 @@ import { getAdminClient } from "@/lib/supabase/admin";
 import { zarinpalVerify } from "@/lib/zarinpal";
 import { faNum, jalaliDateTime } from "@/lib/format";
 import { buttonClasses } from "@/components/ui";
+import CartClear from "@/components/cart-clear";
 import type { Order } from "@/lib/types";
 
 export const metadata: Metadata = { title: "نتیجه پرداخت" };
 
-export default async function PaymentResultPage(props: PageProps<"/payment/result">) {
+export default async function PaymentResultPage(
+  props: PageProps<"/payment/result">,
+) {
   const sp = await props.searchParams;
   const authority = typeof sp.Authority === "string" ? sp.Authority : "";
   const status = typeof sp.Status === "string" ? sp.Status : "";
@@ -47,7 +50,10 @@ export default async function PaymentResultPage(props: PageProps<"/payment/resul
       });
       outcome = { kind: "success", refId: verify.refId };
     } else {
-      await admin.from("orders").update({ status: "failed" }).eq("id", order.id);
+      await admin
+        .from("orders")
+        .update({ status: "failed" })
+        .eq("id", order.id);
       outcome = { kind: "failure", error: verify.error };
     }
   } else if (order.status === "pending_payment") {
@@ -67,10 +73,13 @@ export default async function PaymentResultPage(props: PageProps<"/payment/resul
       <div className="rounded-[2rem] border border-coffee-100 bg-white p-8 text-center shadow-float">
         {outcome.kind === "success" && (
           <>
+            <CartClear />
             <span className="mx-auto mb-5 grid h-20 w-20 place-items-center rounded-full bg-emerald-100">
               <CheckCircle2 className="h-10 w-10 text-emerald-600" />
             </span>
-            <h1 className="text-2xl font-black text-coffee-950">پرداخت با موفقیت انجام شد</h1>
+            <h1 className="text-2xl font-black text-coffee-950">
+              پرداخت با موفقیت انجام شد
+            </h1>
             <p className="mt-3 text-sm leading-7 text-coffee-600">
               سفارش شما ثبت شد و به‌زودی آماده و ارسال می‌شود.
             </p>
@@ -84,7 +93,9 @@ export default async function PaymentResultPage(props: PageProps<"/payment/resul
               {order && (
                 <div className="flex justify-between py-1">
                   <span className="text-coffee-500">تاریخ سفارش</span>
-                  <span className="font-bold text-coffee-900">{jalaliDateTime(order.created_at)}</span>
+                  <span className="font-bold text-coffee-900">
+                    {jalaliDateTime(order.created_at)}
+                  </span>
                 </div>
               )}
             </div>
@@ -96,8 +107,12 @@ export default async function PaymentResultPage(props: PageProps<"/payment/resul
             <span className="mx-auto mb-5 grid h-20 w-20 place-items-center rounded-full bg-red-100">
               <XCircle className="h-10 w-10 text-red-600" />
             </span>
-            <h1 className="text-2xl font-black text-coffee-950">پرداخت ناموفق بود</h1>
-            <p className="mt-3 text-sm leading-7 text-coffee-600">{outcome.error}</p>
+            <h1 className="text-2xl font-black text-coffee-950">
+              پرداخت ناموفق بود
+            </h1>
+            <p className="mt-3 text-sm leading-7 text-coffee-600">
+              {outcome.error}
+            </p>
           </>
         )}
 
@@ -106,7 +121,9 @@ export default async function PaymentResultPage(props: PageProps<"/payment/resul
             <span className="mx-auto mb-5 grid h-20 w-20 place-items-center rounded-full bg-coffee-100">
               <XCircle className="h-10 w-10 text-coffee-500" />
             </span>
-            <h1 className="text-2xl font-black text-coffee-950">سفارشی یافت نشد</h1>
+            <h1 className="text-2xl font-black text-coffee-950">
+              سفارشی یافت نشد
+            </h1>
             <p className="mt-3 text-sm leading-7 text-coffee-600">
               اطلاعات پرداخت موجود نیست؛ ممکن است آدرس صفحه ناقص باشد.
             </p>

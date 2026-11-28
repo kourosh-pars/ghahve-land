@@ -42,7 +42,9 @@ export default function FaqPage() {
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <div className="mb-10 text-center">
         <h1 className="text-3xl font-black text-coffee-950">سوالات متداول</h1>
-        <p className="mt-3 text-sm text-coffee-500">پاسخ رایج‌ترین سوالات شما درباره خرید قهوه</p>
+        <p className="mt-3 text-sm text-coffee-500">
+          پاسخ رایج‌ترین سوالات شما درباره خرید قهوه
+        </p>
       </div>
       <FaqAccordion items={faqs} />
     </div>
