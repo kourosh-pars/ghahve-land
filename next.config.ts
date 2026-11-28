@@ -32,6 +32,19 @@ const nextConfig: NextConfig = {
   // auth-session data flow used by this app.
   cacheComponents: false,
   partialPrefetching: false,
+  async rewrites() {
+    // Easter egg: WordPress probe URLs lead to the "this is not WordPress" page.
+    return [
+      { source: "/wp-config.php", destination: "/wp-config" },
+      { source: "/wp-login.php", destination: "/wp-login" },
+      { source: "/wp-admin/index.php", destination: "/wp-admin" },
+      { source: "/wp-admin/setup-config.php", destination: "/wp-admin" },
+      { source: "/wp-admin/admin-ajax.php", destination: "/wp-admin" },
+      { source: "/xmlrpc.php", destination: "/wp-admin" },
+      { source: "/wordpress", destination: "/wp-admin" },
+      { source: "/wp", destination: "/wp-admin" },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

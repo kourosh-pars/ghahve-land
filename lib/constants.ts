@@ -6,6 +6,18 @@ export const SITE_DESCRIPTION =
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
+/** Author credits — shown in the browser console and on the easter-egg page. */
+export const DEVELOPER = {
+  name: "Ashkan Sadeghi",
+  nameFa: "اشکان صادقی",
+  organization: "Kourosh Pars",
+  organizationFa: "کوروش پارس",
+  role: "Full-Stack Developer",
+  website: "https://portfolio-ashkan.vercel.app/",
+  linkedin: "https://www.linkedin.com/in/mohammadhosseinsadeghi/",
+  github: "https://github.com/Epic2077",
+} as const;
+
 /** Toman */
 export const SHIPPING_FEE = 45_000;
 export const FREE_SHIPPING_THRESHOLD = 1_000_000;
