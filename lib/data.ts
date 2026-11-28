@@ -5,6 +5,8 @@ import type {
   BrandSummary,
   Category,
   Order,
+  OrderBuyer,
+  OrderItem,
   Product,
   Review,
   Tag,
@@ -292,6 +294,54 @@ export async function getAllProductsAdmin(): Promise<Product[]> {
   } catch (err) {
     console.error("[supabase]", err);
     return [];
+  }
+}
+
+export interface AdminOrderDetail extends Order {
+  order_items: OrderItem[];
+  buyer: OrderBuyer | null;
+}
+
+export async function getOrderAdmin(
+  orderId: string,
+): Promise<AdminOrderDetail | null> {
+  const admin = getAdminClient();
+  if (!admin) return null;
+  try {
+    const { data, error } = await admin
+      .from("orders")
+      .select("*, order_items(*)")
+      .eq("id", orderId)
+      .maybeSingle();
+    if (error) throw error;
+    if (!data) return null;
+
+    const order = data as unknown as Order & { order_items: OrderItem[] };
+    const [profileResult, userResult] = await Promise.all([
+      admin
+        .from("profiles")
+        .select("full_name, phone, is_admin")
+        .eq("id", order.user_id)
+        .maybeSingle(),
+      admin.auth.admin.getUserById(order.user_id).catch(() => null),
+    ]);
+
+    const profile = profileResult.data;
+    const authUser = userResult?.data?.user ?? null;
+
+    return {
+      ...order,
+      buyer: {
+        full_name: profile?.full_name ?? order.address?.full_name ?? null,
+        phone: profile?.phone ?? order.address?.phone ?? null,
+        email: authUser?.email ?? null,
+        is_admin: Boolean(profile?.is_admin),
+        joined_at: authUser?.created_at ?? null,
+      },
+    };
+  } catch (err) {
+    console.error("[supabase]", err);
+    return null;
   }
 }
 

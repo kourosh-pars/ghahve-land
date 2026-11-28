@@ -92,6 +92,11 @@ export interface OrderAddress {
   postal_code: string;
 }
 
+export interface OrderStatusEvent {
+  status: OrderStatus;
+  at: string;
+}
+
 export interface Order {
   id: string;
   user_id: string;
@@ -102,7 +107,16 @@ export interface Order {
   authority: string | null;
   ref_id: string | null;
   address: OrderAddress;
+  status_history?: OrderStatusEvent[] | null;
   created_at: string;
+}
+
+export interface OrderBuyer {
+  full_name: string | null;
+  phone: string | null;
+  email: string | null;
+  is_admin: boolean;
+  joined_at: string | null;
 }
 
 export interface OrderItem {

@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight, MapPin, Phone, User } from "lucide-react";
+import { ChevronRight, MapPin, Phone, ShieldCheck, User } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { faNum, jalaliDateTime, toman } from "@/lib/format";
 import { ORDER_STATUS_COLOR, ORDER_STATUS_FA } from "@/lib/constants";
 import { Badge } from "@/components/ui";
+import OrderTimeline from "@/components/order-timeline";
+import OrderStatusControl from "@/components/admin/order-status-control";
 import type { OrderItem } from "@/lib/types";
 
 export const metadata: Metadata = { title: "جزئیات سفارش" };
-
-const STEPS = ["pending_payment", "paid", "processing", "shipped", "delivered"];
 
 export default async function OrderDetailPage(
   props: PageProps<"/account/orders/[id]">,
@@ -25,6 +25,19 @@ export default async function OrderDetailPage(
 
   if (!order) notFound();
 
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  let isAdmin = false;
+  if (user) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("is_admin")
+      .eq("id", user.id)
+      .maybeSingle();
+    isAdmin = Boolean(profile?.is_admin);
+  }
+
   const items = (order.order_items ?? []) as OrderItem[];
   const address = order.address as {
     full_name?: string;
@@ -34,7 +47,6 @@ export default async function OrderDetailPage(
     address?: string;
     postal_code?: string;
   };
-  const stepIndex = STEPS.indexOf(order.status);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
@@ -62,39 +74,23 @@ export default async function OrderDetailPage(
       </p>
 
       {/* Progress */}
-      <div className="mt-8 rounded-3xl border border-coffee-100 bg-white p-6 shadow-card">
-        <div className="flex items-center">
-          {STEPS.map((step, i) => (
-            <div key={step} className="flex flex-1 items-center last:flex-none">
-              <div className="flex flex-col items-center gap-2">
-                <span
-                  className={
-                    i <= stepIndex
-                      ? "grid h-8 w-8 place-items-center rounded-full bg-coffee-900 text-xs font-bold text-cream"
-                      : "grid h-8 w-8 place-items-center rounded-full bg-coffee-100 text-xs font-bold text-coffee-400"
-                  }
-                >
-                  {faNum(i + 1)}
-                </span>
-                <span
-                  className={
-                    i <= stepIndex
-                      ? "text-[11px] font-bold text-coffee-900"
-                      : "text-[11px] text-coffee-400"
-                  }
-                >
-                  {ORDER_STATUS_FA[step]}
-                </span>
-              </div>
-              {i < STEPS.length - 1 && (
-                <div
-                  className={`mx-2 mb-5 h-0.5 flex-1 rounded ${i < stepIndex ? "bg-coffee-900" : "bg-coffee-100"}`}
-                />
-              )}
-            </div>
-          ))}
+      <section className="mt-8 grid gap-6 rounded-3xl border border-coffee-100 bg-white p-6 shadow-card sm:grid-cols-2">
+        <div>
+          <h2 className="mb-4 text-lg font-extrabold text-coffee-950">
+            مرحله‌های سفارش
+          </h2>
+          <OrderTimeline status={order.status} history={order.status_history} />
         </div>
-      </div>
+        {isAdmin && (
+          <div className="rounded-2xl border border-gold-500/30 bg-cream/60 p-4">
+            <h2 className="mb-3 flex items-center gap-2 text-sm font-extrabold text-coffee-950">
+              <ShieldCheck className="h-4 w-4 text-gold-500" />
+              ابزار مدیر · تغییر مرحله
+            </h2>
+            <OrderStatusControl id={order.id} status={order.status} compact />
+          </div>
+        )}
+      </section>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
         {/* Items */}
@@ -167,6 +163,12 @@ export default async function OrderDetailPage(
             <p className="flex items-start gap-2 leading-6">
               <MapPin className="mt-1 h-4 w-4 shrink-0 text-gold-500" />
               {address.province}، {address.city} — {address.address}
+            </p>
+            <p className="text-xs text-coffee-500">
+              کد پستی:{" "}
+              <span dir="ltr" className="font-mono">
+                {address.postal_code || "—"}
+              </span>
             </p>
           </div>
         </aside>

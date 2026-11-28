@@ -81,13 +81,9 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/login"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-4 py-2.5 text-sm font-medium text-coffee-800 hover:bg-coffee-50"
-            >
-              ورود / ثبت‌نام
-            </Link>
+            <div className="mt-2 border-t border-coffee-100 pt-3">
+              <UserMenu />
+            </div>
           </nav>
         </div>
       )}

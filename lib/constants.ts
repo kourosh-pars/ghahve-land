@@ -38,6 +38,25 @@ export const ORDER_STATUS_COLOR: Record<string, string> = {
   cancelled: "bg-stone-200 text-stone-600",
 };
 
+/** The happy-path progression admins move an order through. */
+export const ORDER_STEPS = [
+  "pending_payment",
+  "paid",
+  "processing",
+  "shipped",
+  "delivered",
+] as const;
+
+export const ORDER_STEP_DESC: Record<string, string> = {
+  pending_payment: "سفارش ثبت شده و منتظر پرداخت است",
+  paid: "پرداخت با موفقیت انجام شد",
+  processing: "سفارش در حال جمع‌آوری و بسته‌بندی است",
+  shipped: "مرسوله تحویل پست یا تیپاکس شده است",
+  delivered: "سفارش به مشتری تحویل شده است",
+  failed: "پرداخت ناموفق بود",
+  cancelled: "سفارش توسط مدیر لغو شده است",
+};
+
 export const NAV_LINKS = [
   { href: "/products", label: "محصولات" },
   { href: "/about", label: "درباره ما" },
