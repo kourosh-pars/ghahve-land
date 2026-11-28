@@ -44,7 +44,9 @@ drop table if exists public.categories cascade;
 drop table if exists public.brands cascade;
 drop table if exists public.profiles cascade;
 drop table if exists public.contact_messages cascade;
+drop table if exists public.site_content cascade;
 
+drop function if exists public.submit_ticket(text, text, text, text, text) cascade;
 drop function if exists public.sync_product_brand_name() cascade;
 drop function if exists public.refresh_product_rating() cascade;
 drop function if exists public.log_order_status() cascade;
@@ -3596,5 +3598,77 @@ INSERT INTO public.tags VALUES ('4fefafa9-8196-4adb-9a09-83432edd9f25', 'ارگ�
 -- PostgreSQL database dump complete
 --
 
+-- ===========================================================================
+--  Recent additions (mirrors 20261128000012_site_content.sql and
+--  20261128000013_tickets.sql). Kept at the end so this single file always
+--  produces a database that matches the current app code.
+-- ===========================================================================
+
+-- 1) Editable page copy (hero, about, FAQ, contact)
+ALTER TABLE public.contact_messages
+    ADD COLUMN IF NOT EXISTS status text DEFAULT 'open'::text NOT NULL,
+    ADD COLUMN IF NOT EXISTS reply text,
+    ADD COLUMN IF NOT EXISTS replied_at timestamp with time zone,
+    ADD COLUMN IF NOT EXISTS updated_at timestamp with time zone DEFAULT now() NOT NULL;
+
+ALTER TABLE ONLY public.contact_messages
+    DROP CONSTRAINT IF EXISTS contact_messages_status_check;
+ALTER TABLE ONLY public.contact_messages
+    ADD CONSTRAINT contact_messages_status_check
+    CHECK (status = ANY (ARRAY['open'::text, 'answered'::text, 'closed'::text]));
+
+CREATE INDEX IF NOT EXISTS contact_messages_status_idx
+    ON public.contact_messages USING btree (status, created_at DESC);
+
+CREATE POLICY "contact update admin" ON public.contact_messages
+    FOR UPDATE USING (public.is_admin()) WITH CHECK (public.is_admin());
+
+CREATE POLICY "contact delete admin" ON public.contact_messages
+    FOR DELETE USING (public.is_admin());
+
+CREATE TABLE IF NOT EXISTS public.site_content (
+    key text NOT NULL,
+    data jsonb DEFAULT '{}'::jsonb NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+ALTER TABLE public.site_content ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "site content public read" ON public.site_content
+    FOR SELECT USING (true);
+
+CREATE POLICY "site content admin write" ON public.site_content
+    USING (public.is_admin()) WITH CHECK (public.is_admin());
+
+GRANT ALL ON public.site_content TO anon, authenticated, service_role;
+
+CREATE FUNCTION public.submit_ticket(p_name text, p_email text, p_phone text, p_subject text, p_body text)
+    RETURNS text
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO 'public'
+    AS $$
+DECLARE
+  v_id uuid;
+BEGIN
+  IF coalesce(trim(p_name), '') = '' OR coalesce(trim(p_body), '') = '' THEN
+    RAISE EXCEPTION 'name and body are required';
+  END IF;
+
+  INSERT INTO public.contact_messages (name, email, phone, subject, body)
+  VALUES (
+    trim(p_name),
+    nullif(trim(coalesce(p_email, '')), ''),
+    nullif(trim(coalesce(p_phone, '')), ''),
+    coalesce(nullif(trim(coalesce(p_subject, '')), ''), 'سایر'),
+    trim(p_body)
+  )
+  RETURNING id INTO v_id;
+
+  RETURN v_id::text;
+END;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.submit_ticket(text, text, text, text, text)
+    TO anon, authenticated, service_role;
 
 commit;

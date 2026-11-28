@@ -9,6 +9,7 @@ the live Vercel deployment can talk to a hosted Supabase project.
 | `01_schema.sql`             | Schema only (same DDL, no data) — for reference.                                                                                                                                                                                  |
 | `02_catalog_data.sql`       | Catalog data only (plain `INSERT` statements) — for reference.                                                                                                                                                                    |
 | `03_user_data_optional.sql` | Profiles / orders / order items / cart / reviews / contact messages. **Optional** — see the note below.                                                                                                                           |
+| `04_new_changes.sql`        | **Incremental, idempotent.** Adds everything introduced after the first import: `site_content` (editable page copy), the ticket columns/policies on `contact_messages`, and the `submit_ticket()` RPC. Run this on a project that already has the data. |
 
 Nothing secret is included: no auth users, no passwords, no API keys.
 
@@ -75,6 +76,41 @@ select
   (select count(*) from public.brands)     as brands,     -- 15
   (select count(*) from public.tags)       as tags;       -- 8
 ```
+
+---
+
+## Already imported? Apply the new changes only
+
+If your cloud project already runs the export above, **don't** re-run the full
+file (it drops and recreates the app tables). Run the incremental one instead:
+
+```bash
+psql "<connection-string>" -v ON_ERROR_STOP=1 -f supabase/export/04_new_changes.sql
+```
+
+or paste `04_new_changes.sql` into Dashboard → **SQL Editor**. It is idempotent,
+so re-running it is harmless, and it adds:
+
+| Object | What it is |
+| --- | --- |
+| `public.site_content` | Editable hero / about / FAQ / contact copy used by `/admin/content` |
+| `contact_messages.status / reply / replied_at / updated_at` | Turns the contact form into a ticketing thread |
+| `contact_messages_status_check` + index | Allowed states: `open`, `answered`, `closed` |
+| `contact update admin` / `contact delete admin` | Admin-only RLS policies for the ticket inbox |
+| `public.submit_ticket(name, email, phone, subject, body)` | Anon-safe RPC that creates the ticket and returns its id (the visitor's tracking code) |
+
+Verify afterwards:
+
+```sql
+select to_regclass('public.site_content') as site_content,
+       to_regprocedure('public.submit_ticket(text,text,text,text,text)') as submit_ticket,
+       (select count(*) from information_schema.columns
+         where table_schema = 'public' and table_name = 'contact_messages') as contact_columns; -- 12
+```
+
+With the CLI you'd instead just run `npx supabase db push`: the same two
+migrations (`20261128000012_site_content`, `20261128000013_tickets`) are
+applied automatically.
 
 ---
 
