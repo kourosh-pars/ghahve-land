@@ -1,8 +1,10 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Globe2, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import Logo from "@/components/logo";
 import NewsletterForm from "@/components/newsletter-form";
 import { NAV_LINKS } from "@/lib/constants";
+import { BRANCHES, CONTACT } from "@/lib/branches";
+import { faNum } from "@/lib/format";
 
 const columns = [
   {
@@ -64,15 +66,30 @@ export default function Footer() {
       <div className="border-t border-cream/10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 text-xs text-cream/50 sm:px-6">
           <div className="flex flex-wrap items-center gap-5">
-            <span className="flex items-center gap-1.5">
-              <Phone className="h-3.5 w-3.5" /> ۰۲۱-۱۲۳۴۵۶۷۸
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Mail className="h-3.5 w-3.5" /> hello@ghahveland.ir
-            </span>
-            <span className="flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5" /> تهران، خیابان انقلاب
-            </span>
+            <a
+              href={`tel:+98${CONTACT.phone.slice(1)}`}
+              className="flex items-center gap-1.5 transition hover:text-gold-300"
+            >
+              <Phone className="h-3.5 w-3.5" />
+              {CONTACT.phoneDisplay}
+            </a>
+            <a
+              href={CONTACT.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              dir="ltr"
+              className="flex items-center gap-1.5 transition hover:text-gold-300"
+            >
+              <Globe2 className="h-3.5 w-3.5" />
+              {CONTACT.websiteDisplay}
+            </a>
+            <Link
+              href="/contact#branches"
+              className="flex items-center gap-1.5 transition hover:text-gold-300"
+            >
+              <MapPin className="h-3.5 w-3.5" />
+              {faNum(BRANCHES.length)} شعبه حضوری
+            </Link>
           </div>
           <p>© ۱۴۰۵ قهوه‌لند — تمامی حقوق محفوظ است.</p>
         </div>
