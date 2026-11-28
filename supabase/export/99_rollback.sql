@@ -3,8 +3,8 @@
 --
 --  ⚠️  IRREVERSIBLE. This removes every object the export created in the
 --     target Supabase project: all `public` tables, functions, the storage
---     buckets + their policies, and the auth signup trigger. Run it only on
---     the project you imported into by mistake.
+--     policies and the auth signup trigger. Run it only on the project you
+--     imported into by mistake.
 --
 --  HOW TO RUN
 --    Dashboard → SQL Editor → paste this whole file → Run
@@ -12,7 +12,10 @@
 --
 --  It is idempotent: running it on a project that is already clean is a no-op.
 --
---  NOT removed automatically (see the optional blocks at the bottom):
+--  NOT removed automatically:
+--    • the `products` / `brands` buckets — Supabase Cloud blocks direct
+--      deletes on storage tables (error 42501). Remove them in the Dashboard
+--      (Storage → bucket → ⋯ → Delete bucket) AFTER running this script.
 --    • auth users you created / signed up (they live in auth.users)
 --    • the `pg_trgm` extension (harmless, other projects may use it)
 -- ===========================================================================
@@ -25,7 +28,13 @@ begin;
 drop trigger if exists on_auth_user_created on auth.users;
 
 -- ---------------------------------------------------------------------------
---  2) Storage: policies, objects and the two buckets
+--  2) Storage policies
+--     ⚠️ The bucket rows themselves can NOT be deleted with SQL on Supabase
+--     Cloud — `storage.protect_delete()` raises 42501 ("Direct deletion from
+--     storage tables is not allowed"). Delete the buckets from the Dashboard
+--     (Storage → bucket → ⋯ → Delete bucket) or with the Storage API:
+--        await supabase.storage.emptyBucket('products')
+--        await supabase.storage.deleteBucket('products')   // repeat for 'brands'
 -- ---------------------------------------------------------------------------
 drop policy if exists "products bucket public read" on storage.objects;
 drop policy if exists "products bucket admin insert" on storage.objects;
@@ -35,11 +44,6 @@ drop policy if exists "brands bucket public read" on storage.objects;
 drop policy if exists "brands bucket admin insert" on storage.objects;
 drop policy if exists "brands bucket admin update" on storage.objects;
 drop policy if exists "brands bucket admin delete" on storage.objects;
-
--- NOTE: rows in storage.objects are metadata; the files themselves are removed
--- when the bucket is deleted from the Dashboard (Storage → bucket → Delete).
-delete from storage.objects where bucket_id in ('products', 'brands');
-delete from storage.buckets where id in ('products', 'brands');
 
 -- ---------------------------------------------------------------------------
 --  3) Public functions (functions first: policies/tables reference some)
@@ -96,6 +100,8 @@ where n.nspname = 'public'
 order by 1;
 
 select id as remaining_bucket from storage.buckets where id in ('products', 'brands');
+-- ^ these two rows stay until you delete the buckets in Storage → Delete bucket.
+--   Storage deletes are blocked in SQL on purpose (storage.protect_delete()).
 
 -- ===========================================================================
 --  OPTIONAL — only if you also want to wipe the accounts created in that
