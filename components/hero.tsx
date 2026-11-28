@@ -18,7 +18,7 @@ export default function Hero({ topSellers }: { topSellers: Product[] }) {
 
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:px-6 lg:grid-cols-3 lg:py-14">
         {/* Glassmorphism content card */}
-        <div className="relative overflow-hidden rounded-[2rem] border border-white/25 bg-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_30px_60px_-25px_rgba(15,8,3,0.75)] ring-1 ring-white/10 ring-inset backdrop-blur-md lg:col-span-2">
+        <div className="relative overflow-hidden rounded-[2rem] border border-white/25 bg-white/05 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_30px_60px_-25px_rgba(15,8,3,0.75)] ring-1 ring-white/10 ring-inset backdrop-blur-md lg:col-span-2">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-linear-to-br from-white/25 via-white/5 to-transparent"

@@ -87,7 +87,7 @@ export default function TopSellersCard({ products }: { products: Product[] }) {
   };
 
   return (
-    <div className="flex h-[420px] flex-col overflow-hidden rounded-[2rem] border border-gold-500/20 bg-cream shadow-float sm:h-[440px] lg:h-[480px]">
+    <div className="flex h-[440px] flex-col overflow-hidden rounded-[2rem] border border-gold-500/20 bg-cream shadow-float sm:h-[440px] lg:h-[520px]">
       <div className="flex items-center justify-between border-b border-coffee-100 bg-white/60 px-6 py-4">
         <div className="flex items-center gap-2">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-gold-100 text-gold-500">
