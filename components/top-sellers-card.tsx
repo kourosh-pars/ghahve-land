@@ -15,7 +15,7 @@ export default function TopSellersCard({ products }: { products: Product[] }) {
   const items = products.slice(0, 6);
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-[2rem] border border-gold-500/20 bg-cream shadow-float">
+    <div className="flex h-[420px] flex-col overflow-hidden rounded-[2rem] border border-gold-500/20 bg-cream shadow-float sm:h-[440px] lg:h-auto">
       <div className="flex items-center justify-between border-b border-coffee-100 bg-white/60 px-6 py-4">
         <div className="flex items-center gap-2">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-gold-100 text-gold-500">
@@ -45,7 +45,7 @@ export default function TopSellersCard({ products }: { products: Product[] }) {
       ) : (
         <div className="group relative flex-1 overflow-hidden">
           <div
-            className="top-sellers-track absolute inset-x-0 top-0 group-hover:[animation-play-state:paused]"
+            className="top-sellers-track absolute inset-x-0 top-0 group-hover:[animation-play-state:paused] group-active:[animation-play-state:paused]"
             style={
               {
                 "--ts-shift": `${items.length * ITEM_H}px`,
@@ -94,7 +94,7 @@ export default function TopSellersCard({ products }: { products: Product[] }) {
         )}
       >
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold-500" />
-        اسلاید خودکار پرفروش‌ها
+        اسلاید خودکار پرفروش‌ها · برای توقف لمس کنید
       </div>
     </div>
   );

@@ -1,12 +1,21 @@
 import { createClient } from "@/lib/supabase/server";
 import { getAdminClient } from "@/lib/supabase/admin";
-import type { Category, Order, Product, Review, Tag } from "@/lib/types";
+import type {
+  BrandSummary,
+  Category,
+  Order,
+  Product,
+  Review,
+  Tag,
+} from "@/lib/types";
 
 export interface ProductQuery {
   q?: string;
   category?: string;
   tag?: string;
+  brand?: string;
   roast?: string;
+  weight?: number;
   minPrice?: number;
   maxPrice?: number;
   sort?: string;
@@ -55,6 +64,46 @@ export async function getTags(): Promise<Tag[]> {
   }, []);
 }
 
+/** Distinct brands with product counts, most stocked first. */
+export async function getBrands(): Promise<BrandSummary[]> {
+  return withClient(async (c) => {
+    const { data, error } = await c
+      .from("products")
+      .select("brand, brand_slug")
+      .neq("brand_slug", "");
+    if (error) throw error;
+    const map = new Map<string, BrandSummary>();
+    for (const row of (data ?? []) as Pick<
+      Product,
+      "brand" | "brand_slug"
+    >[]) {
+      const key = row.brand_slug;
+      if (!key) continue;
+      const entry = map.get(key);
+      if (entry) entry.count += 1;
+      else map.set(key, { brand: row.brand, brand_slug: key, count: 1 });
+    }
+    return [...map.values()].sort((a, b) => b.count - a.count);
+  }, []);
+}
+
+/** How many products are sold in each common pack weight. */
+export async function getWeightCounts(): Promise<Record<number, number>> {
+  const weights = [250, 500, 1000];
+  return withClient(async (c) => {
+    const counts = await Promise.all(
+      weights.map(async (weight_g) => {
+        const { count } = await c
+          .from("products")
+          .select("id", { count: "exact", head: true })
+          .filter("prices", "cs", JSON.stringify([{ weight_g }]));
+        return [weight_g, count ?? 0] as const;
+      }),
+    );
+    return Object.fromEntries(counts) as Record<number, number>;
+  }, {});
+}
+
 export async function getProducts(query: ProductQuery = {}): Promise<{
   items: Product[];
   total: number;
@@ -83,6 +132,15 @@ export async function getProducts(query: ProductQuery = {}): Promise<{
           .eq("slug", query.tag)
           .maybeSingle();
         if (tag) q = q.eq("product_tags.tag_id", tag.id);
+      }
+      if (query.brand) q = q.eq("brand_slug", query.brand);
+      if (query.weight) {
+        // jsonb containment: matches any {weight_g} price variant
+        q = q.filter(
+          "prices",
+          "cs",
+          JSON.stringify([{ weight_g: query.weight }]),
+        );
       }
       if (query.roast) q = q.eq("roast", query.roast);
       if (query.sort === "newest")

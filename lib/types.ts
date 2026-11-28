@@ -10,6 +10,8 @@ export interface Product {
   name_en: string;
   description: string; // fa
   origin: string; // fa
+  brand: string; // fa brand name
+  brand_slug: string;
   roast: string; // fa: روشن / متوسط / تیره
   process: string | null; // fa: شسته / طبیعی ...
   flavor_notes: string[];
@@ -38,6 +40,12 @@ export interface Category {
   slug: string;
   icon: string;
   sort: number;
+}
+
+export interface BrandSummary {
+  brand: string;
+  brand_slug: string;
+  count: number;
 }
 
 export interface Profile {

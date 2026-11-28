@@ -1,22 +1,37 @@
 import Hero from "@/components/hero";
+import WhyUs from "@/components/why-us";
 import CategoryStrip from "@/components/category-strip";
 import NewProductsCarousel from "@/components/new-products-carousel";
+import ShopByWeight from "@/components/shop-by-weight";
+import BrandsStrip from "@/components/brands-strip";
 import Features from "@/components/features";
 import AboutTeaser from "@/components/about-teaser";
-import { getBestSellers, getCategories, getNewProducts } from "@/lib/data";
+import {
+  getBestSellers,
+  getBrands,
+  getCategories,
+  getNewProducts,
+  getWeightCounts,
+} from "@/lib/data";
 
 export default async function Home() {
-  const [topSellers, newProducts, categories] = await Promise.all([
-    getBestSellers(6),
-    getNewProducts(10),
-    getCategories(),
-  ]);
+  const [topSellers, newProducts, categories, brands, weightCounts] =
+    await Promise.all([
+      getBestSellers(6),
+      getNewProducts(10),
+      getCategories(),
+      getBrands(),
+      getWeightCounts(),
+    ]);
 
   return (
     <>
       <Hero topSellers={topSellers} />
+      <WhyUs />
       <CategoryStrip categories={categories} />
       <NewProductsCarousel products={newProducts} />
+      <ShopByWeight counts={weightCounts} />
+      <BrandsStrip brands={brands} />
       <AboutTeaser />
       <Features />
     </>

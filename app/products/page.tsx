@@ -4,7 +4,7 @@ import { PackageSearch } from "lucide-react";
 import ProductCard from "@/components/product-card";
 import ProductFilters, { SortSelect } from "@/components/product-filters";
 import { EmptyState } from "@/components/ui";
-import { getCategories, getProducts, getTags } from "@/lib/data";
+import { getBrands, getCategories, getProducts, getTags } from "@/lib/data";
 import { faNum } from "@/lib/format";
 import { qs } from "@/lib/qs";
 
@@ -25,7 +25,9 @@ export default async function ProductsPage(props: PageProps<"/products">) {
   const q = getStr(sp.q) ?? "";
   const category = getStr(sp.category);
   const tag = getStr(sp.tag);
+  const brand = getStr(sp.brand);
   const roast = getStr(sp.roast);
+  const weight = getStr(sp.weight) ? Number(getStr(sp.weight)) : undefined;
   const sort = getStr(sp.sort) ?? "newest";
   const minPrice = getStr(sp.minPrice)
     ? Number(getStr(sp.minPrice))
@@ -35,12 +37,14 @@ export default async function ProductsPage(props: PageProps<"/products">) {
     : undefined;
   const page = Math.max(1, Number(getStr(sp.page)) || 1);
 
-  const [{ items, total }, categories, tags] = await Promise.all([
+  const [{ items, total }, categories, tags, brands] = await Promise.all([
     getProducts({
       q,
       category,
       tag,
+      brand,
       roast,
+      weight,
       sort,
       minPrice,
       maxPrice,
@@ -49,16 +53,22 @@ export default async function ProductsPage(props: PageProps<"/products">) {
     }),
     getCategories(),
     getTags(),
+    getBrands(),
   ]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const activeBrand = brand
+    ? brands.find((b) => b.brand_slug === brand)
+    : undefined;
 
   const pageLink = (p: number) =>
     `/products${qs({
       q: q || undefined,
       category,
       tag,
+      brand,
       roast,
+      weight: weight?.toString(),
       minPrice: minPrice?.toString(),
       maxPrice: maxPrice?.toString(),
       sort,
@@ -70,13 +80,21 @@ export default async function ProductsPage(props: PageProps<"/products">) {
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-2xl font-black text-coffee-950 sm:text-3xl">
-          محصولات قهوه‌لند
+          {activeBrand ? `محصولات ${activeBrand.brand}` : "محصولات قهوه‌لند"}
         </h1>
         <p className="mt-2 text-sm text-coffee-500">
           {q ? (
             <>
               نتایج جستجو برای «
               <span className="font-bold text-coffee-800">{q}</span>»
+            </>
+          ) : weight ? (
+            <>
+              نمایش بسته‌های{" "}
+              <span className="font-bold text-coffee-800">
+                {faNum(weight)} گرمی
+              </span>{" "}
+              — همه برندها و دسته‌ها
             </>
           ) : (
             "دانه‌های تازه‌رُست‌شده، مستقیم از مزارع منتخب"
@@ -87,8 +105,9 @@ export default async function ProductsPage(props: PageProps<"/products">) {
       <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
         <ProductFilters
           categories={categories}
+          brands={brands}
           tags={tags}
-          active={{ q, category, tag, roast, minPrice, maxPrice, sort }}
+          active={{ q, category, tag, brand, roast, weight, minPrice, maxPrice, sort }}
         />
 
         <div>

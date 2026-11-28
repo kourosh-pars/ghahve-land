@@ -3,24 +3,29 @@
 import { SlidersHorizontal, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import type { Category, Tag } from "@/lib/types";
+import type { BrandSummary, Category, Tag } from "@/lib/types";
 import { ROAST_OPTIONS, SORT_OPTIONS } from "@/lib/constants";
+import { faNum } from "@/lib/format";
 import { qs } from "@/lib/qs";
 import { cn } from "@/lib/utils";
 import { Button, Input, Select } from "@/components/ui";
 
 export default function ProductFilters({
   categories,
+  brands,
   tags,
   active,
 }: {
   categories: Category[];
+  brands: BrandSummary[];
   tags: Tag[];
   active: {
     q?: string;
     category?: string;
     tag?: string;
+    brand?: string;
     roast?: string;
+    weight?: number;
     minPrice?: number;
     maxPrice?: number;
     sort?: string;
@@ -36,7 +41,9 @@ export default function ProductFilters({
       q: active.q || undefined,
       category: active.category,
       tag: active.tag,
+      brand: active.brand,
       roast: active.roast,
+      weight: active.weight?.toString(),
       minPrice: active.minPrice?.toString(),
       maxPrice: active.maxPrice?.toString(),
       sort: active.sort ?? "newest",
@@ -132,6 +139,56 @@ export default function ProductFilters({
                 )}
               >
                 {t.name}
+              </button>
+            ))}
+          </div>
+        </FilterGroup>
+      )}
+
+      {/* Pack weight */}
+      <FilterGroup title="وزن بسته">
+        <div className="flex flex-wrap gap-1.5">
+          {[250, 500, 1000].map((w) => (
+            <button
+              key={w}
+              onClick={() =>
+                apply({
+                  weight: active.weight === w ? undefined : String(w),
+                })
+              }
+              className={cn(
+                "rounded-full border px-3 py-1.5 text-xs font-medium transition",
+                active.weight === w
+                  ? "border-coffee-900 bg-coffee-900 text-cream"
+                  : "border-coffee-200 bg-white text-coffee-600 hover:border-coffee-400",
+              )}
+            >
+              {w === 1000 ? "۱ کیلوگرم" : `${faNum(w)} گرم`}
+            </button>
+          ))}
+        </div>
+      </FilterGroup>
+
+      {/* Brands */}
+      {brands.length > 0 && (
+        <FilterGroup title="برند">
+          <div className="flex flex-wrap gap-1.5">
+            {brands.slice(0, 10).map((b) => (
+              <button
+                key={b.brand_slug}
+                onClick={() =>
+                  apply({
+                    brand: active.brand === b.brand_slug ? undefined : b.brand_slug,
+                  })
+                }
+                className={cn(
+                  "rounded-full border px-3 py-1.5 text-xs font-medium transition",
+                  active.brand === b.brand_slug
+                    ? "border-coffee-900 bg-coffee-900 text-cream"
+                    : "border-coffee-200 bg-white text-coffee-600 hover:border-coffee-400",
+                )}
+              >
+                {b.brand}
               </button>
             ))}
           </div>

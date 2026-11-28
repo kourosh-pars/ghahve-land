@@ -6,7 +6,8 @@ import { toast } from "sonner";
 import { ImagePlus, Loader2, Save, Trash2, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type { Category, Product, Tag } from "@/lib/types";
-import { Button, Field, Input, Select, Textarea } from "@/components/ui";
+import DescriptionEditor from "@/components/admin/description-editor";
+import { Button, Field, Input, Select } from "@/components/ui";
 
 const WEIGHTS = [250, 500, 1000];
 
@@ -25,6 +26,8 @@ export default function ProductForm({
   const [slug, setSlug] = useState(initial?.slug ?? "");
   const [description, setDescription] = useState(initial?.description ?? "");
   const [origin, setOrigin] = useState(initial?.origin ?? "");
+  const [brand, setBrand] = useState(initial?.brand ?? "قهوه‌لند");
+  const [brandSlug, setBrandSlug] = useState(initial?.brand_slug ?? "ghahveland");
   const [roast, setRoast] = useState(initial?.roast ?? "متوسط");
   const [process, setProcess] = useState(initial?.process ?? "");
   const [notes, setNotes] = useState(initial?.flavor_notes?.join("، ") ?? "");
@@ -79,6 +82,8 @@ export default function ProductForm({
       slug: slug.toLowerCase().replace(/\s+/g, "-"),
       description,
       origin,
+      brand: brand.trim() || "قهوه‌لند",
+      brand_slug: brandSlug.trim() || "ghahveland",
       roast,
       process: process || null,
       flavor_notes: notes
@@ -157,6 +162,25 @@ export default function ProductForm({
               placeholder="مثلاً: اتیوپی"
             />
           </Field>
+          <Field label="برند">
+            <Input
+              value={brand}
+              onChange={(e) => setBrand(e.target.value)}
+              placeholder="مثلاً: موکارابیا"
+            />
+          </Field>
+          <Field
+            label="شناسه برند"
+            hint="برای فیلتر برند؛ فقط حروف انگلیسی و خط تیره"
+          >
+            <Input
+              dir="ltr"
+              className="text-left font-mono"
+              value={brandSlug}
+              onChange={(e) => setBrandSlug(e.target.value)}
+              placeholder="mokarabia"
+            />
+          </Field>
           <Field label="درجه رُست">
             <Select value={roast} onChange={(e) => setRoast(e.target.value)}>
               <option>روشن</option>
@@ -203,12 +227,11 @@ export default function ProductForm({
             </Field>
           </div>
           <div className="sm:col-span-2">
-            <Field label="توضیحات">
-              <Textarea
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                rows={6}
-              />
+            <Field
+              label="توضیحات محصول"
+              hint="با ابزار بالا عنوان، لیست و جدول اضافه کنید؛ پیش‌نمایش همان چیزی است که مشتری می‌بیند"
+            >
+              <DescriptionEditor value={description} onChange={setDescription} />
             </Field>
           </div>
         </div>

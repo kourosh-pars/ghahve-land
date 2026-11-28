@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import ProductGallery from "@/components/product-gallery";
 import BuyBox from "@/components/buy-box";
+import ProductTabs from "@/components/product-tabs";
 import Reviews from "@/components/reviews";
 import Carousel, { CarouselSlide } from "@/components/carousel";
 import ProductCard from "@/components/product-card";
@@ -62,15 +63,8 @@ export default async function ProductPage(
         <BuyBox product={product} />
       </div>
 
-      {/* Description */}
-      <section className="mt-10 rounded-[2rem] border border-coffee-100 bg-white p-6 shadow-card sm:p-8">
-        <h2 className="mb-4 text-xl font-extrabold text-coffee-950">
-          معرفی محصول
-        </h2>
-        <p className="whitespace-pre-line text-sm leading-8 text-coffee-700">
-          {product.description}
-        </p>
-      </section>
+      {/* Description, features & specs */}
+      <ProductTabs product={product} />
 
       <Reviews productId={product.id} initial={reviews} />
 
