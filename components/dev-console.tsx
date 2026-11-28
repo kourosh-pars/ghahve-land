@@ -19,10 +19,10 @@ export default function DevConsole() {
       "background:#f2e9db;color:#2f1f15;font-size:15px;font-weight:800;padding:10px 16px 2px;border-radius:10px 10px 0 0;border-left:4px solid #d9a05b;";
     const bannerSub =
       "background:#f2e9db;color:#a06f42;font-size:11px;letter-spacing:.4px;padding:0 16px 10px;border-radius:0 0 10px 10px;border-left:4px solid #d9a05b;";
-    const label = "color:#855938;font-weight:700;";
-    const value = "color:#2f1f15;font-weight:800;";
-    const link = "color:#a06f42;font-weight:700;text-decoration:underline;";
-    const muted = "color:#b1834f;font-size:11px;font-style:italic;";
+    const label = "color:#d2b998;font-weight:700;";
+    const value = "color:#faf6ef;font-weight:800;";
+    const link = "color:#ecd2a6;font-weight:700;text-decoration:underline;";
+    const muted = "color:#c09a6c;font-size:11px;font-style:italic;";
 
     console.log(
       "%c☕ قهوه‌لند%c\nNext.js 16 · React Server Components · Supabase · Tailwind CSS",
