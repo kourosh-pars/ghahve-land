@@ -65,7 +65,10 @@ export default function Hero({
             {content.stats.length > 0 && (
               <div className="mt-10 flex animate-fade-up flex-wrap items-center gap-8 text-cream/80 [animation-delay:330ms]">
                 {content.stats.map((stat, index) => (
-                  <span key={`${stat.label}-${index}`} className="flex items-center gap-8">
+                  <span
+                    key={`${stat.label}-${index}`}
+                    className="flex items-center gap-8"
+                  >
                     {index > 0 && <span className="h-8 w-px bg-cream/20" />}
                     <Stat value={stat.value} label={stat.label} />
                   </span>

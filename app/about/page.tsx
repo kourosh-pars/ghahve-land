@@ -79,7 +79,10 @@ export default async function AboutPage() {
 
       {/* Numbers */}
       {content.stats.length > 0 && (
-        <section className="coffee-texture mt-14 rounded-[2rem] bg-coffee-950 p-8 text-cream sm:p-14" data-reveal="zoom">
+        <section
+          className="coffee-texture mt-14 rounded-[2rem] bg-coffee-950 p-8 text-cream sm:p-14"
+          data-reveal="zoom"
+        >
           <div className="grid gap-8 text-center sm:grid-cols-3">
             {content.stats.map((stat, index) => (
               <Stat

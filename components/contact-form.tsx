@@ -49,9 +49,7 @@ export default function ContactForm() {
     const code = typeof data === "string" ? data.slice(0, 8) : null;
     setTicketCode(code);
     toast.success("تیکت شما ثبت شد", {
-      description: code
-        ? `شماره پیگیری تیکت: ${code}`
-        : "به‌زودی پاسخ می‌دهیم",
+      description: code ? `شماره پیگیری تیکت: ${code}` : "به‌زودی پاسخ می‌دهیم",
     });
     setName("");
     setEmail("");

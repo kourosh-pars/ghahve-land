@@ -7,11 +7,16 @@ type TicketStatus = (typeof STATUSES)[number];
 export async function PATCH(request: Request) {
   const admin = getAdminClient();
   if (!admin)
-    return NextResponse.json({ error: "backend not configured" }, { status: 500 });
+    return NextResponse.json(
+      { error: "backend not configured" },
+      { status: 500 },
+    );
 
-  const body = (await request.json().catch(() => null)) as
-    | { id?: string; status?: TicketStatus; reply?: string }
-    | null;
+  const body = (await request.json().catch(() => null)) as {
+    id?: string;
+    status?: TicketStatus;
+    reply?: string;
+  } | null;
   if (!body?.id)
     return NextResponse.json({ error: "id required" }, { status: 400 });
 
@@ -50,7 +55,10 @@ export async function PATCH(request: Request) {
 export async function DELETE(request: Request) {
   const admin = getAdminClient();
   if (!admin)
-    return NextResponse.json({ error: "backend not configured" }, { status: 500 });
+    return NextResponse.json(
+      { error: "backend not configured" },
+      { status: 500 },
+    );
 
   const id = new URL(request.url).searchParams.get("id");
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });

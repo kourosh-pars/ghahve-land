@@ -32,7 +32,11 @@ const STATUS_STYLE: Record<TicketStatus, string> = {
   closed: "bg-stone-200 text-stone-600",
 };
 
-export default function AdminTickets({ tickets }: { tickets: ContactMessage[] }) {
+export default function AdminTickets({
+  tickets,
+}: {
+  tickets: ContactMessage[];
+}) {
   const router = useRouter();
   const [status, setStatus] = useState<"all" | TicketStatus>("all");
   const [query, setQuery] = useState("");
@@ -281,7 +285,11 @@ export default function AdminTickets({ tickets }: { tickets: ContactMessage[] })
                             variant="outline"
                             disabled={isBusy}
                             onClick={() =>
-                              patch(ticket, { status: "closed" }, "تیکت بسته شد")
+                              patch(
+                                ticket,
+                                { status: "closed" },
+                                "تیکت بسته شد",
+                              )
                             }
                           >
                             بستن تیکت

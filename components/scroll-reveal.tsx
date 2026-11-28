@@ -38,10 +38,7 @@ export default function ScrollReveal() {
       const parent = el.parentElement;
       if (!parent) continue;
       const index = counters.get(parent) ?? 0;
-      el.style.setProperty(
-        "--reveal-delay",
-        `${Math.min(index, 6) * 70}ms`,
-      );
+      el.style.setProperty("--reveal-delay", `${Math.min(index, 6) * 70}ms`);
       counters.set(parent, index + 1);
     }
 
