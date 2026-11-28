@@ -1,0 +1,160 @@
+# Moving the local Supabase database to Supabase Cloud
+
+This folder contains a complete export of the local (self-hosted) database so
+the live Vercel deployment can talk to a hosted Supabase project.
+
+| File | What it is |
+| --- | --- |
+| `ghahveland_full.sql` | **Everything you need in one file**: all `public` tables, indexes, functions, triggers, RLS policies, storage buckets + policies, the signup trigger, plus the full catalog data (8 categories, 8 tags, 15 brands, 122 products). |
+| `01_schema.sql` | Schema only (same DDL, no data) — for reference. |
+| `02_catalog_data.sql` | Catalog data only (`COPY` statements) — for reference. |
+| `03_user_data_optional.sql` | Profiles / orders / order items / cart / reviews / contact messages. **Optional** — see the note below. |
+
+Nothing secret is included: no auth users, no passwords, no API keys.
+
+---
+
+## Choose ONE import path
+
+### Path A — `db push` (recommended)
+
+The migrations in `supabase/migrations/` already contain the schema **and** the
+catalog data, so you don't need the dump at all:
+
+```bash
+npx supabase login
+npx supabase link --project-ref <your-project-ref>
+npx supabase db push          # applies every migration to the cloud project
+```
+
+This also creates the `products` + `brands` storage buckets, the storage
+policies, the `on_auth_user_created` trigger and the `mark_order_paid()` RPC.
+
+### Path B — run the SQL file
+
+Use this if you prefer a plain SQL import / the dashboard SQL editor.
+
+1. Copy the **connection string** from Supabase Dashboard →
+   Project Settings → Database → *Connection string* (use the **Session pooler**
+   URI on port `5432` or `6543`).
+2. Run:
+
+```bash
+psql "<connection-string>" -v ON_ERROR_STOP=1 -f supabase/export/ghahveland_full.sql
+```
+
+Or paste the file contents into Dashboard → **SQL Editor** (it is ~200 KB;
+splitting it in 2–3 parts works if the editor complains).
+
+> ⚠️ Don't mix the two paths. If you import the SQL file, the
+> `supabase_migrations` history stays empty and a later `db push` will fail with
+> "relation already exists". Pick one and stick with it.
+
+After **either** path, verify:
+
+```sql
+select
+  (select count(*) from public.products)   as products,   -- 122
+  (select count(*) from public.categories) as categories, -- 8
+  (select count(*) from public.brands)     as brands,     -- 15
+  (select count(*) from public.tags)       as tags;       -- 8
+```
+
+---
+
+## Create your admin account
+
+1. Dashboard → **Authentication → Users → Add user** (or sign up through the
+   deployed site with the email you want to use).
+2. Promote it:
+
+```sql
+update public.profiles
+   set is_admin = true
+ where id = '<user-uuid>';
+```
+
+A profile row is created automatically by the `on_auth_user_created` trigger.
+
+---
+
+## Vercel environment variables
+
+| Variable | Value |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://<project-ref>.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings → API → **anon public** |
+| `SUPABASE_SERVICE_ROLE_KEY` | Project Settings → API → **service_role** (server only — never expose it to the browser) |
+| `NEXT_PUBLIC_SITE_URL` | `https://your-domain.example` (no trailing slash) |
+| `ZARINPAL_MERCHANT_ID` | your merchant id |
+| `ZARINPAL_SANDBOX` | `false` in production |
+| `ADMIN_API_TOKEN` | optional shared token that `/api/admin/*` also requires |
+
+`NEXT_PUBLIC_SITE_URL` is used for the Zarinpal callback
+(`${NEXT_PUBLIC_SITE_URL}/payment/result`) and for absolute URLs in
+`sitemap.xml` / metadata — set it before the first deploy.
+
+> `NEXT_PUBLIC_SUPABASE_URL` is also read at build time by `next.config.ts` to
+> allow `next/image` to load from your storage host. After changing it, trigger a
+> **redeploy** (not just a restart) so the new host is baked into the build.
+
+## Supabase Auth settings
+
+Dashboard → **Authentication → URL Configuration**, mirroring
+`supabase/config.jsonc`:
+
+- **Site URL**: `https://your-domain.example`
+- **Redirect URLs**: `https://your-domain.example/**` (and
+  `http://localhost:3000/**` if you want to keep testing locally)
+- **Providers → Email**: turn *Confirm email* off if you want the same signup
+  behaviour as local (the app doesn't gate on confirmation).
+
+## Storage
+
+- All product photos live in this repo (`public/images/imported/*.jpg`), so they
+  are served by Vercel — nothing to copy.
+- The `products` and `brands` buckets are created by the import (or by
+  `db push`) with the same admin-only write policies as local.
+- Files you uploaded through the admin panel in local development are **not**
+  included in the SQL dump (they live on disk). Re-upload brand logos / product
+  images once from the live admin panel.
+
+## Zarinpal
+
+- Set `ZARINPAL_SANDBOX=false` and your real `ZARINPAL_MERCHANT_ID`.
+- The callback URL is derived from `NEXT_PUBLIC_SITE_URL`; make sure the domain
+  matches what you registered with Zarinpal.
+- `mark_order_paid()` (SECURITY DEFINER) marks the order paid and decrements
+  stock atomically — it's included in both import paths.
+
+## What is NOT in the export
+
+- **Auth users & passwords** — recreate them (see above). Passwords can't be
+  copied between projects.
+- **Storage files** — only the bucket definitions/policies are included.
+- **Realtime publication / Vault secrets** — not used by this app.
+
+### The optional user-data file
+
+`03_user_data_optional.sql` contains the local profiles, orders, order items,
+cart rows, reviews and contact messages. It references `auth.users`, so it only
+imports if the **same user UUIDs** exist in the cloud project:
+
+```ts
+// node script using the service role key
+await supabase.auth.admin.createUser({
+  id: "b41b13f0-72eb-4fbd-be77-f0ced94f7234", // uuid from the dump
+  email: "customer@example.com",
+  password: "temporary-password",
+  email_confirm: true,
+});
+```
+
+Then:
+
+```bash
+psql "<connection-string>" -f supabase/export/03_user_data_optional.sql
+```
+
+For a production launch it's usually cleaner to **skip this file** and let real
+customers create their own accounts and orders.
