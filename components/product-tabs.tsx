@@ -63,7 +63,10 @@ export default function ProductTabs({ product }: { product: Product }) {
   ];
 
   return (
-    <section className="mt-10 overflow-hidden rounded-[2rem] border border-coffee-100 bg-white shadow-card">
+    <section
+      data-reveal="up"
+      className="mt-10 overflow-hidden rounded-[2rem] border border-coffee-100 bg-white shadow-card"
+    >
       <div
         role="tablist"
         aria-label="اطلاعات محصول"

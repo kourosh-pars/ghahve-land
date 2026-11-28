@@ -4,6 +4,7 @@ import { Toaster } from "sonner";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import DevConsole from "@/components/dev-console";
+import ScrollReveal from "@/components/scroll-reveal";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/constants";
 import "./globals.css";
 
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <Footer />
         <DevConsole />
+        <ScrollReveal />
         <Toaster position="bottom-center" richColors closeButton dir="rtl" />
       </body>
     </html>

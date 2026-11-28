@@ -6,7 +6,10 @@ import { buttonClasses } from "@/components/ui";
 export default function AboutTeaser() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-      <div className="grid overflow-hidden rounded-[2rem] border border-coffee-100 bg-white shadow-card lg:grid-cols-2">
+      <div
+        data-reveal="zoom"
+        className="grid overflow-hidden rounded-[2rem] border border-coffee-100 bg-white shadow-card lg:grid-cols-2"
+      >
         <div className="relative min-h-72">
           <Image
             src="/images/p2.svg"

@@ -70,7 +70,7 @@ export default function Reviews({
   };
 
   return (
-    <section className="mt-12">
+    <section data-reveal="up" className="mt-12">
       <div className="rounded-[2rem] border border-coffee-100 bg-white p-6 shadow-card sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-coffee-100 pb-5">
           <h2 className="text-xl font-extrabold text-coffee-950">

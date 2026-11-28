@@ -14,6 +14,7 @@ export default function CategoryStrip({
           <Link
             key={c.id}
             href={`/products?category=${c.slug}`}
+            data-reveal="up"
             className="flex shrink-0 items-center gap-2.5 rounded-2xl border border-coffee-100 bg-white px-5 py-3.5 shadow-card transition hover:-translate-y-0.5 hover:border-coffee-300 hover:shadow-float"
           >
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-coffee-50 text-xl">

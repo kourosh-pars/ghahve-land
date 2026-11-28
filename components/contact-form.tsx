@@ -21,24 +21,38 @@ export default function ContactForm() {
   const [subject, setSubject] = useState(SUBJECTS[0]);
   const [body, setBody] = useState("");
   const [sending, setSending] = useState(false);
+  const [ticketCode, setTicketCode] = useState<string | null>(null);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSending(true);
-    const supabase = createClient();
-    const { error } = await supabase.from("contact_messages").insert({
-      name,
-      email: email || null,
-      phone: phone || null,
-      subject,
-      body,
-    });
-    setSending(false);
-    if (error) {
-      toast.error("ارسال پیام ناموفق بود؛ دوباره تلاش کنید");
+    if (!email.trim() && !phone.trim()) {
+      toast.error("برای پیگیری پاسخ، شماره تماس یا ایمیل را وارد کنید");
       return;
     }
-    toast.success("پیام شما دریافت شد؛ به‌زودی پاسخ می‌دهیم");
+
+    setSending(true);
+    const supabase = createClient();
+    const { data, error } = await supabase.rpc("submit_ticket", {
+      p_name: name,
+      p_email: email,
+      p_phone: phone,
+      p_subject: subject,
+      p_body: body,
+    });
+    setSending(false);
+
+    if (error) {
+      toast.error("ثبت تیکت ناموفق بود؛ دوباره تلاش کنید");
+      return;
+    }
+
+    const code = typeof data === "string" ? data.slice(0, 8) : null;
+    setTicketCode(code);
+    toast.success("تیکت شما ثبت شد", {
+      description: code
+        ? `شماره پیگیری تیکت: ${code}`
+        : "به‌زودی پاسخ می‌دهیم",
+    });
     setName("");
     setEmail("");
     setPhone("");
@@ -55,7 +69,7 @@ export default function ContactForm() {
             required
           />
         </Field>
-        <Field label="ایمیل">
+        <Field label="ایمیل (اختیاری)">
           <Input
             type="email"
             dir="ltr"
@@ -64,7 +78,7 @@ export default function ContactForm() {
             onChange={(e) => setEmail(e.target.value)}
           />
         </Field>
-        <Field label="شماره تماس">
+        <Field label="شماره تماس (برای پیگیری)">
           <Input
             dir="ltr"
             className="text-left"
@@ -73,7 +87,7 @@ export default function ContactForm() {
             placeholder="09123456789"
           />
         </Field>
-        <Field label="موضوع">
+        <Field label="موضوع تیکت">
           <Select value={subject} onChange={(e) => setSubject(e.target.value)}>
             {SUBJECTS.map((s) => (
               <option key={s} value={s}>
@@ -83,22 +97,33 @@ export default function ContactForm() {
           </Select>
         </Field>
       </div>
-      <Field label="متن پیام">
+      <Field label="متن تیکت">
         <Textarea
           rows={6}
           value={body}
           onChange={(e) => setBody(e.target.value)}
           required
-          placeholder="پیام خود را بنویسید..."
+          placeholder="مشکل یا سوالتان را بنویسید..."
         />
       </Field>
+
+      {ticketCode && (
+        <p className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs leading-6 text-emerald-800">
+          تیکت شما با شماره پیگیری{" "}
+          <span dir="ltr" className="font-mono font-bold">
+            {ticketCode}
+          </span>{" "}
+          ثبت شد. پاسخ را از طریق همین شماره پیگیری کنید.
+        </p>
+      )}
+
       <Button type="submit" size="lg" disabled={sending}>
         {sending ? (
           <Loader2 className="h-5 w-5 animate-spin" />
         ) : (
           <Send className="h-5 w-5" />
         )}
-        ارسال پیام
+        ارسال تیکت
       </Button>
     </form>
   );

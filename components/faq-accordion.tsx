@@ -16,7 +16,8 @@ export default function FaqAccordion({
       {items.map((item, i) => (
         <div
           key={i}
-          className="overflow-hidden rounded-2xl border border-coffee-100 bg-white shadow-card"
+          data-reveal="up"
+          className="overflow-hidden rounded-2xl border border-coffee-100 bg-white shadow-card transition hover:border-gold-300"
         >
           <button
             onClick={() => setOpen(open === i ? null : i)}
@@ -31,7 +32,7 @@ export default function FaqAccordion({
             />
           </button>
           {open === i && (
-            <div className="border-t border-coffee-100 p-5 text-sm leading-7 text-coffee-600">
+            <div className="animate-fade-in border-t border-coffee-100 p-5 text-sm leading-7 text-coffee-600">
               {item.a}
             </div>
           )}

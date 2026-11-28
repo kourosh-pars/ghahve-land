@@ -13,20 +13,22 @@ import {
   getNewProducts,
   getWeightCounts,
 } from "@/lib/data";
+import { getContent } from "@/lib/content";
 
 export default async function Home() {
-  const [topSellers, newProducts, categories, brands, weightCounts] =
+  const [topSellers, newProducts, categories, brands, weightCounts, hero] =
     await Promise.all([
       getBestSellers(6),
       getNewProducts(10),
       getCategories(),
       getBrands(),
       getWeightCounts(),
+      getContent("hero"),
     ]);
 
   return (
     <>
-      <Hero topSellers={topSellers} />
+      <Hero topSellers={topSellers} content={hero} />
       <WhyUs />
       <CategoryStrip categories={categories} />
       <NewProductsCarousel products={newProducts} />

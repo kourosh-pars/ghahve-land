@@ -11,7 +11,7 @@ export default function NewProductsCarousel({
   products: Product[];
 }) {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+    <section data-reveal="up" className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
       <SectionHeader
         title={
           <span className="flex items-center gap-2">

@@ -29,6 +29,7 @@ export default function BrandsStrip({ brands }: { brands: BrandSummary[] }) {
           <Link
             key={b.slug}
             href={`/products?brand=${encodeURIComponent(b.slug)}`}
+            data-reveal="up"
             className="group flex w-40 shrink-0 snap-start flex-col items-center gap-3 rounded-3xl border border-coffee-100 bg-white p-5 text-center shadow-card transition hover:-translate-y-1 hover:border-gold-300 hover:shadow-float sm:w-auto"
           >
             {b.logo_url ? (

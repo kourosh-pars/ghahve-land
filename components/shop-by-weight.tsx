@@ -43,6 +43,7 @@ export default function ShopByWeight({
           <Link
             key={o.weight}
             href={`/products?weight=${o.weight}`}
+            data-reveal="up"
             className="group relative overflow-hidden rounded-3xl border border-coffee-100 bg-linear-to-br from-coffee-900 to-coffee-950 p-5 text-cream shadow-card transition hover:-translate-y-1 hover:shadow-float"
           >
             <span className="absolute -end-6 -top-6 h-24 w-24 rounded-full bg-gold-500/10 transition group-hover:bg-gold-500/20" />

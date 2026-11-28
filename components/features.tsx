@@ -28,8 +28,12 @@ export default function Features() {
     <section className="border-y border-coffee-100 bg-white/60">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 lg:grid-cols-4">
         {items.map((f) => (
-          <div key={f.title} className="flex items-start gap-3.5">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gold-100 text-coffee-800">
+          <div
+            key={f.title}
+            data-reveal="up"
+            className="group flex items-start gap-3.5 rounded-2xl p-2 transition hover:bg-cream/60 sm:p-3"
+          >
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gold-100 text-coffee-800 transition group-hover:-rotate-6 group-hover:bg-gold-300">
               <f.icon className="h-6 w-6" />
             </span>
             <div>

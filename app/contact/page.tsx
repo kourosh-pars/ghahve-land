@@ -10,7 +10,8 @@ import {
   Store,
 } from "lucide-react";
 import ContactForm from "@/components/contact-form";
-import { BRANCHES, CONTACT, mapUrl } from "@/lib/branches";
+import { BRANCHES, mapUrl } from "@/lib/branches";
+import { getContent } from "@/lib/content";
 import { faNum } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -22,34 +23,36 @@ export const metadata: Metadata = {
 const faNumber = (phone: string) =>
   phone.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const content = await getContent("contact");
+
   const cards = [
     {
       icon: Phone,
       title: "تلفن سفارش و پشتیبانی",
-      value: CONTACT.phoneDisplay,
-      href: `tel:+98${CONTACT.phone.slice(1)}`,
+      value: content.phoneDisplay,
+      href: `tel:+98${content.phone.replace(/^0/, "").replace(/\D/g, "").slice(0, 10)}`,
       ltr: true,
     },
     {
       icon: Globe2,
       title: "وب‌سایت",
-      value: CONTACT.websiteDisplay,
-      href: CONTACT.website,
+      value: content.websiteDisplay,
+      href: content.website,
       ltr: true,
       external: true,
     },
     {
       icon: Mail,
       title: "ایمیل",
-      value: CONTACT.email,
-      href: `mailto:${CONTACT.email}`,
+      value: content.email,
+      href: `mailto:${content.email}`,
       ltr: true,
     },
     {
       icon: Clock,
       title: "ساعات پاسخگویی",
-      value: CONTACT.hours,
+      value: content.hours,
       ltr: false,
     },
   ];
@@ -57,12 +60,12 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <div className="mb-10 text-center">
-        <h1 className="text-3xl font-black text-coffee-950">تماس با ما</h1>
-        <p className="mt-3 text-sm text-coffee-500">
-          سوالی دارید؟ فرم زیر را پر کنید یا مستقیم با ما در ارتباط باشید.
+        <h1 className="text-3xl font-black text-coffee-950">{content.title}</h1>
+        <p className="mt-3 whitespace-pre-line text-sm text-coffee-500">
+          {content.subtitle}
         </p>
         <p className="mt-2 text-xs font-medium text-gold-500">
-          {CONTACT.slogan}
+          {content.slogan}
         </p>
       </div>
 
@@ -92,6 +95,7 @@ export default function ContactPage() {
                 href={item.href}
                 target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noopener noreferrer" : undefined}
+                data-reveal="up"
                 className="flex items-center gap-4 rounded-3xl border border-coffee-100 bg-white p-5 shadow-card transition hover:border-gold-300 hover:shadow-float"
               >
                 {body}
@@ -99,6 +103,7 @@ export default function ContactPage() {
             ) : (
               <div
                 key={item.title}
+                data-reveal="up"
                 className="flex items-center gap-4 rounded-3xl border border-coffee-100 bg-white p-5 shadow-card"
               >
                 {body}
@@ -118,7 +123,7 @@ export default function ContactPage() {
 
         <div className="rounded-3xl border border-coffee-100 bg-white p-6 shadow-card sm:p-8">
           <h2 className="mb-6 text-lg font-extrabold text-coffee-950">
-            ارسال پیام
+            {content.formTitle}
           </h2>
           <ContactForm />
         </div>
@@ -130,11 +135,10 @@ export default function ContactPage() {
           <div>
             <h2 className="flex items-center gap-2 text-xl font-extrabold text-coffee-950">
               <MapPin className="h-5 w-5 text-gold-500" />
-              شعبه‌های حضوری
+              {content.branchesTitle}
             </h2>
             <p className="mt-1 text-sm text-coffee-500">
-              قهوه تازه، همین‌جا دم می‌کشیم — یکی از {faNum(BRANCHES.length)} شعبه
-              را انتخاب کنید.
+              {content.branchesSubtitle}
             </p>
           </div>
         </div>
@@ -143,6 +147,7 @@ export default function ContactPage() {
           {BRANCHES.map((branch) => (
             <article
               key={branch.phone}
+              data-reveal="up"
               className="flex flex-col gap-3 rounded-3xl border border-coffee-100 bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:border-gold-300 hover:shadow-float"
             >
               <div className="flex items-start justify-between gap-2">

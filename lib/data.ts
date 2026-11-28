@@ -4,6 +4,7 @@ import type {
   Brand,
   BrandSummary,
   Category,
+  ContactMessage,
   Order,
   OrderBuyer,
   OrderItem,
@@ -389,6 +390,23 @@ export interface AdminUserRow {
   banned: boolean;
   orders_count: number;
   created_at: string;
+}
+
+export async function getTicketsAdmin(): Promise<ContactMessage[]> {
+  const admin = getAdminClient();
+  if (!admin) return [];
+  try {
+    const { data, error } = await admin
+      .from("contact_messages")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(500);
+    if (error) throw error;
+    return (data ?? []) as ContactMessage[];
+  } catch (err) {
+    console.error("[supabase]", err);
+    return [];
+  }
 }
 
 export async function getAdminUsers(): Promise<AdminUserRow[]> {

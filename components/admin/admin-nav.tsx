@@ -11,6 +11,8 @@ import {
   Crown,
   Users,
   Store,
+  PenLine,
+  MessageSquare,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -20,8 +22,10 @@ const links = [
   { href: "/admin/categories", label: "دسته‌بندی‌ها", icon: FolderTree },
   { href: "/admin/tags", label: "برچسب‌ها", icon: Tags },
   { href: "/admin/brands", label: "برندها", icon: Store },
+  { href: "/admin/content", label: "متن‌های سایت", icon: PenLine },
   { href: "/admin/bestsellers", label: "پرفروش‌ها", icon: Crown },
   { href: "/admin/orders", label: "سفارش‌ها", icon: ShoppingBag },
+  { href: "/admin/tickets", label: "تیکت‌ها", icon: MessageSquare },
   { href: "/admin/users", label: "کاربران", icon: Users },
 ];
 

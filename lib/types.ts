@@ -140,6 +140,8 @@ export interface Review {
   profiles?: { full_name: string | null } | null;
 }
 
+export type TicketStatus = "open" | "answered" | "closed";
+
 export interface ContactMessage {
   id: string;
   name: string;
@@ -147,6 +149,10 @@ export interface ContactMessage {
   phone: string | null;
   subject: string;
   body: string;
-  created_at: string;
   is_read: boolean;
+  status: TicketStatus;
+  reply: string | null;
+  replied_at: string | null;
+  updated_at: string;
+  created_at: string;
 }

@@ -3,7 +3,8 @@ import Link from "next/link";
 import Logo from "@/components/logo";
 import NewsletterForm from "@/components/newsletter-form";
 import { NAV_LINKS } from "@/lib/constants";
-import { BRANCHES, CONTACT } from "@/lib/branches";
+import { BRANCHES } from "@/lib/branches";
+import { getContent } from "@/lib/content";
 import { faNum } from "@/lib/format";
 
 const columns = [
@@ -30,11 +31,13 @@ const columns = [
   },
 ];
 
-export default function Footer() {
+export default async function Footer() {
+  const contact = await getContent("contact");
+
   return (
     <footer className="coffee-texture bg-coffee-950 text-cream/80">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-5">
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2" data-reveal="up">
           <Logo light />
           <p className="mt-4 max-w-sm text-sm leading-7 text-cream/60">
             قهوه‌لند با هدف دسترسی آسان شما به تازه‌ترین دانه‌های قهوه از بهترین
@@ -45,7 +48,7 @@ export default function Footer() {
         </div>
 
         {columns.map((col) => (
-          <div key={col.title}>
+          <div key={col.title} data-reveal="up">
             <h3 className="mb-4 text-sm font-bold text-cream">{col.title}</h3>
             <ul className="space-y-2.5">
               {col.links.map((link) => (
@@ -67,21 +70,21 @@ export default function Footer() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 text-xs text-cream/50 sm:px-6">
           <div className="flex flex-wrap items-center gap-5">
             <a
-              href={`tel:+98${CONTACT.phone.slice(1)}`}
+              href={`tel:+98${contact.phone.replace(/^0/, "").replace(/\D/g, "")}`}
               className="flex items-center gap-1.5 transition hover:text-gold-300"
             >
               <Phone className="h-3.5 w-3.5" />
-              {CONTACT.phoneDisplay}
+              {contact.phoneDisplay}
             </a>
             <a
-              href={CONTACT.website}
+              href={contact.website}
               target="_blank"
               rel="noopener noreferrer"
               dir="ltr"
               className="flex items-center gap-1.5 transition hover:text-gold-300"
             >
               <Globe2 className="h-3.5 w-3.5" />
-              {CONTACT.websiteDisplay}
+              {contact.websiteDisplay}
             </a>
             <Link
               href="/contact#branches"

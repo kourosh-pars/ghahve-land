@@ -37,7 +37,10 @@ export default function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-coffee-100 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-float">
+    <article
+      data-reveal="up"
+      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-coffee-100 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-float"
+    >
       <Link
         href={`/products/${product.slug}`}
         className="relative block aspect-[4/3] overflow-hidden bg-cream-dark"

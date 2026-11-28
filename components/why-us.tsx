@@ -57,6 +57,7 @@ export default function WhyUs() {
           {items.map((item) => (
             <div
               key={item.key}
+              data-reveal="up"
               className="flex flex-col items-start gap-2.5 rounded-2xl border border-coffee-100 bg-white p-3.5 shadow-card transition hover:-translate-y-0.5 hover:shadow-float sm:flex-row sm:items-center sm:gap-3 sm:p-4"
             >
               <span

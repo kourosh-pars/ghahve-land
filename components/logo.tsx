@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -10,19 +11,20 @@ export default function Logo({
 }) {
   return (
     <Link href="/" className={cn("flex items-center gap-2.5", className)}>
-      <span className="grid h-10 w-10 place-items-center rounded-xl bg-coffee-900 shadow-card">
-        <svg viewBox="0 0 64 64" className="h-7 w-7" aria-hidden>
-          <g transform="translate(32 32) rotate(-18)">
-            <ellipse rx="13" ry="20" fill="#c09a6c" />
-            <path
-              d="M0 -16 C 11 -7, 11 7, 0 16"
-              fill="none"
-              stroke="#6c4930"
-              strokeWidth="3.4"
-              strokeLinecap="round"
-            />
-          </g>
-        </svg>
+      <span
+        className={cn(
+          "relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-white shadow-card ring-1",
+          light ? "ring-white/20" : "ring-coffee-100",
+        )}
+      >
+        <Image
+          src="/images/logo.png"
+          alt="قهوه‌لند"
+          fill
+          sizes="44px"
+          priority
+          className="object-contain p-0.5"
+        />
       </span>
       <span className="flex flex-col leading-tight">
         <span
