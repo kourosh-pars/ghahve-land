@@ -13,7 +13,7 @@ export default function Logo({
     <Link href="/" className={cn("flex items-center gap-2.5", className)}>
       <span
         className={cn(
-          "relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-white shadow-card ring-1",
+          "relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-gray-900 shadow-card ring-1",
           light ? "ring-white/20" : "ring-coffee-100",
         )}
       >
