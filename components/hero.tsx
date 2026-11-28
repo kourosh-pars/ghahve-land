@@ -1,29 +1,30 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Leaf } from "lucide-react";
 import { buttonClasses } from "@/components/ui";
 import TopSellersCard from "@/components/top-sellers-card";
+import HeroVideo from "@/components/hero-video";
 import type { Product } from "@/lib/types";
 
 export default function Hero({ topSellers }: { topSellers: Product[] }) {
   return (
-    <section className="relative overflow-hidden bg-coffee-950">
+    <section className="relative isolate overflow-hidden bg-coffee-950">
+      {/* Full-bleed background video with readability scrims */}
+      <div className="absolute inset-0 -z-10">
+        <HeroVideo />
+        <div className="absolute inset-0 bg-coffee-950/30" />
+        <div className="absolute inset-0 bg-linear-to-b from-coffee-950/75 via-coffee-950/35 to-coffee-950/80" />
+        <div className="absolute inset-0 bg-linear-to-l from-coffee-950/65 via-transparent to-coffee-950/30" />
+      </div>
+
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:px-6 lg:grid-cols-3 lg:py-14">
-        {/* Banner */}
-        <div className="relative overflow-hidden rounded-[2rem] shadow-float lg:col-span-2">
-          <div className="absolute inset-0">
-            <Image
-              src="/images/hero.svg"
-              alt="دانه‌های قهوه"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 66vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-coffee-950/90 via-coffee-950/40 to-coffee-950/10 sm:bg-gradient-to-l sm:from-coffee-950/90 sm:via-coffee-950/50 sm:to-transparent" />
-          </div>
-          <div className="relative z-10 flex min-h-[420px] flex-col justify-end p-7 text-cream sm:justify-center sm:p-12 lg:min-h-[480px]">
-            <span className="mb-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-gold-500/40 bg-gold-500/10 px-3 py-1 text-xs font-medium text-gold-300">
+        {/* Glassmorphism content card */}
+        <div className="relative overflow-hidden rounded-[2rem] border border-white/25 bg-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_30px_60px_-25px_rgba(15,8,3,0.75)] ring-1 ring-white/10 ring-inset backdrop-blur-md lg:col-span-2">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-linear-to-br from-white/25 via-white/5 to-transparent"
+          />
+          <div className="relative z-10 flex min-h-[420px] flex-col justify-end p-7 text-cream drop-shadow-[0_2px_12px_rgba(20,10,4,0.45)] sm:justify-center sm:p-12 lg:min-h-[480px]">
+            <span className="mb-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-gold-500/40 bg-gold-500/15 px-3 py-1 text-xs font-medium text-gold-300 backdrop-blur-sm">
               <Leaf className="h-3.5 w-3.5" />
               رُست هفتگی · تازگی تضمینی
             </span>
